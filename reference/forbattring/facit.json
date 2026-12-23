@@ -1,0 +1,523 @@
+{
+ "frozen": "2026-12-22",
+ "names": [
+  {
+   "ticker": "ACN",
+   "cik": 1467373,
+   "sic": 7389,
+   "as_of": "2026-10-27",
+   "ours": 240.32,
+   "facts_sha256": "0197d36dc98a9a12dc34a41931d235c2ea4a88c37de5ae627f0c61d24b8856a5",
+   "set": "open"
+  },
+  {
+   "ticker": "ALV",
+   "cik": 1034670,
+   "sic": 3714,
+   "as_of": "2026-10-27",
+   "ours": 71.14,
+   "facts_sha256": "e214f79a6ed5ece12eb302dd99a099c78205ad340ae3e789534fc15d658ec3ae",
+   "set": "open"
+  },
+  {
+   "ticker": "AOS",
+   "cik": 91142,
+   "sic": 3630,
+   "as_of": "2026-10-27",
+   "ours": 64.3,
+   "facts_sha256": "4037e44e87f7cc722ff541ef2a83b82b9bc03e869765a525f306913a8c14c32f",
+   "set": "open"
+  },
+  {
+   "ticker": "BKNG",
+   "cik": 1075531,
+   "sic": 4700,
+   "as_of": "2026-10-28",
+   "ours": 168.5,
+   "facts_sha256": "bf29fa995594dd5135b18bbb1a9023c516d1374f95a47cd8e11611f76c5e7623",
+   "set": "held-out"
+  },
+  {
+   "ticker": "CENTA",
+   "cik": 887733,
+   "sic": 5190,
+   "as_of": "2026-11-26",
+   "ours": 46.02,
+   "facts_sha256": "6ba92e9e3f5866e5126daf1719f8e9d09d6b1e7e27a172b0e1df4dad961fa147",
+   "set": "open"
+  },
+  {
+   "ticker": "CMCSA",
+   "cik": 1166691,
+   "sic": 4841,
+   "as_of": "2026-11-16",
+   "ours": 30.91,
+   "facts_sha256": "11f7798b545d3f83c24ec1c3f484210c4d9476d3c6f7f10fa771d71211cbec3c",
+   "set": "open"
+  },
+  {
+   "ticker": "CPRT",
+   "cik": 900075,
+   "sic": 5500,
+   "as_of": "2026-12-21",
+   "ours": 23.3,
+   "facts_sha256": "2ae5680a5d1efeed601f9d076033f94e0558828ed5b81ea7fb87e91be9201267",
+   "set": "open"
+  },
+  {
+   "ticker": "CROX",
+   "cik": 1334036,
+   "sic": 3021,
+   "as_of": "2026-10-27",
+   "ours": 170.97,
+   "facts_sha256": "5d065ab9b7e940a197f57f656e9fd161e5defbe395e0cd6f5c70ccce4fcf7fe8",
+   "set": "held-out"
+  },
+  {
+   "ticker": "CTSH",
+   "cik": 1058290,
+   "sic": 7371,
+   "as_of": "2026-10-28",
+   "ours": 58.03,
+   "facts_sha256": "7acd23a6e6b8d089c9e1b763500fcd9f97181eaba832719bc4fffbaf9bb384c2",
+   "set": "open"
+  },
+  {
+   "ticker": "DECK",
+   "cik": 910521,
+   "sic": 3021,
+   "as_of": "2026-12-10",
+   "ours": 160.03,
+   "facts_sha256": "1b12d2ca83a74f796726decba28a56bfaa31378a005d9216bbfda326baa701f0",
+   "set": "open"
+  },
+  {
+   "ticker": "DHI",
+   "cik": 882184,
+   "sic": 1531,
+   "as_of": "2026-11-19",
+   "ours": 153.65,
+   "facts_sha256": "6f96741371e4811237d459063ed731371384860767b88779c13e8f12eceac9ff",
+   "set": "open"
+  },
+  {
+   "ticker": "GDDY",
+   "cik": 1609711,
+   "sic": 7373,
+   "as_of": "2026-12-21",
+   "ours": 95.79,
+   "facts_sha256": "e4f41d937aa7b38bfee3bb25a004e8045f6533e5fad992ac1f9bd908b30cee9e",
+   "set": "held-out"
+  },
+  {
+   "ticker": "GNTX",
+   "cik": 355811,
+   "sic": 3714,
+   "as_of": "2026-10-27",
+   "ours": 27.08,
+   "facts_sha256": "21c6bc5166db8169999203b2e23313c378f3506c17b20efac40c2320acf5de50",
+   "set": "open"
+  },
+  {
+   "ticker": "HRB",
+   "cik": 12659,
+   "sic": 7200,
+   "as_of": "2026-10-27",
+   "ours": 72.8,
+   "facts_sha256": "a2727d671b4663f9652ed2498b6f80458056b4f5144298ac8e4106c297fadb8a",
+   "set": "held-out"
+  },
+  {
+   "ticker": "LII",
+   "cik": 1069202,
+   "sic": 3585,
+   "as_of": "2026-10-27",
+   "ours": 307.66,
+   "facts_sha256": "d18e681b4d80d965bb5bbf04999389b8458684c5e2057af615c8da71e82aae71",
+   "set": "held-out"
+  },
+  {
+   "ticker": "LOPE",
+   "cik": 1434588,
+   "sic": 8200,
+   "as_of": "2026-10-27",
+   "ours": 135.99,
+   "facts_sha256": "ca6ecf4e8b23d98124751d594ac76332045b39bba7b6d1b813c20ee08b49a4c2",
+   "set": "held-out"
+  },
+  {
+   "ticker": "MMS",
+   "cik": 1032220,
+   "sic": 7389,
+   "as_of": "2026-11-22",
+   "ours": 95.04,
+   "facts_sha256": "63edd6cbfc3bd0d8cdfbf38e6cf9695b8e6e5c3e0ab3bb4a71098ddafe93b91b",
+   "set": "open"
+  },
+  {
+   "ticker": "MUSA",
+   "cik": 1573516,
+   "sic": 5500,
+   "as_of": "2026-10-27",
+   "ours": 256.37,
+   "facts_sha256": "daaf1f9a20ef6461fc777a6e43c6dbc93069d744888646149dc4ea7d3f5a3754",
+   "set": "open"
+  },
+  {
+   "ticker": "NVR",
+   "cik": 906163,
+   "sic": 1531,
+   "as_of": "2026-10-27",
+   "ours": 7193.71,
+   "facts_sha256": "00e366605aa9da86d8f3b5f7e7af8c00a86de82f8dc5a6fe2ba2a9cc1bff29fc",
+   "set": "held-out"
+  },
+  {
+   "ticker": "PEP",
+   "cik": 77476,
+   "sic": 2080,
+   "as_of": "2026-10-27",
+   "ours": 54.3,
+   "facts_sha256": "932ff6d8040e1ba2f6f9961425ca7ea2e6791d7bc40658516dc0096bc34c4345",
+   "set": "open"
+  },
+  {
+   "ticker": "SFM",
+   "cik": 1575515,
+   "sic": 5411,
+   "as_of": "2026-12-21",
+   "ours": 66.57,
+   "facts_sha256": "1bb1bd7bdd3f2ddd2e47ff15d9c8910763743be2572060db19e948ed393c8c07",
+   "set": "open"
+  },
+  {
+   "ticker": "TPR",
+   "cik": 1116132,
+   "sic": 3100,
+   "as_of": "2026-10-27",
+   "ours": 64.37,
+   "facts_sha256": "fa56b1caf1722734f0e03dffb835e1a5a61849292d7365d7c6e2f349e06f7a4b",
+   "set": "open"
+  },
+  {
+   "ticker": "ULTA",
+   "cik": 1403568,
+   "sic": 5990,
+   "as_of": "2026-10-27",
+   "ours": 608.43,
+   "facts_sha256": "49aa05e89a7a38a5aaaca03f3413fab60c6253f2a624afe44ced62c770435283",
+   "set": "open"
+  },
+  {
+   "ticker": "ZTS",
+   "cik": 1555280,
+   "sic": 2834,
+   "as_of": "2026-10-29",
+   "ours": 79.8,
+   "facts_sha256": "fa87cafa44b96542d8061589094bc996446f7bd26bdf86c98ef75b2bec4f70c1",
+   "set": "held-out"
+  }
+ ],
+ "sample": [
+  {
+   "cik": 1067701,
+   "sic": 7359,
+   "facts_sha256": "e143bb56363a44d1640193c764a423ee5f66abe4b0db68bbb0e2f56d48261465"
+  },
+  {
+   "cik": 1097149,
+   "sic": 3842,
+   "facts_sha256": "c75d9db32b79665f32be14eb35ff34e14aefe414d6f7563f964787fdf60e812f"
+  },
+  {
+   "cik": 1090425,
+   "sic": 6798,
+   "facts_sha256": "57ef1d26413adcfa0776e176547bcaf16539697a12ffd2c783400c2507153469"
+  },
+  {
+   "cik": 732712,
+   "sic": 4813,
+   "facts_sha256": "b3604880fc1d809503f5b072e10676927c5e8a04e99b4409ca1249c7d79d8cbe"
+  },
+  {
+   "cik": 16040,
+   "sic": 2890,
+   "facts_sha256": "5f8d73af0ca199dc5aa96a6799da75a341386400308e31934dde06251146bf46"
+  },
+  {
+   "cik": 1418135,
+   "sic": 2080,
+   "facts_sha256": "d202321e789b56cd508e3303627c0516dcba436c0b88969170a57716c26f233d"
+  },
+  {
+   "cik": 62709,
+   "sic": 6411,
+   "facts_sha256": "6cc4378050ed15de79beb54389e654ecb3724b9033790252c3359c6fdc6ae440"
+  },
+  {
+   "cik": 935703,
+   "sic": 5331,
+   "facts_sha256": "d251bba1edb414d345be8b60711c8bfdaa6f2517d83a43e0dfb0b62713aaaf3c"
+  },
+  {
+   "cik": 1757898,
+   "sic": 3842,
+   "facts_sha256": "36a2e22e8dd5c312fa0ad4eab3730f800b30f3936c04f6232eff7dd1e02b9dc0"
+  },
+  {
+   "cik": 89439,
+   "sic": 3350,
+   "facts_sha256": "a04947f0f3b6a54d132b7e864a0e81b7443760c5ca5c80cd65e1aee395496487"
+  },
+  {
+   "cik": 1389170,
+   "sic": 4922,
+   "facts_sha256": "1782cc9cf56f99f999ca83302efea8124f8c30eb7a2b083d5c2b91d3500966ff"
+  },
+  {
+   "cik": 884614,
+   "sic": 4932,
+   "facts_sha256": "3ae535aa47184e8bfc3ec2b2d5eb4dbd9474a9857283384140220b1347287e9a"
+  },
+  {
+   "cik": 1373715,
+   "sic": 7372,
+   "facts_sha256": "5a7b7a4beb984df6194997df4bbc5e014b05a720c127fe2b05077c6432f0f273"
+  },
+  {
+   "cik": 773840,
+   "sic": 3724,
+   "facts_sha256": "2e6c25e076a0b88368b79cc6ccecab53997dedb8d6b28d0ead8584b4fe5ea595"
+  },
+  {
+   "cik": 917273,
+   "sic": 3674,
+   "facts_sha256": "1a914f4b88e272a0b60ec0f3770f2c9a291e8110a17f9c6433978ef13dc497e1"
+  },
+  {
+   "cik": 936468,
+   "sic": 3760,
+   "facts_sha256": "6beb3222504bb545401a2a6ecd7a50d4bcb508f8fa7c3f4b60b6b3aab4c51457"
+  },
+  {
+   "cik": 2082866,
+   "sic": 6021,
+   "facts_sha256": "c63373282b5344f50b1f11a8f1eff30ded5fca17ba0781d36ea738be2c813057"
+  },
+  {
+   "cik": 1108524,
+   "sic": 7372,
+   "facts_sha256": "bc1962d19aee32a6e1ac7728ba0f4f26884d6577ffd84310612388f7e849b66f"
+  },
+  {
+   "cik": 1433195,
+   "sic": 7372,
+   "facts_sha256": "63133433625f1d3c93f6c8b8e22484bdab11de70d9c8778239832ff7f4d1ece8"
+  },
+  {
+   "cik": 277948,
+   "sic": 4011,
+   "facts_sha256": "5ba0a6273bcb745425af2799ac6ad03e8d6e094dd2a7f52aa37957ceb4c49727"
+  },
+  {
+   "cik": 825542,
+   "sic": 2870,
+   "facts_sha256": "9d8ce4d020f4124853f5f3c2622ff086e765d0fbf65d030afb74fca3bc01a6dd"
+  },
+  {
+   "cik": 2134688,
+   "sic": 5140,
+   "facts_sha256": "96cbdba1257f34bc54c4be02f947e9a34715b903560f2a304266ae06fa8cbff9"
+  },
+  {
+   "cik": 1393818,
+   "sic": 6282,
+   "facts_sha256": "ab442d619dc03b89c989a19a92fb40f2c86af6448c5c91c6c200c61c57d3c0f1"
+  },
+  {
+   "cik": 887343,
+   "sic": 6022,
+   "facts_sha256": "48045b9d31288ece4499c03292463183fd95b45417591dd6a822fae9926ea127"
+  },
+  {
+   "cik": 1324404,
+   "sic": 2870,
+   "facts_sha256": "9c4a12835ede88da1bbb09222165058905d1db995811487ca3f61dc091ad5f87"
+  },
+  {
+   "cik": 1852244,
+   "sic": 4700,
+   "facts_sha256": "533b6e75075a57a2fe35feb25b2b1715b696528842448f0188996624d939cbe6"
+  },
+  {
+   "cik": 1639300,
+   "sic": 5331,
+   "facts_sha256": "75ec3961f113b7a987f4a76a5c5e93a47484889c5690bad9b6e56efe7be99955"
+  },
+  {
+   "cik": 732717,
+   "sic": 4813,
+   "facts_sha256": "ead456ea07e33e4ed499459a6c961293a483d68a0e5be8cf21a1af417be7f953"
+  },
+  {
+   "cik": 707549,
+   "sic": 3559,
+   "facts_sha256": "0bd4954824f0d92cb5ac48cde93a900e39ee4a197de77da0892a7c8ce24eed56"
+  },
+  {
+   "cik": 43920,
+   "sic": 3412,
+   "facts_sha256": "e9a9120e3278b8d824c5e4763815e8465e1869f6e916dd2f0ea8c2be5463d317"
+  },
+  {
+   "cik": 320335,
+   "sic": 6311,
+   "facts_sha256": "628b88744c5d23aec1ecf6906ab455c848f2b7d1f6b6f68b8340512c8f5399ab"
+  },
+  {
+   "cik": 1783879,
+   "sic": 6211,
+   "facts_sha256": "fb6272e8d98981e5be3dc14f40d786025ae1be609f394a290a83919083d88afa"
+  },
+  {
+   "cik": 1582961,
+   "sic": 7370,
+   "facts_sha256": "31811413bd5a0353e87640102a5796ab88deda276d982fd709b5839feb4a8b11"
+  },
+  {
+   "cik": 1428336,
+   "sic": 7389,
+   "facts_sha256": "66b8f9657189213134e2352e6310fda1f34b2991cf6758c5d4fcede1db91fdf1"
+  },
+  {
+   "cik": 6201,
+   "sic": 4512,
+   "facts_sha256": "dc8b6b0fa0f21bedf4f1c0ed58635dde80783f6e2ed7650b5bf2ce2e1a14df85"
+  },
+  {
+   "cik": 1567094,
+   "sic": 3531,
+   "facts_sha256": "b59000db036e4f681b9fc0785065964731deda7fc62117c0182a25050469f917"
+  },
+  {
+   "cik": 47217,
+   "sic": 3570,
+   "facts_sha256": "a4c44a082e5c534358d83f14086e89c294e71a127304790b934c65a588ded9a3"
+  },
+  {
+   "cik": 26324,
+   "sic": 3590,
+   "facts_sha256": "9a4ffcbc432f7dd58f625b2a89186541c7528587e20fb1c21ede511fccdb41a9"
+  },
+  {
+   "cik": 1086222,
+   "sic": 7389,
+   "facts_sha256": "66082b9b7162a4f54fd9bdc94aa76955d9f15ebdc9af2c6b007bccc85d370ab3"
+  },
+  {
+   "cik": 1585689,
+   "sic": 7011,
+   "facts_sha256": "6120df77c6a46fddead3164cb762911e24ae3c8a50006f889a47de4ace9c001b"
+  },
+  {
+   "cik": 24741,
+   "sic": 3357,
+   "facts_sha256": "c59e0f20868fbd890908c1bbb0171eceafcdb2b19b74abe56113f368567413ea"
+  },
+  {
+   "cik": 860730,
+   "sic": 8062,
+   "facts_sha256": "3c8b5fa2580875426ba6accad34508fde201d55575c4377598b6b4e5fe0c81da"
+  },
+  {
+   "cik": 5272,
+   "sic": 6331,
+   "facts_sha256": "d345c71d553f2ef746abd42ecf3a6b72ec917881966f268ecc18f53e878adb85"
+  },
+  {
+   "cik": 1637207,
+   "sic": 7997,
+   "facts_sha256": "ed81d5fbada6ce5958517cef1b21e9c571bb1a4166d88c618e8a0a02e369a87a"
+  },
+  {
+   "cik": 27904,
+   "sic": 4512,
+   "facts_sha256": "15ffd242528e39c08d4a025aeba82eee266dfc967864aed67bfd160a5592bbdd"
+  },
+  {
+   "cik": 1792789,
+   "sic": 7389,
+   "facts_sha256": "6e220a7637b4a8b99c1ced88148f5b13d7defda5189fb958a6f27a0945ff0768"
+  },
+  {
+   "cik": 1381197,
+   "sic": 6211,
+   "facts_sha256": "d53a5f123ed3d6433507144970d1fdeb0458c6a8e992a7d9097c5329df7aeeb0"
+  },
+  {
+   "cik": 1326380,
+   "sic": 5734,
+   "facts_sha256": "7f6cae705aeb56c32b57e80bcd8ea4435b8da0a0647d0de79c71c586f58fdb9f"
+  },
+  {
+   "cik": 16058,
+   "sic": 7373,
+   "facts_sha256": "b2b88bdaa120492267490a1f4531f621a071d60288c6f8fdb9a63a60d7e294ec"
+  },
+  {
+   "cik": 1122976,
+   "sic": 2821,
+   "facts_sha256": "292528643087d3dc13a963d2a5ba0a2a3722fa5f2fe738f67df8de7ece7f7a4b"
+  },
+  {
+   "cik": 1316835,
+   "sic": 5211,
+   "facts_sha256": "0669a973a6190d400a592b8cc831d86c6c7dabbdfab1a8c547c30e976f9e230a"
+  },
+  {
+   "cik": 1600033,
+   "sic": 2844,
+   "facts_sha256": "d23b54fa4c4993782746e4b9321c264682e84cda2ff48fb5c79bad90c1df268c"
+  },
+  {
+   "cik": 1637459,
+   "sic": 2030,
+   "facts_sha256": "5c04b9966c9080fe1c9e3ff5ba8c0f207ed0fb3a5fde2a7248ae27461f46aa3d"
+  },
+  {
+   "cik": 1057352,
+   "sic": 7389,
+   "facts_sha256": "e3e5f12383b4607991940936327306ad75a64a2fc2795073dd8e9b3fc5c6d270"
+  },
+  {
+   "cik": 2488,
+   "sic": 3674,
+   "facts_sha256": "677c08ad738d005fd91efc98ebf0a633baa58df6dea8d472dba1c3e504c1614b"
+  },
+  {
+   "cik": 1561550,
+   "sic": 7372,
+   "facts_sha256": "bbec869f70c5517cc3b940d0a1e5d5c3bb7197fb4d127878f3b8363eb96dbf64"
+  },
+  {
+   "cik": 711404,
+   "sic": 3851,
+   "facts_sha256": "c7d4ef027079347f1c413ce84b8a89a73900ad067c0a637a85d3b88bfe755988"
+  },
+  {
+   "cik": 20286,
+   "sic": 6331,
+   "facts_sha256": "7db707df2b3e8e60efa41436450596f548d2f68c6004b2ee8bf9739a66b70a7a"
+  },
+  {
+   "cik": 1045450,
+   "sic": 6798,
+   "facts_sha256": "fb7639365339ced46723c6f09e6a39653b9eb04ec0897dff46de242fa3b184e9"
+  },
+  {
+   "cik": 1111335,
+   "sic": 3714,
+   "facts_sha256": "5ac67b6712360dd59680fb2658d681f33a69a23d422ffd0c3bea0facbb13b2d1"
+  }
+ ]
+}

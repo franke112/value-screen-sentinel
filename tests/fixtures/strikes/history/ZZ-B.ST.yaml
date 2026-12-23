@@ -1,0 +1,806 @@
+ticker: ZZ-B.ST
+currency: SEK
+money_unit: thousands
+sources:
+  ar2025:
+    kind: pdf
+    file: sources/ZZ-B.ST_2025-FY_annual-financial-report_2026-04-24_en_a0.pdf
+  rel2024:
+    kind: pdf
+    file: sources/ZZ-B.ST_2024-FY_financial-statement-release_2025-02-27_en_a0.pdf
+  rel2023:
+    kind: pdf
+    file: sources/ZZ-B.ST_2023-FY_financial-statement-release_2024-02-27_en_a0.pdf
+  rel2022:
+    kind: pdf
+    file: sources/ZZ-B.ST_2022-FY_financial-statement-release_2023-02-28_en_a0.pdf
+  ar2020:
+    kind: pdf
+    file: sources/ZZ-B.ST_2020-FY_annual-financial-report_2021-06-07_en_a0.pdf
+  ar2018:
+    kind: pdf
+    file: sources/ZZ-B.ST_2018-FY_annual-financial-report_2019-04-30_en_a0.pdf
+  ar2017:
+    kind: pdf
+    file: sources/ZZ-B.ST_2017-FY_annual-financial-report_2018-04-24_en_a0.pdf
+  q3_2026:
+    kind: pdf
+    file: sources/ZZ-B.ST_2026-Q3_interim-report-q1-and-q3_2026-11-17_en_a0.pdf
+rows:
+- field: revenue
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 3172194
+  - 2094073
+  quote: Net sales 5 3,172,194 2,094,073
+  unit: thousands
+- field: revenue
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - 2094073
+  - 1674812
+  quote: Net sales 670,881 497,343 2,094,073 1,674,812
+  unit: thousands
+- field: revenue
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 1674812
+  - 1356008
+  quote: Net sales 497,343 400,571 1,674,812 1,356,008
+  unit: thousands
+- field: revenue
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - 1356008
+  - 1288481
+  quote: Net turnover 400,571 372,571 1,356,008 1,288,481
+  unit: thousands
+- field: revenue
+  source: ar2020
+  years:
+  - 2018
+  - 2017
+  - 2016
+  values:
+  - 532.9
+  - 495.1
+  - 436.1
+  quote: Net sales 1,074.4 710.8 532.9 495.1 436.1
+  unit: millions
+- field: revenue
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - 1074448
+  - 710777
+  quote: Net sales 5 1,074,448 710,777
+  unit: thousands
+- field: operating_profit
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 410029
+  - 219900
+  quote: Operating profit 410,029 219,900
+  unit: thousands
+- field: operating_profit
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - 219900
+  - 208833
+  quote: Operating profit 65,005 59,557 219,900 208,833
+  unit: thousands
+- field: operating_profit
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 208833
+  - 86986
+  quote: Operating profit 59,557 34,812 208,833 86,986
+  unit: thousands
+- field: operating_profit
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - 86986
+  - 115968
+  quote: Operating profit 34,811 20,844 86,986 115,968
+  unit: thousands
+- field: operating_profit
+  source: ar2020
+  years:
+  - 2018
+  - 2017
+  - 2016
+  values:
+  - 6.4
+  - 1.0
+  - 14.0
+  quote: Operating profit 86.6 14.8 6.4 1.0 14.0
+  unit: millions
+- field: operating_profit
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - 86578
+  - 14778
+  quote: OPERATING PROFIT 86,578 14,778
+  unit: thousands
+- field: equity
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 707199
+  - 386144
+  quote: Total equity 707,199 386,144
+  unit: thousands
+- field: equity
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - 386144
+  - 263800
+  quote: Total equity 386,144 263,800
+  unit: thousands
+- field: equity
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 263800
+  - 160373
+  quote: Total equity 263,800 160,373
+  unit: thousands
+- field: equity
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - 160373
+  - 151718
+  quote: Total equity 160,373 151,718
+  unit: thousands
+- field: equity
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - 94663
+  - 40287
+  quote: Total equity 94,663 40,287
+  unit: thousands
+- field: equity
+  source: ar2018
+  years:
+  - 2018
+  - 2017
+  values:
+  - 71515
+  - 80332
+  quote: SUMMA EGET KAPITAL 71 515 80 332
+  unit: thousands
+- field: equity
+  source: ar2017
+  years:
+  - 2016
+  values:
+  - 88463
+  quote: SUMMA EGET KAPITAL 80 332 88 463
+  unit: thousands
+- field: goodwill
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 268638
+  - 100377
+  quote: Goodwill 20 268,638 100,377
+  unit: thousands
+- field: goodwill
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - 100377
+  - 70999
+  quote: Goodwill 100,377 70,999
+  unit: thousands
+- field: goodwill
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 70999
+  - 72830
+  quote: Goodwill 70,999 72,830
+  unit: thousands
+- field: goodwill
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - 72830
+  - 40631
+  quote: Goodwill 72,830 40,631
+  unit: thousands
+- field: goodwill
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - 36593
+  - 33513
+  quote: Goodwill 14 36,593 33,513
+  unit: thousands
+- field: goodwill
+  source: ar2018
+  years:
+  - 2018
+  - 2017
+  values:
+  - 28743
+  - 33647
+  quote: Goodwill 28 743 33 647
+  unit: thousands
+- field: goodwill
+  source: ar2017
+  years:
+  - 2016
+  values:
+  - 38552
+  quote: Goodwill 33 647 38 552
+  unit: thousands
+- field: net_debt
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 19985
+  - 24619
+  quote: Lease liabilities 22 19,985 24,619
+  unit: thousands
+  add: true
+- field: net_debt
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 22005
+  - 21446
+  quote: Lease liabilities 22 22,005 21,446
+  unit: thousands
+  add: true
+- field: net_debt
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 771004
+  - 463050
+  quote: Cash and cash equivalents 28 771,004 463,050
+  unit: thousands
+  subtract: true
+- field: net_debt
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - 24619
+  - 34184
+  quote: Lease liabilities 24,619 34,184
+  unit: thousands
+  add: true
+- field: net_debt
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - 21446
+  - 19676
+  quote: Lease liabilities 21,446 19,676
+  unit: thousands
+  add: true
+- field: net_debt
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - 463050
+  - 321236
+  quote: Cash and bank balances 463,050 321,236
+  unit: thousands
+  subtract: true
+- field: net_debt
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 34184
+  - 31412
+  quote: Leasing liabilities 34,184 31,412
+  unit: thousands
+  add: true
+- field: net_debt
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 19676
+  - 18166
+  quote: Leasing liabilities 19,676 18,166
+  unit: thousands
+  add: true
+- field: net_debt
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 321236
+  - 161880
+  quote: Cash and bank balances 321,236 161,880
+  unit: thousands
+  subtract: true
+- field: net_debt
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - 31412
+  - 25025
+  quote: Leasing liabilities 31,412 25,025
+  unit: thousands
+  add: true
+- field: net_debt
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - 18166
+  - 13910
+  quote: Leasing liabilities 18,166 13,910
+  unit: thousands
+  add: true
+- field: net_debt
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - 161880
+  - 235732
+  quote: Cash and bank balances 161,880 235,732
+  unit: thousands
+  subtract: true
+- field: net_debt
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - 34012
+  - 33087
+  quote: Leasing liabilities 16 34,012 33,087
+  unit: thousands
+  add: true
+- field: net_debt
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - 10119
+  - 10730
+  quote: Leasing liabilities 16 10,119 10,730
+  unit: thousands
+  add: true
+- field: net_debt
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - 143218
+  - 76837
+  quote: Cash and cash equivalents 22 143,218 76,837
+  unit: thousands
+  subtract: true
+- field: net_debt
+  source: ar2018
+  years:
+  - 2018
+  - 2017
+  values:
+  - 45459
+  - 48419
+  quote: Kassa och bank 45 459 48 419
+  unit: thousands
+  subtract: true
+- field: net_debt
+  source: ar2017
+  years:
+  - 2016
+  values:
+  - 23323
+  quote: Kassa och bank 48 419 23 323
+  unit: thousands
+  subtract: true
+- field: operating_cash_flow
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 541870
+  - 303079
+  quote: Cash flow from operating activities 541,870 303,079
+  unit: thousands
+- field: operating_cash_flow
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - 309110
+  - 246140
+  quote: Cash flow from operating activities 179,823 30,391 309,110 246,140
+  unit: thousands
+- field: operating_cash_flow
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 246140
+  - 42857
+  quote: Cash flow from operating activities 30,391 7,664 246,140 42,857
+  unit: thousands
+- field: operating_cash_flow
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - 42857
+  - 153492
+  quote: Cash flow from operating activities 7,664 59,508 42,857 153,492
+  unit: thousands
+- field: operating_cash_flow
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - 97312
+  - 71266
+  quote: Cash flow from operating activities 97,312 71,266
+  unit: thousands
+- field: operating_cash_flow
+  source: ar2018
+  years:
+  - 2018
+  - 2017
+  values:
+  - 20435
+  - 38201
+  quote: Kassaflöde från den löpande verksamheten 20 435 38 201
+  unit: thousands
+- field: operating_cash_flow
+  source: ar2017
+  years:
+  - 2016
+  values:
+  - 10253
+  quote: Kassaflöde från den löpande verksamheten 38 201 10 253
+  unit: thousands
+- field: capex
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -5807
+  - -9823
+  quote: Investments in intangible fixed assets -5,807 -9,823
+  unit: thousands
+- field: capex
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -6101
+  - -4095
+  quote: Investments in tangible fixed assets -6,101 -4,095
+  unit: thousands
+- field: capex
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - -9823
+  - -10436
+  quote: Investments in intangible fixed assets -2,257 -2,713 -9,823 -10,436
+  unit: thousands
+- field: capex
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - -4095
+  - -1348
+  quote: Investments in tangible fixed assets -344 - -4,095 -1,348
+  unit: thousands
+- field: capex
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -10436
+  - -16835
+  quote: Investments in intangible fixed assets -2,713 -3,514 -10,436 -16,835
+  unit: thousands
+- field: capex
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -1348
+  - -8100
+  quote: Investments in tangible fixed assets - -1,046 -1,348 -8,100
+  unit: thousands
+- field: capex
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - -16835
+  - -5836
+  quote: Investments in intangible fixed assets -3,514 -1,973 -16,835 -5,836
+  unit: thousands
+- field: capex
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - -8100
+  - -3838
+  quote: Investments in tangible fixed assets -1,046 -852 -8,100 -3,838
+  unit: thousands
+- field: capex
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - -2321
+  - -4458
+  quote: Investments in intangible fixed assets -2,321 -4,458
+  unit: thousands
+- field: capex
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - -2561
+  - -2415
+  quote: Investments in tangible fixed assets -2,561 -2,415
+  unit: thousands
+- field: capex
+  source: ar2018
+  years:
+  - 2018
+  - 2017
+  values:
+  - -6236
+  - -4223
+  quote: Förvärv av immateriella anläggningstillgångar 12 -6 236 -4 223
+  unit: thousands
+- field: capex
+  source: ar2018
+  years:
+  - 2018
+  - 2017
+  values:
+  - -2410
+  - -609
+  quote: Förvärv av materiella anläggningstillgångar 13 -2 410 -609
+  unit: thousands
+- field: capex
+  source: ar2017
+  years:
+  - 2016
+  values:
+  - -6939
+  quote: Förvärv av immateriella anläggningstillgångar 12 -4 223 -6 939
+  unit: thousands
+- field: capex
+  source: ar2017
+  years:
+  - 2016
+  values:
+  - -2016
+  quote: Förvärv av materiella anläggningstillgångar 13 -609 -2 016
+  unit: thousands
+- field: acquisitions_paid
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -71020
+  - -23185
+  quote: Acquisition of assets -71,020 -23,185
+  unit: thousands
+- field: acquisitions_paid
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -8065
+  - -28308
+  quote: Acquisition of affiliated companies -8,065 -28,308
+  unit: thousands
+- field: acquisitions_paid
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - -23185
+  - 0
+  quote: Acquisition of assets - - -23,185 -
+  unit: thousands
+- field: acquisitions_paid
+  source: rel2024
+  years:
+  - 2024
+  - 2023
+  values:
+  - -28308
+  - 0
+  quote: Acquisition of affiliated companies - - -28,308 -
+  unit: thousands
+- field: acquisitions_paid
+  source: rel2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -134
+  - -10490
+  quote: Investments in financial fixed assets - -153 -134 -10,490
+  unit: thousands
+- field: acquisitions_paid
+  source: rel2022
+  years:
+  - 2022
+  - 2021
+  values:
+  - -10490
+  - -2308
+  quote: Investments in financial fixed assets -153 -80 -10,490 -2,308
+  unit: thousands
+- field: acquisitions_paid
+  source: ar2020
+  years:
+  - 2020
+  - 2019
+  values:
+  - -4502
+  - -183
+  quote: Investments in financial fixed assets -4,502 -183
+  unit: thousands
+- field: acquisitions_paid
+  source: ar2018
+  years:
+  - 2018
+  - 2017
+  values:
+  - -88
+  - -116
+  quote: Förvärv av dotterbolag och andra finansiella 14 -88 -116
+  unit: thousands
+- field: acquisitions_paid
+  source: ar2017
+  years:
+  - 2016
+  values:
+  - -764
+  quote: Förvärv av dotterbolag och andra finansiella 14 -116 -764
+  unit: thousands
+- field: shares
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  - 2023
+  - 2022
+  - 2021
+  values:
+  - 37530107
+  - 36880408
+  - 34612867
+  - 34307847
+  - 35092535
+  quote: for the period with full dilution 37,530,107 36,880,408 34,612,867 34,307,847 35,092,535
+  unit: whole
+- field: shares
+  source: ar2018
+  years:
+  - 2018
+  - 2017
+  - 2016
+  values:
+  - 34280025
+  - 34081395
+  - 33780025
+  quote: Antal utställda aktier i genomsnitt för perioden vid full 34 280 025 34 081 395 33 780 025
+  unit: whole
+business:
+  text: Zinzino sells test-based, personalised dietary supplements (Omega-3 Balance concept) and skin care through
+    independent distributors in more than 100 markets, and owns contract manufacturers in Norway; customers return
+    on subscriptions built around a dried-blood-spot test retaken every few months.
+  source: q3_2026
+  quote: global direct sales company from Scandinavia
+notes: 'Hand-read 2026-11-17 from the issuer PDFs (subagent draft, rows machine-checked by vss history --check).
+  FY2016-2018 are K3 (pre-IFRS 16, no lease liabilities); 2016-2018 revenue and operating profit are the AR2020
+  key table (2018 IFRS-restated). acquisitions_paid for 2019-2023 is the whole investments-in-financial-assets line
+  (an upper bound: it holds the cash part of VMA Life 2020 and Enhanzz 2022). MUCH OF THE ACQUISITION PRICE IS PAID
+  IN NEWLY ISSUED SHARES AND CONTINGENT CONSIDERATION, which no cash line sees: 2025 cash 79m against ~258m of 2025
+  purchase prices; 2026 ItWorks 273m and Sanki 75m almost wholly in shares. Issuer prints no organic growth.'

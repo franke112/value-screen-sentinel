@@ -1,0 +1,39 @@
+ticker: DHI
+dated: '2026-11-19'
+ruling: E140(3)-(4)
+money: whole units of the reporting currency
+money_unit: whole
+basis_balance_sheet: '2026-09-30'
+searched:
+- 'EDGAR submissions: every 8-K, 10-Q and 10-K filed after the basis balance-sheet date, read by item number
+  (scan 2026-11-19): 8-K 2026-10-26 item 5.02 (a director appointed), 8-K 2026-10-29 items 2.02/9.01 (Q4
+  FY2026 release), 10-K 2026-11-18 (FY2026). No 1.01, 2.01 or 8.01 item after 2026-09-30.'
+- 10-K FY2026 MD&A 'Business Acquisition' and the cash flow statement ('Payments related to business
+  acquisitions, net of cash acquired (124.1)')
+- 'issuer press releases and news search (2026-11-19) -- FY2027 outlook (revenue 30-32bn, closings
+  79,000-84,000), dividend raised to 0.50 a quarter, RSU grant to the executive chairman; no deal announced'
+deals:
+- name: SK Builders (homebuilding operations, Greenville SC)
+  date: '2025-10-01'
+  status: closed
+  closed: '2025-10-31'
+  low: 80000000.0
+  high: 80000000.0
+  fcf: 0
+  source: '10-K FY2026 MD&A: "In October 2025, we acquired the homebuilding operations of SK Builders for
+    approximately $80 million in cash." The day of closing is not printed; the last day of October is
+    taken. Inside the basis year: its cash is in FY2026 acquisitions_paid and gone from the 2026-09-30 sheet.'
+- name: Clearview Homes (homebuilding operations, Detroit MI)
+  date: '2026-07-01'
+  status: closed
+  closed: '2026-07-31'
+  low: 40000000.0
+  high: 40000000.0
+  fcf: 0
+  source: '10-K FY2026 MD&A: "In July 2026, we acquired the homebuilding operations of Clearview Homes for
+    approximately $40 million in cash. Clearview Homes operates in and around Detroit, Michigan." The day
+    of closing is not printed; the last day of July is taken. Inside the basis year: its cash is in FY2026
+    acquisitions_paid and gone from the 2026-09-30 sheet.'
+none_found: false
+notes: Forestar (62% owned) is consolidated; its 38% is noncontrolling interest. No deal after the basis
+  balance sheet found.

@@ -1,0 +1,42 @@
+ticker: EVO.ST
+dated: '2026-11-17'
+ruling: E140(3)-(4), E140.2, E142(4)
+money: EUR whole
+money_unit: whole
+basis_balance_sheet: '2026-09-30'
+searched:
+- 'Interim reports Q4 2025, Q1, Q2 and Q3 2026 (notes 5 business combinations and contingent considerations), read by a fetch
+  agent and checked by the session'
+- 'Annual Report 2025 notes 18-19 and the Level 3 table (contingent consideration 79,851k at 2025-12-31)'
+- 'Nasdaq Stockholm feed for Evolution AB to 2026-11-17 (vss nordic), read by the session: weekly buyback notices; 2026-08-24
+  board statement on Candle Lake Limited''s mandatory cash offer of SEK 695 (Candle Lake above 30 %); EGM 2026-09-22
+  cancelling 16,168,492 repurchased shares; 2026-11-08 continuance of the EUR 2bn buyback (1,324.7m spent by 2026-11-06,
+  675.3m left). No acquisition or divestment after the cut.'
+deals:
+- name: Live casino studio operation in Argentina (bought from a competitor leaving the market)
+  date: '2026-03-31'
+  status: closed
+  closed: '2026-03-31'
+  low: 6015000
+  high: 6015000
+  fcf: 0
+  source: 'Q3 2026 report Note 5 pp.15-16 (Q1 report p.2): EUR 6.015m cash; net assets 204k, goodwill 5,811k. Closed in Q1 2026
+    (no day printed; the quarter end is used), before the cut: in the 2026-09-30 balance sheet. No filed FCF for the
+    operation: fcf 0.'
+- name: Contingent consideration still due (Big Time Gaming to 2031, Nolimit City, Arcadia)
+  date: '2027-06-30'
+  status: pending
+  closed: null
+  low: 35866000
+  high: 53731000
+  fcf: 0
+  source: 'Interim reports print only the non-current part: Q3 2026 p.9 "Other non-current liabilities 35,866" (55,221 of
+    55,251 at 2025-12-31 was contingent consideration). High = AR 2025 Level 3 total 79,851 less the 26,120 paid Jan-Sep 2026
+    (Q3 p.16: NLC -11,129, BTG -14,560, Arcadia -431) = 53,731, before accretion and revaluation. Payments after the cut, so
+    in the bridge at the high end.'
+none_found: false
+notes: 'Galaxy Gaming (agreed 2024, USD ~85m cash) was TERMINATED in July 2026 (fee USD 5.2m, expensed in Q3): not a deal.
+  Buybacks after the cut (about EUR 0.2bn from 2026-10-01 to 11-06) move cash and shares together and are left out of
+  both: the bridge is the 2026-09-30 cash, the divisor the Q3 diluted average 189,082,752 (E91) against 182,301,029
+  outstanding at the quarter end -- the average overstates the count after a quarter of heavy buying, so the value per
+  share is understated, not overstated.'

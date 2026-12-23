@@ -1,0 +1,30 @@
+# ticker -> the identifier its REGULATOR'S archive keys on, for listings that
+# neither EDGAR, Nasdaq Nordic nor NewsWeb carries (vss/oam.py). Read by the
+# nightly queue: a watched name with no feed is a name whose report nobody
+# sees -- AUTO.L's half year of 2026-11-05 lay unread until 2026-12-21.
+issuers:
+  AUTO.L:
+    service: fca-nsm
+    id: 213800QLK9BZILB1DI86        # LEI, as the archive's own records carry it
+    company: AUTOTRADER GROUP PLC
+    resolved: 2026-12-21
+  RMV.L:
+    service: fca-nsm
+    id: 2138001JXGCFKBXYB828
+    company: RIGHTMOVE PLC
+    resolved: 2026-12-21
+  RKT.L:
+    service: fca-nsm
+    id: 5493003JFSMOJG48V108
+    company: RECKITT BENCKISER GROUP PLC
+    resolved: 2026-12-21
+  MC.PA:
+    service: amf
+    id: FR0000121014                # ISIN
+    company: LVMH
+    resolved: 2026-12-21
+  SAP.DE:
+    service: sec                    # files 20-F and 6-K on EDGAR
+    id: 1000184                     # CIK
+    company: SAP SE
+    resolved: 2026-12-21

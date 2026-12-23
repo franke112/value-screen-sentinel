@@ -1,0 +1,405 @@
+ticker: SF.ST
+currency: SEK
+money_unit: whole
+sources:
+  xbrl:
+    kind: esef-ixbrl
+    fetched: '2026-11-17'
+    packages:
+    - file: sources/SF.ST_2021-FY_annual-financial-report_2022-04-19_en_a0.zip
+      sha256: 16d9227bc2b7796d953a8e6eda54490400255dada67631178dd4a06f22cfe4eb
+      filed: '2022-04-19'
+      lei: 529900SYKCO4GYBTIJ54
+    - file: sources/SF.ST_2022-FY_annual-financial-report_2023-04-20_en_a0.zip
+      sha256: 221f6371c921aeb5f154b8e9cec2fa749a2509473857b78a0b562a00d9b82230
+      filed: '2023-04-20'
+      lei: 529900SYKCO4GYBTIJ54
+    - file: sources/SF.ST_2023-FY_annual-financial-report_2024-04-22_en_a0.zip
+      sha256: 6f0f0e94b026a83f7b66ec8c3529e476c3af4cf8529abd0d7a931359507ff6b3
+      filed: '2024-04-22'
+      lei: 529900SYKCO4GYBTIJ54
+    - file: sources/SF.ST_2024-FY_annual-financial-report_2025-04-22_en_a0.zip
+      sha256: 3467914c3dcc2aa219687da627fa0daa94555b4b2b34f25299e5cbed9962d670
+      filed: '2025-04-22'
+      lei: 529900SYKCO4GYBTIJ54
+    - file: sources/SF.ST_2025-FY_annual-financial-report_2026-04-22_en_a0.zip
+      sha256: e5921c3bc58e48b3eb41ac7d64c0227878ab0f07c7a0111fbed3501af4d54251
+      filed: '2026-04-22'
+      lei: 529900SYKCO4GYBTIJ54
+    capex_withheld: 'the issuer tags capital expenditure in its own extension concepts, which are not read: stil:PurchaseOfIntangibleAssets'
+  ar2019:
+    kind: pdf
+    file: sources/SF.ST_2019-FY_annual-financial-report_2020-04-23_en_a0.pdf
+  ar2020:
+    kind: pdf
+    file: sources/SF.ST_2020-FY_annual-financial-report_2021-04-20_en_a0.pdf
+  ar2021:
+    kind: pdf
+    file: sources/SF.ST_2021-FY_annual-financial-report_2022-04-19_en_a0.pdf
+  ar2022:
+    kind: pdf
+    file: sources/SF.ST_2022-FY_annual-financial-report_2023-04-20_en_a0.pdf
+  ar2023:
+    kind: pdf
+    file: sources/SF.ST_2023-FY_annual-financial-report_2024-04-22_en_a0.pdf
+  ar2025:
+    kind: pdf
+    file: sources/SF.ST_2025-FY_annual-financial-report_2026-04-22_en_a0.pdf
+rows:
+- field: revenue
+  source: xbrl
+  tag: Revenue
+  years:
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 5455000000.0
+  - 7058000000.0
+  - 6982000000.0
+  - 6737000000.0
+  - 5710000000.0
+- field: operating_profit
+  source: xbrl
+  tag: ProfitLossFromOperatingActivities
+  years:
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1034000000.0
+  - 850000000.0
+  - 754000000.0
+  - -6455000000.0
+  - -1744000000.0
+- field: operating_cash_flow
+  source: xbrl
+  tag: CashFlowsFromUsedInOperatingActivities
+  years:
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1620000000.0
+  - 2028000000.0
+  - 1690000000.0
+  - 1687000000.0
+  - 1469000000.0
+- field: acquisitions_paid
+  source: xbrl
+  tag: CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities
+  years:
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 3317000000.0
+  - 2724000000.0
+  - 838000000.0
+  - 444000000.0
+  - 606000000.0
+- field: equity
+  source: xbrl
+  tag: EquityAttributableToOwnersOfParent
+  years:
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 9772000000.0
+  - 14237000000.0
+  - 13838000000.0
+  - 7483000000.0
+  - 3987000000.0
+- field: goodwill
+  source: xbrl
+  tag: Goodwill
+  years:
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 12752000000.0
+  - 16043000000.0
+  - 15595000000.0
+  - 9898000000.0
+  - 6903000000.0
+- field: shares
+  source: xbrl
+  tag: AdjustedWeightedAverageShares
+  years:
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 367143219.0
+  - 483877769.0
+  - 512191294.0
+  - 512265235.0
+  - 504688710.0
+  unit: whole
+- field: revenue
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - 1967
+  - 1325
+  quote: Net revenues 6 1,967 1,325
+  unit: millions
+- field: operating_profit
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - 517
+  - 353
+  quote: Operating profit 517 353
+  unit: millions
+- field: operating_cash_flow
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - 484
+  - 210
+  quote: Cash flow from operating activities 484 210
+  unit: millions
+- field: capex
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - -248
+  - -160
+  quote: Purchase of intangible assets 17 –248 –160
+  unit: millions
+- field: capex
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - -7
+  - -4
+  quote: Purchase/sale of property, plant and equipment –7 –4
+  unit: millions
+- field: acquisitions_paid
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - -996
+  - -124
+  quote: Acquisition of operation 16 –996 –124
+  unit: millions
+- field: equity
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - 1942
+  - 1081
+  quote: Total equity attributable to equity holders of the parent 1,942 1,081
+  unit: millions
+- field: goodwill
+  source: ar2019
+  years:
+  - 2019
+  values:
+  - 2211
+  quote: Goodwill 17, 18 2,211
+  unit: millions
+- field: revenue
+  source: ar2020
+  years:
+  - 2020
+  values:
+  - 3991
+  quote: Net revenues 5,6 3,991 1,967
+  unit: millions
+- field: operating_profit
+  source: ar2020
+  years:
+  - 2020
+  values:
+  - 993
+  quote: Operating profit 993 517
+  unit: millions
+- field: operating_cash_flow
+  source: ar2020
+  years:
+  - 2020
+  values:
+  - 1251
+  quote: Cash flow from operating activities 1,251 484
+  unit: millions
+- field: acquisitions_paid
+  source: ar2020
+  years:
+  - 2020
+  values:
+  - -4273
+  quote: Acquisition of operation, net of cash acquired 13 –4,273 –996
+  unit: millions
+- field: equity
+  source: ar2020
+  years:
+  - 2020
+  values:
+  - 6129
+  quote: Total equity attributable to Parent Company shareholders 6,129 1,942
+  unit: millions
+- field: goodwill
+  source: ar2020
+  years:
+  - 2020
+  values:
+  - 7929
+  quote: Goodwill 7,929 2,211
+  unit: millions
+- field: capex
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - -621
+  - -444
+  quote: Purchase of intangible assets 14 -621 -444
+  unit: millions
+- field: capex
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - -15
+  - -19
+  quote: Purchase/sale of property, plant and equipment 17 -15 -19
+  unit: millions
+- field: capex
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -805
+  - -996
+  quote: Purchase of intangible assets 14 –805 –996
+  unit: millions
+- field: capex
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -28
+  - -30
+  quote: Purchase/sale of property, plant and equipment 17 –28 –30
+  unit: millions
+- field: capex
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -507
+  - -598
+  quote: Purchase of intangible assets 14 –507 –598
+  unit: millions
+- field: capex
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -13
+  - -21
+  quote: Purchase/sale of property, plant and equipment 17 –13 –21
+  unit: millions
+- field: organic_growth_pct
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  - 2023
+  - 2022
+  - 2021
+  values:
+  - -10.2
+  - -2.5
+  - -5.9
+  - -1.4
+  - -7.8
+  quote: Organic growth, % –10.2 –2.5 –5.9 –1.4 –7.8
+- field: organic_growth_pct
+  source: ar2021
+  years:
+  - 2020
+  values:
+  - 15.9
+  quote: Organic growth, % -7.8 15.9
+- field: net_debt
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - 3649
+  - 1814
+  quote: Net debt 3,649 1,814
+  unit: millions
+- field: net_debt
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 4115
+  - 3826
+  quote: Net debt 4,115 3,826
+  unit: millions
+- field: net_debt
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 3747
+  - 4093
+  quote: Net debt 3,747 4,093
+  unit: millions
+business:
+  text: Stillfront develops and runs free-to-play mobile and web games (Supremacy, Jawaker, BitLife, Big Farm, Empire, Albion,
+    Ludo Club) for about 38 million monthly players, who pay in-game; players return to the communities of games they have
+    played for years.
+  source: ar2025
+  quote: We develop digital games for a diverse gaming audience and our broad games portfolio is enjoyed by
+notes: 'Hand rows 2018-2020 (ar2019, ar2020) and capex every year added 2026-11-17: the ESEF packages tag capex in the issuer''s
+  extension concepts (not read) and reach back only to 2021. AR 2021 restates 2020''s capex (intangibles -444 against -462
+  in AR 2020; PP&E -19 against -1); the newer source stands. Operating profit 2024 and 2025 carries impairments of 6.9bn and
+  2.3bn (the 2020-22 deals overpaid). Organic 2019 (18 %, AR 2020 p.114 in SEK m and %) is left out: printed as ''Organic
+  growth 313 16 236 18'', a layout the read-back cannot place. Net debt is the company''s own measure (bonds + credit institutions
+  + term loan + equity swap + currency derivatives - cash; leases and earnout provisions OUT), as each annual report prints
+  it for two years.'

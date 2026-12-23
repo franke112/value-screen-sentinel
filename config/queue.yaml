@@ -1,0 +1,824 @@
+# PUBLIC COPY: the owner's share counts are written NN and his amounts NNN
+# (tools/mask_amounts.py). Prices, values and rulings are as they stand.
+# THE QUEUE -- every name we have valued (owner, 2026-11-05).
+# Built by tools/build_queue.py: kind=strike rows are HARVESTED from the
+# newest reference/<T>-STRIKE-*.md and the watchlist; kind=machine and
+# kind=rough rows and the hand fields (sell_at, note, gate_*) are kept.
+# Read nightly by `vss queue`, which NOTIFIES and writes nothing else.
+#
+# Values are in the TRADING unit (GBX listings x100). The buy line is the
+# watchlist's MBP rule (base x E90 cushion by tier); a name with no tier has
+# a LOOK line instead (base x 0.85 for a strike, x 0.75 for machine/rough),
+# which says "strike it properly now", never "buy".
+#
+# portfolio_sek: every security on the owner's Avanza as read on
+# portfolio_as_of (the index funds and the shares; the savings-account buffer is
+# NOT in it). For the section 7 ceiling (E157: one name at most 6% of it) on
+# every HELD row with shares. The statement behind it is in konto/ (private);
+# what it was before is in this file's git history. No amount is written in
+# this text: the one that stood here was behind the
+# figure below it (2026-12-23). Hand fields
+# base_cap / bear_cap / bull_cap: a lower value a later ruling gives before
+# the next strike (E154), dropped by this builder once the name is struck
+# again; exit_pending: a sell decided and not yet carried out, reminded weekly;
+# override: the owner set a rule aside for the name {rule, overrides, reason,
+# standing, expires, since}, printed beside the line it touches.
+portfolio_sek: null      # not published
+portfolio_as_of: '2026-11-27'
+names:
+- ticker: ACAD.ST
+  kind: strike
+  ccy: SEK
+  bear: 110.63
+  base: 158.74
+  bull: 181.95
+  source: reference/ACAD.ST-STRIKE-2026-10-27-goodwill.md
+  status: HELD
+  tier: 3
+  stop: none
+  sell_at:
+  - price: 150
+    action: halve (NN of NN) -- owner 2026-11-04, confirmed 2026-12-09 (the E157 trim is set aside by
+      the owner's override, 2026-11-08; the money is split (owner 2026-12-17 'sälja halva där o smaska
+      in på kaspi hälften av dessa pengar', agreed by the session, E141) -- ~NNN SEK to KSPI (CANDIDATE,
+      sift 2026-12-17; ~4.9 % of the portfolio, under the 6 % cap -- no more, for the tenge and country
+      risk), the other half to DECK after its Q3 FY2027 read)
+  - price: 158.74
+    action: sell the rest (NN) at fv_base -- owner 2026-12-09 ("skriv in säljnivåerna"); follows fv_base
+      if a re-strike moves it. Over base the margin is gone and the money goes to the readied replacement
+      (owner 2026-12-09; order -- a reviewed new name at base/price >= ~1.3, else add to GNTX/CENTA).
+      The replacement is DECK (WATCH-PRICED 2026-12-10, owner holds NN share to follow)
+  shares: null      # not published
+  entry: 117.75
+  override:
+    rule: owner
+    overrides: E157
+    reason: ägarens val
+    standing: EXPIRY
+    expires: vid nästa ACAD-rapport (Q2 2026/27, 2027-02-01)
+    since: '2026-11-08'
+    accounting: NN aktier = NNN SEK = 24,4 % av NNN; enligt E157 NN aktier; NN (NNN SEK)
+      hade sålts till Avanza Zero
+    counterfactual: watchlist ACAD.ST sales:, 2026-11-06, NN at 124.80 to Avanza Zero (overrides E157)
+    replaces: exit_pending OPEN (E157 trim, restored by the E160 revert 9cd5588)
+- ticker: ACN
+  kind: strike
+  ccy: USD
+  bear: 167.04
+  base: 275.51
+  bull: 353.6
+  source: reference/ACN-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: 2
+  stop: null
+  base_cap: 240.32
+  base_cap_why: E154 rörelsekapital
+  bear_cap: 144.39
+  bull_cap: 308.33
+  base_cap_since: '2026-11-07'
+- ticker: ALV
+  kind: strike
+  ccy: USD
+  bear: -18.41
+  base: 71.74
+  bull: 99.72
+  source: reference/ALV-STRIKE-2026-10-27-check.md
+  status: DROPPED
+  tier: null
+  stop: null
+  base_cap: 71.14
+  base_cap_why: E166 rörelsekapital
+  bear_cap: -18.44
+  bull_cap: 98.94
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: AMAT
+  kind: machine
+  ccy: USD
+  bear: null
+  base: 107.78
+  bull: null
+  source: reference/BROKERS-VS-FV-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: Applied Materials
+- ticker: AOS
+  kind: strike
+  ccy: USD
+  bear: 38.29
+  base: 64.37
+  bull: 85.58
+  source: reference/AOS-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  name: A. O. Smith
+  base_cap: 64.3
+  base_cap_why: E166 rörelsekapital
+  bear_cap: 38.25
+  bull_cap: 85.49
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: AUTO.L
+  kind: strike
+  ccy: GBX
+  bear: 374.0
+  base: 514.0
+  bull: 673.0
+  source: reference/AUTO.L-STRIKE-2026-12-21.md
+  status: WATCH-PRICED
+  tier: 3
+  stop: null
+  gate_until: '2027-05-20'
+  gate_event: Full-year results FY2027, expected about 2027-05-20 (FY2026 came 2026-05-21)
+- ticker: AVGO
+  kind: machine
+  ccy: USD
+  bear: 33.32
+  base: 57.62
+  bull: 57.62
+  source: reference/CYBER-FONDER-FV-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: Broadcom
+- ticker: BETS-B.ST
+  kind: strike
+  ccy: SEK
+  bear: 68.58
+  base: 139.85
+  bull: 202.27
+  source: reference/BETS-B.ST-STRIKE-2026-11-30.md
+  status: PIPELINE
+  tier: null
+  stop: null
+- ticker: BIOMAR.CO
+  kind: rough
+  ccy: DKK
+  bear: 79.1
+  base: 122.3
+  bull: 182.8
+  source: reference/PLACERA-KOPREK-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: BioMar
+- ticker: BKNG
+  kind: strike
+  ccy: USD
+  bear: -2.96
+  base: 218.18
+  bull: 281.48
+  source: reference/BKNG-STRIKE-2026-10-28-e148.md
+  status: WATCH-GATED
+  tier: null
+  stop: null
+  gate_until: '2027-04-27'
+  gate_event: Q1 2027 results
+  base_cap: 168.5
+  base_cap_why: E166 rörelsekapital
+  bear_cap: -8.55
+  bull_cap: 219.18
+  correction:
+    since: '2026-11-08'
+    text: 'TITTA ÅTERKALLAD (raden i köns tabell; spärrad till 2027-04-27, aldrig skickad som meddelande).
+      "Deferred merchant bookings and other current liabilities" (kundförskott) saknades i den gamla taggsumman;
+      nu rörelsekapital enligt E166 och E140.1(2). base 204,27 -> 168,50, titta-linje 173,63 -> 143,22;
+      kurs 160,67 (2026-11-06) ligger nu över. reference/run-records/BKNG-2026-11-08-e166.json [beslutat
+      av sessionen 2026-11-08: samma rättelse som ägaren bad om för NVR]'
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: BOUV.OL
+  kind: strike
+  ccy: null
+  bear: 46.07
+  base: 54.42
+  bull: 69.34
+  source: reference/BOUV.OL-STRIKE-2026-10-27-check.md
+  status: OFF-WATCHLIST
+  tier: null
+  stop: null
+  name: Bouvet
+- ticker: CENTA
+  kind: strike
+  ccy: USD
+  bear: 23.26
+  base: 46.02
+  bull: 61.22
+  source: reference/CENTA-STRIKE-2026-11-26.md
+  status: HELD
+  tier: null
+  stop: none
+  shares: null      # not published
+- ticker: CMCSA
+  kind: strike
+  ccy: USD
+  bear: 7.24
+  base: 30.91
+  bull: 40.55
+  source: reference/CMCSA-STRIKE-2026-11-16.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+- ticker: CPRT
+  kind: strike
+  ccy: USD
+  bear: 20.42
+  base: 23.3
+  bull: 23.3
+  source: reference/CPRT-STRIKE-2026-12-21.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+- ticker: CROX
+  kind: strike
+  ccy: USD
+  bear: -18.94
+  base: 171.83
+  bull: 250.1
+  source: reference/CROX-STRIKE-2026-10-27-check.md
+  status: DROPPED
+  tier: null
+  stop: null
+  base_cap: 170.97
+  base_cap_why: E166 rörelsekapital
+  bear_cap: -18.94
+  bull_cap: 248.9
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: CSCO
+  kind: machine
+  ccy: USD
+  bear: 1.65
+  base: 16.53
+  bull: 38.08
+  source: reference/CYBER-FONDER-FV-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: Cisco
+- ticker: CTSH
+  kind: strike
+  ccy: USD
+  bear: 47.21
+  base: 69.42
+  bull: 79.99
+  source: reference/CTSH-STRIKE-2026-10-28-organic.md
+  status: HELD
+  tier: 3
+  stop: none
+  base_cap: 58.03
+  base_cap_why: E154.1 rörelsekapital
+  bear_cap: 39.08
+  bull_cap: 68.61
+  shares: null      # not published
+  entry: 58.097
+  exit_pending:
+    since: '2026-10-29'
+    why: tesstopp 4.2.3 (två sänkta prognoser), hela posten, NN aktie (Avanza 2026-11-08 visar NNN SEK;
+      var 3)
+  base_cap_since: '2026-11-08'
+- ticker: DECK
+  kind: strike
+  ccy: USD
+  bear: 87.32
+  base: 160.03
+  bull: 160.03
+  source: reference/DECK-STRIKE-2026-12-10.md
+  status: WATCH-PRICED
+  tier: 3
+  stop: none
+  note: 'WATCH-PRICED 2026-12-10 (E141, session; tier 3: base growth at the E144 cap vs a ~+4% guide;
+    the readied ACAD.ST replacement). PIPELINE 2026-12-09 (E141): the gate was the struck Gate 1 catalyst
+    limb; Q2 FY2027 read (guide cut to 5.700-5.725bn); re-struck 2026-12-10 with FY2017 forgiven (Sanuk
+    impairment, B7(2)): not cyclical, bear 26.83 -> 87.32, base 123.45 -> 160.03 (base growth is the E144
+    8% cap)'
+  gate_until: '2027-02-01'
+  gate_event: 'Q3 FY2027 (julkvartalet, rapport ~slutet av januari): UGG-julen, HOKA-tillväxt, bruttomarginal
+    -- läs innan köp; DECK är ACAD-ersättaren'
+- ticker: DELL
+  kind: machine
+  ccy: USD
+  bear: null
+  base: 112.59
+  bull: null
+  source: reference/BROKERS-VS-FV-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: Dell Technologies
+- ticker: DHI
+  kind: strike
+  ccy: USD
+  bear: 55.94
+  base: 153.65
+  bull: 160.62
+  source: reference/DHI-STRIKE-2026-11-19.md
+  status: PIPELINE
+  tier: null
+  stop: null
+  look_at: 142.61
+  note: PIPELINE 2026-11-16 (owner -- till granskning). Re-struck 2026-11-19 on the FY2026 10-K -- base
+    153.65 at 144.39 (0.94x), bear 55.94 (-61 %); Q4 ROIIC 8.0 % fails (information); ready for /review
+    DHI
+  name: D.R. Horton
+- ticker: EVO.ST
+  kind: strike
+  ccy: SEK
+  bear: 666.19
+  base: 1032.95
+  bull: 1318.48
+  source: reference/EVO.ST-STRIKE-2026-11-17.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  note: Struck 2026-11-17 in EUR, E24 at EUR->SEK 11.1142 (frozen); 1.18x, at the line; bear 666 SEK (-24
+    %). Q1-Q4 pass; growth a registered view 3/-2/6 %; Candle Lake >30 % owner; divisor conservative ~4
+    %
+  name: Evolution AB
+- ticker: GDDY
+  kind: strike
+  ccy: USD
+  bear: 40.22
+  base: 95.79
+  bull: 157.47
+  source: reference/GDDY-STRIKE-2026-12-21.md
+  status: WATCH-PRICED
+  tier: 3
+  stop: null
+  gate_until: '2027-02-23'
+  gate_event: Q4 2026 results and FY2027 guidance, expected about 2027-02-23 (FY2025 came 2026-02-24)
+- ticker: GM
+  kind: strike
+  ccy: USD
+  bear: 47.3
+  base: 117.7
+  bull: 154.56
+  source: reference/GM-STRIKE-2026-11-16.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+- ticker: GNTX
+  kind: strike
+  ccy: USD
+  bear: 15.71
+  base: 27.45
+  bull: 29.62
+  source: reference/GNTX-STRIKE-2026-10-27.md
+  status: HELD
+  tier: 2
+  stop: none
+  base_cap: 27.08
+  base_cap_why: E166 rörelsekapital
+  bear_cap: 15.49
+  bull_cap: 29.25
+  shares: null      # not published
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: HEM.ST
+  kind: strike
+  ccy: SEK
+  bear: 14.25
+  base: 46.85
+  bull: 78.71
+  source: reference/HEM.ST-STRIKE-2026-12-06.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+- ticker: HIAB.HE
+  kind: rough
+  ccy: EUR
+  bear: 33.1
+  base: 50.6
+  bull: null
+  source: reference/PLACERA-KOPREK-2026-11-03.md
+  status: OFF-WATCHLIST
+  note: Labrie (EVS) bought 07-01 on bank debt; deal return ~7% < r
+  name: Hiab
+- ticker: HPQ
+  kind: machine
+  ccy: USD
+  bear: 8.82
+  base: 22.67
+  bull: null
+  source: reports/NEWSDROP-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: HP Inc
+- ticker: HRB
+  kind: strike
+  ccy: USD
+  bear: -4.65
+  base: 68.38
+  bull: 96.54
+  source: reference/HRB-STRIKE-2026-10-27-check.md
+  status: WATCH-GATED
+  tier: null
+  stop: null
+  gate_until: '2027-05-07'
+  gate_event: Q3 FY2027 (tax season) -- condition 2 of the gate
+  base_cap: 72.8
+  base_cap_why: E166 + B7 (FY2020 ett reparerat år, ej cyklisk)
+  bear_cap: 35.86
+  bull_cap: 96.61
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: INGR
+  kind: machine
+  ccy: USD
+  bear: -12.62
+  base: 102.48
+  bull: 112.09
+  source: tools/warren.py 2026-11-07 (screen top 20)
+  status: OFF-WATCHLIST
+  note: 'passes Q1-Q4 at 0.90x base; bear negative (debt from deals, Gemini note 10-20): read the leverage
+    before any strike'
+  name: Ingredion
+- ticker: INTU
+  kind: machine
+  ccy: USD
+  bear: 201.06
+  base: 301.71
+  bull: 301.71
+  source: tools/warren.py 2026-11-07 (screen)
+  status: OFF-WATCHLIST
+  note: passes Q1-Q4; 1.13x base
+  name: Intuit
+- ticker: KEYS
+  kind: machine
+  ccy: USD
+  bear: null
+  base: 48.51
+  bull: null
+  source: reference/BROKERS-VS-FV-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: Keysight
+- ticker: KO
+  kind: machine
+  ccy: USD
+  bear: 12.38
+  base: 28.11
+  bull: 41.62
+  source: tools/warren.py 2026-11-05
+  status: OFF-WATCHLIST
+  note: the business passes Q1-Q4; the price is 3.4x base
+  name: Coca-Cola
+- ticker: LIAB.ST
+  kind: strike
+  ccy: SEK
+  bear: -5.29
+  base: 66.68
+  bull: 123.14
+  source: reference/LIAB.ST-STRIKE-2026-10-27-check.md
+  status: DROPPED
+  tier: 2
+  stop: null
+- ticker: LII
+  kind: strike
+  ccy: USD
+  bear: 92.28
+  base: 309.69
+  bull: 309.69
+  source: reference/LII-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  name: Lennox International
+  base_cap: 307.66
+  base_cap_why: E166 rörelsekapital
+  bear_cap: 91.53
+  bull_cap: 307.66
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: LOPE
+  kind: strike
+  ccy: USD
+  bear: 4.96
+  base: 136.56
+  bull: 146.29
+  source: reference/LOPE-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  base_cap: 135.99
+  base_cap_why: E166 rörelsekapital
+  bear_cap: 4.38
+  bull_cap: 145.71
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: MC.PA
+  kind: strike
+  ccy: EUR
+  bear: 239.77
+  base: 392.95
+  bull: 398.9
+  source: reference/MC.PA-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  base_cap: 311.85
+  base_cap_why: E154.1 rörelsekapital
+  bear_cap: 188.89
+  bull_cap: 317.79
+  base_cap_since: '2026-11-08'
+- ticker: MEKKO.HE
+  kind: strike
+  ccy: EUR
+  bear: 9.25
+  base: 10.95
+  bull: 16.33
+  source: reference/MEKKO.HE-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: 2
+  stop: null
+  gate_until: '2027-02-11'
+  gate_event: FY2026 results
+  base_cap: 9.64
+  base_cap_why: E154.1 rörelsekapital
+  bear_cap: 8.15
+  bull_cap: 14.33
+  base_cap_since: '2026-11-08'
+- ticker: MMS
+  kind: strike
+  ccy: USD
+  bear: 31.48
+  base: 95.04
+  bull: 102.25
+  source: reference/MMS-STRIKE-2026-11-22.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  note: Struck 2026-11-22 under E172 -- base 95.04 at 62.79 (0.66x), bear 31.48 (-50 %); net debt + Agile
+    2.03bn = 4.2x FCF0 (Q3 fails); FY2027 FCF guide 700-800m; Washington-dependent
+  name: Maximus
+- ticker: MUSA
+  kind: strike
+  ccy: USD
+  bear: 201.24
+  base: 268.53
+  bull: 301.79
+  source: reference/MUSA-STRIKE-2026-10-27-check.md
+  status: DROPPED
+  tier: null
+  stop: null
+  base_cap: 256.37
+  base_cap_why: E166 rörelsekapital
+  bear_cap: 191.12
+  bull_cap: 288.61
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: NTAP
+  kind: machine
+  ccy: USD
+  bear: 38.54
+  base: 59.81
+  bull: null
+  source: reports/NEWSDROP-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: NetApp
+- ticker: NVR
+  kind: strike
+  ccy: USD
+  bear: 5138.49
+  base: 7682.75
+  bull: 7682.75
+  source: reference/NVR-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  base_cap: 7193.71
+  base_cap_why: E166 rörelsekapital
+  bear_cap: 4783.1
+  bull_cap: 7193.71
+  correction:
+    since: '2026-11-08'
+    text: 'TITTA ÅTERKALLAD (raden i köns tabell; spärrad till 2027-01-28, aldrig skickad som meddelande).
+      Rörelsekapitalet omklassat efter bolagets egen sektion i kassaflödesanalysen (E166): bolånerader
+      (E140(1) klarläggande 2) och "Other, net" (under changes-rubriken). base 7 682,75 -> 7 193,71, titta-linje
+      6 530,34 -> 6 114,65; kurs 6 298,29 (2026-11-06) ligger nu över. reference/run-records/NVR-2026-11-08-e166.json'
+  cap_binds_both_ways: true
+  bear_missing: deklarerad cyklisk (husbyggare); historiken 2015-2025 saknar nedgång -- läs in 2006-2011
+    för hand (B7)
+  base_cap_since: '2026-11-08'
+- ticker: OLED
+  kind: machine
+  ccy: USD
+  bear: 41.34
+  base: 77.25
+  bull: 77.25
+  source: tools/warren.py 2026-11-07 (screen)
+  status: OFF-WATCHLIST
+  note: passes Q1-Q4; 1.14x base
+  name: Universal Display
+- ticker: PACT.ST
+  kind: rough
+  ccy: SEK
+  bear: 133.3
+  base: 155.9
+  bull: 243.5
+  source: reference/reviews/PACT.ST/2026-11-13-hand-strike.md (audited AR 2023-2025 + Q3 2026, by hand
+    on E140)
+  status: OFF-WATCHLIST
+  name: Proact IT Group
+  note: 'Struck by hand 2026-11-13: OUT -- E140 three-year mean 251 (the sift took 300), net cash 210
+    after the earn-out (sift 315); base 156 = 1.08x at 144.4, price over the bear. Buy only under ~133
+    or after the year-end report 2027-02-16 if the 2026 flow holds near 339'
+  gate_until: '2027-02-16'
+  gate_event: Year-end report 2026 (the 2026 flow replaces 2023 in the three-year mean)
+- ticker: PEP
+  kind: strike
+  ccy: null
+  bear: 52.55
+  base: 65.28
+  bull: 84.85
+  source: reference/PEP-STRIKE-2026-10-27-check.md
+  status: OFF-WATCHLIST
+  tier: null
+  stop: null
+  name: PepsiCo
+  base_cap: 54.3
+  base_cap_why: E166 rörelsekapital
+  bear_cap: 42.66
+  bull_cap: 71.82
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: PHM
+  kind: rough
+  ccy: USD
+  bear: 44.0
+  base: 77.0
+  bull: 115.0
+  source: reference/reviews/PHM/2026-11-09-review.md
+  note: 'Review 2026-11-09: NO -- on real FCF base 77 vs 132; gross margin 29 -> 24 %, orders falling;
+    outside the circle. Revisit under ~65'
+  status: DROPPED
+  name: PulteGroup
+- ticker: PNDORA.CO
+  kind: strike
+  ccy: DKK
+  bear: 222.68
+  base: 903.81
+  bull: 933.93
+  source: reference/PNDORA.CO-STRIKE-2026-10-27-check.md
+  status: WATCH-GATED
+  tier: null
+  stop: null
+- ticker: QLYS
+  kind: machine
+  ccy: USD
+  bear: 69.23
+  base: 93.73
+  bull: 93.73
+  source: reference/CYBER-FONDER-FV-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: Qualys
+- ticker: RBREW.CO
+  kind: strike
+  ccy: null
+  bear: 83.63
+  base: 195.97
+  bull: 299.5
+  source: reference/RBREW.CO-STRIKE-2026-10-27-check.md
+  status: OFF-WATCHLIST
+  tier: null
+  stop: null
+  name: Royal Unibrew
+- ticker: RKT.L
+  kind: strike
+  ccy: GBX
+  bear: 2388.0
+  base: 3220.0
+  bull: null
+  source: reference/RKT.L-STRIKE-2026-08-30.md
+  status: DROPPED
+  tier: null
+  stop: null
+- ticker: RMV.L
+  kind: strike
+  ccy: GBX
+  bear: 271.0
+  base: 411.0
+  bull: 528.0
+  source: reference/RMV.L-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+- ticker: RVRC.ST
+  kind: rough
+  ccy: SEK
+  bear: 40.77
+  base: 55.75
+  bull: 76.79
+  source: tools/rough_fv.py 2026-11-05
+  status: OFF-WATCHLIST
+  note: net cash, ROTC far above 15%; waits for the AR 2025/26 (memory e117-open-items)
+  name: RVRC
+- ticker: SAP.DE
+  kind: strike
+  ccy: EUR
+  bear: 121.04
+  base: 140.37
+  bull: 175.42
+  source: reference/SAP.DE-STRIKE-2026-08-30-e91.md
+  status: WATCH-GATED
+  tier: 1
+  stop: null
+- ticker: SFM
+  kind: strike
+  ccy: USD
+  bear: 29.56
+  base: 66.57
+  bull: 76.15
+  source: reference/SFM-STRIKE-2026-12-21.md
+  status: WATCH-GATED
+  tier: null
+  stop: null
+  gate_until: '2027-07-29'
+  gate_event: Q2 2027 results
+- ticker: SINCH.ST
+  kind: rough
+  ccy: SEK
+  bear: 17.3
+  base: 30.7
+  bull: 46.6
+  source: reference/reviews/SINCH.ST/2026-11-09-review.md
+  status: DROPPED
+  name: Sinch
+  note: 'Review 2026-11-09: NO -- the 2026 cash flow is working capital (75 % conversion vs 40-50 % over
+    time); base 30.7 vs 42'
+- ticker: STG.CO
+  kind: rough
+  ccy: DKK
+  bear: 52.2
+  base: 81.3
+  bull: 105.3
+  source: reference/reviews/STG.CO/2026-11-12-q3-read.md (issuer Q3 2026 report, 2026-11-11)
+  status: OFF-WATCHLIST
+  name: Scandinavian Tobacco Group
+  note: 'Q3 read 2026-11-12: OUT -- the guided cash flow held 200m of late receivables and the divestment;
+    as a level the flow is about 860 (was 1,070), base 81 at 0 %, at the price'
+  gate_until: '2027-03-03'
+  gate_event: Annual Report 2026 (special items for 2027, capital allocation)
+- ticker: TPR
+  kind: strike
+  ccy: null
+  bear: 8.33
+  base: 64.37
+  bull: 102.71
+  source: reference/TPR-STRIKE-2026-10-27.md
+  status: OFF-WATCHLIST
+  tier: null
+  stop: null
+  name: Tapestry
+- ticker: ULTA
+  kind: strike
+  ccy: USD
+  bear: 81.39
+  base: 601.27
+  bull: 601.27
+  source: reference/ULTA-STRIKE-2026-10-27-check.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  base_cap: 608.43
+  base_cap_why: E166 rörelsekapital
+  bear_cap: 82.07
+  bull_cap: 608.43
+  cap_binds_both_ways: true
+  base_cap_since: '2026-11-08'
+- ticker: UMG.AS
+  kind: strike
+  ccy: EUR
+  bear: 4.58
+  base: 5.15
+  bull: 5.59
+  source: reference/UMG.AS-STRIKE-2026-11-17.md
+  status: DROPPED
+  tier: null
+  stop: null
+- ticker: WAWI.OL
+  kind: rough
+  ccy: NOK
+  bear: null
+  base: 114
+  bull: null
+  source: reference/WAWI-DEEP-2026-11-03.md
+  status: OFF-WATCHLIST
+  name: Wallenius Wilhelmsen
+- ticker: ZTS
+  kind: strike
+  ccy: null
+  bear: 69.62
+  base: 79.8
+  bull: 79.8
+  source: reference/ZTS-STRIKE-2026-10-29.md
+  status: OFF-WATCHLIST
+  tier: null
+  stop: null
+  name: Zoetis
+- ticker: ZZ-B.ST
+  kind: strike
+  ccy: SEK
+  bear: 27.15
+  base: 114.42
+  bull: 175.84
+  source: reference/ZZ-B.ST-STRIKE-2026-11-17.md
+  status: WATCH-PRICED
+  tier: null
+  stop: null
+  note: Struck 2026-11-17 on the Q3 2026 report; base at the price. E143 cyclical (2017 margin collapse)
+    cuts the base level to x0.595 and the bear to x0.020; ItWorks/Sanki earnings not in FCF0 (conservative).
+    Owner 2026-11-17 on the bear -- 'det e på tok för hög risk vid bear' -- not bought; a lower price
+    does not cure a bear that is mostly the net cash, only years of stable margin through the ItWorks
+    merger.
+  name: Zinzino

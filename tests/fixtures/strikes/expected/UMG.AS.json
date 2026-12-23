@@ -1,0 +1,440 @@
+{
+ "basis": "2025-FY",
+ "bridge": {
+  "items": {
+   "asset_retirement_obligations": 0.0,
+   "current_financial_assets": null,
+   "leases": 0.0,
+   "non_controlling_interests": "not a bridge item — E105 deducts the dividends PAID to minorities in the FLOW, and declines to value the stake as a liability (a second unaudited lever, E29's ground)",
+   "pensions": 0.0,
+   "prepaid_delivery_obligations": 0.0,
+   "short_term_investments": null
+  },
+  "net_debt": 4133.0,
+  "note": "borrowings 1,814 + 2,804 + leases 0 -- the IFRS 16 liability 938 LEAVES net debt whole (E117: its cash is in the flow; one lessee model, no split) + pension deficit 0 (E35.1) + asset retirement obligations 0 (E68) + prepaid delivery obligations 0 (E81) - cash 485 - other current financial assets DATA MISSING, so nothing is subtracted for them: omitting an ASSET raises net debt and lowers the value, which is the safe direction. No NCI, associate, preferred or convertible leg exists in this schema (E35); a separately presented pension ASSET is not netted (E35.1). NOT PRESENTED (E85), entered at nil on a recorded search: pension_deficit, asset_retirement_obligation, prepaid_delivery_obligation. Capex legs: split: capex_ppe + capex_intangibles, as the accounts print them"
+ },
+ "capex": -540.0,
+ "conventions": {
+  "first_year_flow": "FCF0 * (1 + g)",
+  "horizon_years": 10,
+  "mid_year": false,
+  "terminal_growth": 0.025
+ },
+ "currency": "EUR",
+ "dates": {
+  "balance_sheet": "2026-06-30",
+  "flows_window_end": "2025-12-31",
+  "price": "2026-12-22",
+  "share_count": "2026-06-30"
+ },
+ "e140": {
+  "cut": "2026-06-30",
+  "deals": [],
+  "deals_in_balance_sheet": [
+   "Downtown Music Holdings (EU approval 2026-02-13)"
+  ],
+  "e142": {
+   "acquisitions_mean": 107.33333333333333,
+   "cyclical": false,
+   "growth_how": "E144: organic 11.55%/yr over 5 years, last five 11.55% (2021-2025); owner earnings per share not derivable; cap 4%; worst 3-year 9.12%, best 5-year 11.55%",
+   "history": "./tests/fixtures/strikes/history/UMG.AS.yaml",
+   "level_base": 1.0,
+   "level_bear": 0.9248392282958199,
+   "level_how": "not cyclical (E143(3)); bear level x0.925: the weakest E140 year 767 over the mean 829 (E143(4))",
+   "pension_after_tax": true,
+   "repeat_buyer": true,
+   "roiic_base": -0.06153314142137931,
+   "roiic_base_how": "operating profit 1,408,000,000 (2020-2022 mean) -> 1,730,333,333 (2023-2025 mean); organic x1.358; after tax 25.8%: -134,860,135 on capital added 2,191,666,667 = -6.15%",
+   "roiic_bear": 0.0,
+   "roiic_bear_how": "operating profit 1,230,000,000 (2020) -> 1,998,000,000 (2025); organic x1.727; after tax 25.8%: -93,748,462 on capital added 3,456,000,000 = -2.71%"
+  },
+  "e154": true,
+  "e154_1": true,
+  "flow_deal_fcf": 0.0,
+  "ledger": "tests/fixtures/strikes/events/UMG.AS.yaml",
+  "ledger_dated": "2026-11-17",
+  "rolled_from": "2025-12-31",
+  "tax_country": "NL",
+  "tax_rate": 0.258,
+  "wc_since_page": "year to date roll-forward 2026-06-30: p.21, operating activities, six months 2026 (outflow, YTD). E132 worked: royalty advances -292 is a separate line (printed apart, inside operating cash flow); combined with it the two lines are -452 + -292 = -744, both outflow: 'Other changes in net working capital (452) (266)'. Royalty advances (-292) stay in the flow (E141)",
+  "wc_since_year_end": -452.0,
+  "years": [
+   {
+    "acquisitions": -97.0,
+    "capex": -299.0,
+    "label": "annual FY2023",
+    "lease_cash": 94.0,
+    "operating_cash_flow": 1885.0,
+    "sbc": 561.0,
+    "working_capital": 164.0
+   },
+   {
+    "acquisitions": -163.0,
+    "capex": -449.0,
+    "label": "annual FY2024",
+    "lease_cash": 102.0,
+    "operating_cash_flow": 1755.0,
+    "sbc": 329.0,
+    "working_capital": -5.0
+   },
+   {
+    "acquisitions": -62.0,
+    "capex": -540.0,
+    "label": "2025-FY",
+    "lease_cash": 93.0,
+    "operating_cash_flow": 1739.0,
+    "sbc": 227.0,
+    "working_capital": 38.0
+   }
+  ]
+ },
+ "fcf_reported": {
+  "page": "p.59, 2025: 'Free Cash Flow 702' on the OLD definition (after all investing). Restated 1,497 on the Q2-2026 definition (FCF fact sheet, UMG.AS_2025-FY_free-cash-flow-fact-sheet_2026-07-30_en_a0.pdf, p.1)",
+  "value": 702.0,
+  "verified": true
+ },
+ "growth": {
+  "base": 0.04,
+  "bear": 0.04,
+  "bull": 0.04,
+  "view_date": "2026-11-17",
+  "view_file": "E144: derived from ./tests/fixtures/strikes/history/UMG.AS.yaml"
+ },
+ "inputs": [
+  {
+   "entered_by": "store",
+   "name": "capex_ppe",
+   "provenance": "p.194, investing, 2025: 'Capital expenditures (70)'",
+   "value": -70.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "capex_intangibles",
+   "provenance": "p.194, investing, 2025: 'Other intangible assets investments (125) (92)' + 'Catalogue investments (345) (266)'. E141 (session, 2026-11-17): catalogue investments are capital spending kept in the flow, as CMCSA's film and TV costs; E132 worked: 125 + 345 = 470. Until 2026-11-17 this held 125 alone and left the catalogue to the owner (header)",
+   "value": -470.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "operating_cash_flow",
+   "provenance": "p.194, Consolidated Statements of Cash Flows, 2025: 'Net cash provided by/(used for) operating activities 1,739' (after 'Income tax paid (403)'; royalty advances net of recoupments (402) inside it)",
+   "value": 1739.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "sbc",
+   "provenance": "p.52, Reconciliation of operating profit to adjusted net profit, 2025: 'Non-cash share-based compensation expense 227' (2024: 329); p.53 'decreased to €227 million in 2025'",
+   "value": 227.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "diluted_weighted_average_shares",
+   "provenance": "p.13, half year 2026, diluted column (millions; 1,831 + 15). IFRS EPS note prints no separate diluted count in this interim: 'Adjusted weighted average number of shares 1,831 1,846'",
+   "value": 1846.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "financial_liabilities_current",
+   "provenance": "p.20, 30 Jun 2026, ex leases (Note 9: commercial papers 1,234 + bonds 505 + overdrafts 27 + other 48): 'Short-term borrowings and other financial liabilities 9 1,814 549'",
+   "value": 1814.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "financial_liabilities_noncurrent",
+   "provenance": "p.20, 30 Jun 2026, ex leases: 'Long-term borrowings and other financial liabilities 9 2,804 2,297'",
+   "value": 2804.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "lease_liabilities",
+   "provenance": "30 Jun 2026 sum 855+83=938: p.20 'Long-term lease liabilities 855 480' + p.20 'Short-term lease liabilities 83 81'",
+   "value": 938.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "pension_deficit",
+   "provenance": "NOT PRESENTED (E85: searched UMG Half Year Results 2026 (sources/UMG.AS_2026-H1_half-year-financial-report_2026-07-30_en_a0.pdf) (the H1 2026 report, all pages by text search: the balance sheet p.20 prints 'Non-current provisions 240 242' undecomposed and no note splits it; 'pension', 'asset retirement' and 'prepaid' carry no figure at 30 June 2026) on 2026-11-17) -- E85 NOT PRESENTED at 2026-06-30: the net defined-benefit liability (164 at 2025-12-31, AR 2025) is inside non-current provisions, not split at the half year",
+   "value": 0.0,
+   "verified": "NOT PRESENTED (E85)"
+  },
+  {
+   "entered_by": "store",
+   "name": "asset_retirement_obligation",
+   "provenance": "NOT PRESENTED (E85: searched UMG Half Year Results 2026 (sources/UMG.AS_2026-H1_half-year-financial-report_2026-07-30_en_a0.pdf) (the H1 2026 report, all pages by text search: the balance sheet p.20 prints 'Non-current provisions 240 242' undecomposed and no note splits it; 'pension', 'asset retirement' and 'prepaid' carry no figure at 30 June 2026) on 2026-11-17) -- E85 NOT PRESENTED at 2026-06-30: no asset-retirement caption or note",
+   "value": 0.0,
+   "verified": "NOT PRESENTED (E85)"
+  },
+  {
+   "entered_by": "store",
+   "name": "prepaid_delivery_obligation",
+   "provenance": "NOT PRESENTED (E85: searched UMG Half Year Results 2026 (sources/UMG.AS_2026-H1_half-year-financial-report_2026-07-30_en_a0.pdf) (the H1 2026 report, all pages by text search: the balance sheet p.20 prints 'Non-current provisions 240 242' undecomposed and no note splits it; 'pension', 'asset retirement' and 'prepaid' carry no figure at 30 June 2026) on 2026-11-17) -- E85 NOT PRESENTED at 2026-06-30: no streaming, prepaid-offtake or prepaid-delivery caption",
+   "value": 0.0,
+   "verified": "NOT PRESENTED (E85)"
+  },
+  {
+   "entered_by": "store",
+   "name": "cash_and_equivalents",
+   "provenance": "p.20, balance sheet 30 Jun 2026 (cash flow statement end-of-period 458 is after bank overdrafts 27): 'Cash and cash equivalents 9 485 451'",
+   "value": 485.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "lease_payments_capital",
+   "provenance": "p.194, financing, 2025: 'Repayment of lease liabilities (72)'",
+   "value": -72.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "lease_interest_paid",
+   "provenance": "p.194, financing, 2025: 'Payment of interest of lease liabilities (21)' (positive magnitude)",
+   "value": 21.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 capex_ppe",
+   "provenance": "p.247, investing, 2023: 'Capital expenditures 10 (47) (33)'",
+   "value": -47.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 capex_intangibles",
+   "provenance": "p.247, investing, 2023: 'Other intangible assets investments (74) (60)' + p.247, investing, 2023: 'Catalogue investments (178) (359)'. E141: catalogue investments are capital spending kept in the flow; E132 worked: 74 + 178 = 252",
+   "value": -252.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 lease_payments_capital",
+   "provenance": "p.247, financing, 2023: 'Repayment of lease liabilities 11 (80) (86)'",
+   "value": -80.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 lease_interest_paid",
+   "provenance": "p.247, financing, 2023 (positive magnitude): 'Payment of interest of lease liabilities 11 (14) (14)'",
+   "value": 14.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 operating_cash_flow",
+   "provenance": "p.247, cash flow statement, 2023 column: 'Net cash provided by/(used for) operating activities 1,885 1,732'",
+   "value": 1885.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 working_capital_change",
+   "provenance": "p.247, operating activities, 2023 (inflow, positive as printed). royalty advances shown apart below: 'Other changes in net working capital 13 164 (33)'. Royalty advances (-100) are NOT in it (E141, above)",
+   "value": 164.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 sbc",
+   "provenance": "p.71, reconciliation, 2023 (AR24 p.50 prints 561 for 2023 as well): 'Non-cash share-based compensation expense 561 107'",
+   "value": 561.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 acquisitions_paid",
+   "provenance": "p.247, investing, 2023: 'Purchases of consolidated companies, after acquired cash (97) (22)'",
+   "value": -97.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 capex_ppe",
+   "provenance": "p.184, investing, 2024: 'Capital expenditures 11 (91) (47)'",
+   "value": -91.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 capex_intangibles",
+   "provenance": "p.184, investing, 2024: 'Other intangible assets investments (92) (74)' + p.184, investing, 2024: 'Catalogue investments (266) (178)'. E141: catalogue investments are capital spending kept in the flow; E132 worked: 92 + 266 = 358",
+   "value": -358.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 lease_payments_capital",
+   "provenance": "p.184, financing, 2024: 'Repayment of lease liabilities 12 (81) (80)'",
+   "value": -81.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 lease_interest_paid",
+   "provenance": "p.184, financing, 2024 (positive magnitude): 'Payment of interest of lease liabilities 12 (21) (14)'",
+   "value": 21.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 operating_cash_flow",
+   "provenance": "p.184, cash flow statement, 2024 column: 'Net cash provided by/(used for) operating activities 1,755 1,885'",
+   "value": 1755.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 working_capital_change",
+   "provenance": "p.184, operating activities, 2024 (outflow). royalty advances shown apart: 'Other changes in net working capital 14 (5) 164'. Royalty advances (-186) are NOT in it (E141, above)",
+   "value": -5.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 sbc",
+   "provenance": "p.50, reconciliation to Adjusted EBITDA, 2024: 'Non-cash share-based compensation expense 329 561'",
+   "value": 329.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 acquisitions_paid",
+   "provenance": "p.184, investing, 2024: 'Purchases of consolidated companies, after acquired cash (163) (97)'",
+   "value": -163.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY capex_ppe",
+   "provenance": "p.194, investing, 2025: 'Capital expenditures (70)'",
+   "value": -70.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY capex_intangibles",
+   "provenance": "p.194, investing, 2025: 'Other intangible assets investments (125) (92)' + 'Catalogue investments (345) (266)'. E141 (session, 2026-11-17): catalogue investments are capital spending kept in the flow, as CMCSA's film and TV costs; E132 worked: 125 + 345 = 470. Until 2026-11-17 this held 125 alone and left the catalogue to the owner (header)",
+   "value": -470.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY lease_payments_capital",
+   "provenance": "p.194, financing, 2025: 'Repayment of lease liabilities (72)'",
+   "value": -72.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY lease_interest_paid",
+   "provenance": "p.194, financing, 2025: 'Payment of interest of lease liabilities (21)' (positive magnitude)",
+   "value": 21.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY operating_cash_flow",
+   "provenance": "p.194, Consolidated Statements of Cash Flows, 2025: 'Net cash provided by/(used for) operating activities 1,739' (after 'Income tax paid (403)'; royalty advances net of recoupments (402) inside it)",
+   "value": 1739.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY working_capital_change",
+   "provenance": "p.194, operating activities, 2025 (inflow). royalty advances shown apart: 'Other changes in net working capital 14 38 (5)'. Royalty advances (-402) are NOT in it (E141, above)",
+   "value": 38.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY sbc",
+   "provenance": "p.52, Reconciliation of operating profit to adjusted net profit, 2025: 'Non-cash share-based compensation expense 227' (2024: 329); p.53 'decreased to €227 million in 2025'",
+   "value": 227.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY acquisitions_paid",
+   "provenance": "p.194, investing, 2025: 'Purchases of consolidated companies, after acquired cash (62) (163)'",
+   "value": -62.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "working_capital_change 2025-12-31..2026-06-30",
+   "provenance": "year to date roll-forward 2026-06-30: p.21, operating activities, six months 2026 (outflow, YTD). E132 worked: royalty advances -292 is a separate line (printed apart, inside operating cash flow); combined with it the two lines are -452 + -292 = -744, both outflow: 'Other changes in net working capital (452) (266)'. Royalty advances (-292) stay in the flow (E141)",
+   "value": -452.0,
+   "verified": "VERIFIED (machine_read_back)"
+  }
+ ],
+ "interest": {
+  "in_operating_cash_flow": false,
+  "net_interest_paid": null,
+  "page": "Annual Report 2025 (audited); Half Year Results 2026 (unaudited) AR p.194, Consolidated Statements of Cash Flows: 'Interest, net (81)' sits under FINANCING activities; operating activities end at 'Net cash provided by/(used for) operating activities 1,739' with no interest line. H1 p.21 the same: 'Interest, net (93)' under financing.",
+  "source": "cash_flow_statement"
+ },
+ "lease": {
+  "in_operating_cash_flow": false,
+  "interest_paid": 21.0,
+  "lease_cash_deducted": 93.0,
+  "leg": "`lease_payments_capital` + `lease_interest_paid`, DEDUCTED (E117: the IFRS 16 principal and lease interest)",
+  "liability_excluded": 938.0,
+  "page": "FRAMEWORK-EDITS E70, IFRS 16 filer AR p.194: 'Repayment of lease liabilities (72)' and 'Payment of interest of lease liabilities (21)' under FINANCING; lease liabilities presented apart on AR p.193 ('Long-term lease liabilities 480', 'Short-term lease liabilities 81').",
+  "principal_added_back": null,
+  "principal_paid": 72.0,
+  "rule": "E117"
+ },
+ "money_unit": "millions",
+ "nci_dividends_paid": -6.0,
+ "net_debt_reported": {
+  "page": "",
+  "value": null,
+  "verified": false
+ },
+ "net_income": {
+  "page": "p.191, 2025: 'Net profit attributable to equity holders of the parent 1,533' (Net profit 1,540)",
+  "value": 1533.0,
+  "verified": true
+ },
+ "notes": "vss strike frozen: re-struck off the store on the record's pre-registered growth view, after UMG.AS-2026-11-17.json",
+ "operating_cash_flow": 1739.0,
+ "rate": {
+  "band": 0.005,
+  "core_expected_return": null,
+  "premium": null,
+  "rate": 0.095
+ },
+ "run_ts": "2026-12-23T00:00:00+00:00",
+ "sbc": {
+  "amount": 227.0,
+  "basis": "",
+  "treatment": "deducted"
+ },
+ "shares": {
+  "as_of": "2026-06-30",
+  "basis": "weighted-average DILUTED count for roll-forward balance sheet 2026-06-30, the same window as the flows (E38)",
+  "count": 1846.0,
+  "divisor_basis": "weighted_average",
+  "drift": null,
+  "point_in_time": null,
+  "point_in_time_as_of": null,
+  "prior_average": null,
+  "unit": "millions"
+ },
+ "ticker": "UMG.AS",
+ "tool_commit": "frozen",
+ "undetermined": [],
+ "values": {
+  "base": 5.152198112841166,
+  "bear": 4.5818040444836745,
+  "bull": 5.594945151150818
+ }
+}

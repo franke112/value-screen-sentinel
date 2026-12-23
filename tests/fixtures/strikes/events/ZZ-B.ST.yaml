@@ -1,0 +1,54 @@
+ticker: ZZ-B.ST
+dated: '2026-11-17'
+ruling: E140(3)-(4), E140.2, E142(4)
+money: SEK thousands
+money_unit: thousands
+basis_balance_sheet: '2026-09-30'
+searched:
+- 'Interim Report Q3 2026 (2026-11-17), read whole by the session: notes 5 (Sanki), 6 (ItWorks), 7 (Uzesta,
+  after the period), changes in share capital pp.16-18, cash flow statement p.24'
+- 'Annual Report 2025 notes 14-19 (Zurvita, Valentus, Ecosystem, Bode Pro, Truvy, Xion: all closed in FY2025, in
+  the flow years and the balance sheet)'
+- 'news search 2026-11-17 (PR Newswire, Inderes, Cision): Q3 preliminary sales 2026-10-05, October sales +1 %
+  (2026-11-04), Q3 report 2026-11-17, Uzesta 2026-11-11'
+deals:
+- name: Sanki (S&M Nano-Biotechnology, Mexico) -- distributor database, inventory and IP
+  date: '2026-01-01'
+  status: closed
+  closed: '2026-01-01'
+  low: 75367
+  high: 75367
+  fcf: 0
+  source: 'Q3 2026 note 5: fixed price SEK 75,367 thousand, 8,995 cash and the rest in newly issued B shares at
+    164.06; contingent 6 % of the acquired organisation''s turnover over six years, max USD 12m, in shares,
+    estimated at zero. Closed after the FY2025 year-end and before the cut: its price is in the 2026-09-30
+    balance sheet and its shares in the divisor. E140.2 wants its FILED FCF: a private Mexican seller files
+    none, so fcf is 0 -- CONSERVATIVE: the shares are counted, the earnings are not (sales in the group
+    2026-01..09: SEK 76.0m).'
+- name: ItWorks! (US/Ireland) -- distributor database, inventory, IP and ItWorks! Marketing International UC
+  date: '2026-01-26'
+  status: closed
+  closed: '2026-01-26'
+  low: 273351
+  high: 273351
+  fcf: 0
+  source: 'Q3 2026 note 6: fixed price SEK 273,351 thousand, 3,439 cash and the rest in 1,843,840 newly issued B
+    shares at 145.62; contingent 6 % of turnover above USD 50m a year, estimated at zero. In the cut balance
+    sheet and the divisor. No filed FCF (private), so fcf 0 -- CONSERVATIVE as for Sanki (sales in the group
+    2026-01-26..09-30: SEK 195.6m).'
+- name: Uzesta Global (Taiwan, Hong Kong, Thailand) -- distributor database, inventory and IP
+  date: '2026-11-11'
+  status: closed
+  closed: '2026-11-11'
+  low: 11400
+  high: 68300
+  fcf: 0
+  source: 'Q3 2026 note 7 / p.6: USD 0.8m cash at closing + USD 0.4m deferred, plus up to USD 6.0m contingent on
+    sales (91 % in new shares); seller turnover ~USD 4m a year. After the 2026-09-30 cut, so in the bridge:
+    low = the fixed USD 1.2m, high = with the full contingent USD 7.2m, at ~9.5 SEK/USD.'
+none_found: false
+notes: 'A serial buyer that pays mostly in NEW SHARES: cash acquisition lines 79m in FY2025 against ~258m of 2025
+  purchase prices, and ItWorks + Sanki 349m in 2026 almost wholly in shares. The shares issued up to the cut are
+  in the divisor (39,399,346 at 2026-09-30); warrants outstanding would add 2,707,571 (7.9 %), not in the divisor
+  (E75.1, no stated diluted period-end count). Other long-term liabilities 43.5m (2026-09-30) hold earlier
+  contingent considerations, not borrowings and not in the bridge.'

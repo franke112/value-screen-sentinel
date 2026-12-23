@@ -1,0 +1,32 @@
+ticker: MMS
+dated: '2026-11-22'
+ruling: E140(3)-(4)
+money: whole units of the reporting currency
+money_unit: whole
+basis_balance_sheet: '2026-09-30'
+searched:
+- 'EDGAR submissions: every 8-K, 10-Q and 10-K filed after the basis balance-sheet date, read by item number
+  (scan 2026-11-22): 8-K 2026-10-20 items 1.01/2.02/7.01/9.01 (Agile Defense purchase agreement, release
+  EX-99.1), 8-K 2026-11-19 items 1.01/2.01/2.03/9.01 (Agile Defense closed 2026-11-18; Tranche A-2 term
+  loans 295m), 8-K 2026-11-19 items 2.02/9.01 (Q4 FY2026 release), 10-K 2026-11-19 (FY2026).'
+- 10-K FY2026 cash flow statement (investing -- 'Asset acquisition' only in 2024) and the subsequent-event note
+- 'issuer press releases (2026-10-19 Agile Defense, 2026-11-19 Q4) -- FY2027 guide revenue 5.45-5.65bn, free
+  cash flow 700-800m; more than 330m collected from a major customer after the year-end'
+deals:
+- name: Agile Defense, LLC (defense and national-security IT services)
+  date: '2026-10-19'
+  status: closed
+  closed: '2026-11-18'
+  low: 660000000.0
+  high: 710000000.0
+  fcf: 0
+  source: '8-K 2026-11-19 item 2.01: "Maximus Federal completed the Acquisition for a base purchase price of
+    $660 million as adjusted ... In addition, Seller is entitled to receive additional contingent payments
+    of up to $50 million in the aggregate" (low 660m, high 660m + 50m = 710m). Funded in part by 295m of new
+    Tranche A-2 term loans. Agile Defense is privately held and no revenue, profit or cash flow of it is
+    published in the agreement, the release or the 10-K, so its FCF is not added (fcf 0); the price goes
+    into the bridge at the high end. Closed after the basis balance sheet, so its cash is NOT yet out of
+    the 2026-09-30 sheet.'
+none_found: false
+notes: Repeat buyer (2,257m of acquisitions over the history). Buybacks 205m in FY2026 are in the divisor
+  through the diluted share count.

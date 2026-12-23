@@ -1,0 +1,372 @@
+{
+ "ticker": "MMS",
+ "currency": "USD",
+ "run_ts": "2026-11-22T18:37:41+01:00",
+ "basis": "annual FY2026",
+ "shares": {
+  "count": 54005000.0,
+  "basis": "weighted-average DILUTED count for annual FY2026, the same window as the flows (E38); `shares_point_in_time` 52,535,000 is on the file as a MEMO and is NOT the divisor (E38)",
+  "as_of": "2026-09-30",
+  "point_in_time": 52535000.0,
+  "point_in_time_as_of": "2026-09-30",
+  "unit": "whole",
+  "divisor_basis": "weighted_average",
+  "prior_average": null,
+  "drift": null
+ },
+ "sbc": {
+  "treatment": "deducted",
+  "amount": 35189000.0,
+  "basis": ""
+ },
+ "interest": {
+  "in_operating_cash_flow": true,
+  "page": "SEC XBRL companyfacts for CIK 0001032220 (Maximus, Inc.) -- https://data.sec.gov/api/xbrl/companyfacts/CIK0001032220.json. The filing each figure came out of is named on the figure itself, with its tag and context period. ASC 230-10-45-17(d): under US GAAP interest paid is an OPERATING cash outflow for every filer, so this filer's `operating_cash_flow` already bears its interest. No tag states it because the standard leaves no choice to state",
+  "net_interest_paid": 91971000.0,
+  "source": "interest_expense_only"
+ },
+ "bridge": {
+  "net_debt": 1319063000.0,
+  "items": {
+   "short_term_investments": null,
+   "current_financial_assets": null,
+   "leases": 0.0,
+   "pensions": 0.0,
+   "asset_retirement_obligations": 0.0,
+   "prepaid_delivery_obligations": 0.0,
+   "non_controlling_interests": "not a bridge item \u2014 E105 deducts the dividends PAID to minorities in the FLOW, and declines to value the stake as a liability (a second unaudited lever, E29's ground)"
+  },
+  "note": "borrowings 71,600,000 + 1,527,436,000 + finance leases 0 (E117: the operating lease liability 86,047,000 LEAVES net debt, its rent being in the flow; finance leases stay) + pension deficit 0 (E35.1) + asset retirement obligations 0 (E68) + prepaid delivery obligations 0 (E81) - cash 279,973,000 - other current financial assets DATA MISSING, so nothing is subtracted for them: omitting an ASSET raises net debt and lowers the value, which is the safe direction. No NCI, associate, preferred or convertible leg exists in this schema (E35); a separately presented pension ASSET is not netted (E35.1). Capex legs: combined: capex_combined, the one line the issuer prints"
+ },
+ "dates": {
+  "flows_window_end": "2026-09-30",
+  "balance_sheet": "2026-09-30",
+  "share_count": "2026-09-30",
+  "price": "2026-11-20"
+ },
+ "growth": {
+  "base": 0.019698359354551442,
+  "view_file": "E144: derived from config/history/MMS.yaml",
+  "view_date": "2026-11-22",
+  "bear": 0.019698359354551442,
+  "bull": 0.019698359354551442
+ },
+ "operating_cash_flow": 112392000.0,
+ "capex": -43298000.0,
+ "conventions": {
+  "horizon_years": 10,
+  "terminal_growth": 0.025,
+  "mid_year": false,
+  "first_year_flow": "FCF0 * (1 + g)"
+ },
+ "rate": {
+  "rate": 0.095,
+  "core_expected_return": null,
+  "premium": null,
+  "band": 0.005
+ },
+ "inputs": [
+  {
+   "name": "capex_combined",
+   "value": -43298000.0,
+   "provenance": "us-gaap:PaymentsToAcquireProductiveAssets [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19 -- CONCEPT: the filer's ONE capital-expenditure line, tagged under the broader 'productive assets' element and not the PP&E one; E23's combined line, a record of the issuer's presentation and not a claim about what is inside it",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "operating_cash_flow",
+   "value": 112392000.0,
+   "provenance": "us-gaap:NetCashProvidedByUsedInOperatingActivities [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "sbc",
+   "value": 35189000.0,
+   "provenance": "us-gaap:ShareBasedCompensation [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "finance_costs_period",
+   "value": 91971000.0,
+   "provenance": "us-gaap:InterestExpenseNonoperating [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "diluted_weighted_average_shares",
+   "value": 54005000.0,
+   "provenance": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "shares_point_in_time",
+   "value": 52535000.0,
+   "provenance": "us-gaap:CommonStockSharesOutstanding [as of 2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "financial_liabilities_current",
+   "value": 71600000.0,
+   "provenance": "us-gaap:LongTermDebtCurrent [as of 2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "financial_liabilities_noncurrent",
+   "value": 1527436000.0,
+   "provenance": "us-gaap:LongTermDebtNoncurrent [as of 2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "lease_liabilities",
+   "value": 86047000.0,
+   "provenance": "E71 -- the lease liability from two stated parts the filer never totals, current and non-current portions of one liability by the taxonomy's own definition: us-gaap:OperatingLeaseLiabilityCurrent [as of 2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19 = 38,805,000 + us-gaap:OperatingLeaseLiabilityNoncurrent [as of 2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19 = 47,242,000 = 86,047,000",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "pension_deficit",
+   "value": 0.0,
+   "provenance": "MMS_FY2026_annual-report-10k_2026-11-19_en_a0.htm (10-K 0001032220-26-000056 filed 2026-11-19), Consolidated Balance Sheets, As of September 30, 2026 (in thousands), the liability captions: 'Total current liabilities 808,196', 'Deferred revenue, non-current portion 25,291', 'Deferred income taxes 197,593', 'Long-term debt, non-current portion 1,527,436', 'Deferred compensation plan liabilities, non-current portion 66,492', 'Operating lease liabilities, non-current portion 47,242', 'Other liabilities 16,135', 'Total liabilities 2,688,385'. No pension or retirement-obligation caption. The employee plans are 401(k) and, outside the U.S., 'defined contribution pension plans and other employee benefit plans'; the words defined benefit appear nowhere in the FY2026 10-K. The deferred compensation liability is matched by 'Deferred compensation plan assets 65,157' and is not a pension deficit.",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "asset_retirement_obligation",
+   "value": 0.0,
+   "provenance": "E68.1 caption zero. MMS_FY2026_annual-report-10k_2026-11-19_en_a0.htm (10-K 0001032220-26-000056 filed 2026-11-19), Consolidated Balance Sheets, As of September 30, 2026 (in thousands), the liability captions: 'Total current liabilities 808,196', 'Deferred revenue, non-current portion 25,291', 'Deferred income taxes 197,593', 'Long-term debt, non-current portion 1,527,436', 'Deferred compensation plan liabilities, non-current portion 66,492', 'Operating lease liabilities, non-current portion 47,242', 'Other liabilities 16,135', 'Total liabilities 2,688,385'. No asset retirement or decommissioning caption; neither term appears in the FY2026 10-K. A government services contractor.",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "prepaid_delivery_obligation",
+   "value": 0.0,
+   "provenance": "E81 caption zero. MMS_FY2026_annual-report-10k_2026-11-19_en_a0.htm (10-K 0001032220-26-000056 filed 2026-11-19), Consolidated Balance Sheets, As of September 30, 2026 (in thousands), the liability captions: 'Total current liabilities 808,196', 'Deferred revenue, non-current portion 25,291', 'Deferred income taxes 197,593', 'Long-term debt, non-current portion 1,527,436', 'Deferred compensation plan liabilities, non-current portion 66,492', 'Operating lease liabilities, non-current portion 47,242', 'Other liabilities 16,135', 'Total liabilities 2,688,385'. No streaming, prepaid-offtake or prepaid-delivery caption; deferred revenue on service contracts is working capital and is NOT this leg.",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "cash_and_equivalents",
+   "value": 279973000.0,
+   "provenance": "us-gaap:CashAndCashEquivalentsAtCarryingValue [as of 2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "operating_lease_liabilities",
+   "value": 86047000.0,
+   "provenance": "E71 -- the lease liability from two stated parts the filer never totals, current and non-current portions of one liability by the taxonomy's own definition: us-gaap:OperatingLeaseLiabilityCurrent [as of 2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19 = 38,805,000 + us-gaap:OperatingLeaseLiabilityNoncurrent [as of 2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19 = 47,242,000 = 86,047,000",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2024 capex_combined",
+   "value": -114190000.0,
+   "provenance": "us-gaap:PaymentsToAcquireProductiveAssets [2023-10-01..2024-09-30] 10-K 0001032220-26-000056 filed 2026-11-19 -- CONCEPT: the filer's ONE capital-expenditure line, tagged under the broader 'productive assets' element and not the PP&E one; E23's combined line, a record of the issuer's presentation and not a claim about what is inside it",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2024 operating_cash_flow",
+   "value": 515258000.0,
+   "provenance": "us-gaap:NetCashProvidedByUsedInOperatingActivities [2023-10-01..2024-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2024 working_capital_change",
+   "value": 48539000.0,
+   "provenance": "E140(1) tied to the cash flow statement: MMS_FY2026_annual-report-10k_2026-11-19_en_a0.htm, 2023-10-01..2024-09-30. Working capital = us-gaap:IncreaseDecreaseInAccountsReceivable -50,562,000 + us-gaap:IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets 10,565,000 + us-gaap:IncreaseDecreaseInDeferredCharges -13,155,000 + us-gaap:IncreaseDecreaseInAccountsPayableAndAccruedLiabilities 18,267,000 + us-gaap:IncreaseDecreaseInEmployeeRelatedLiabilities 38,247,000 + us-gaap:IncreaseDecreaseInContractWithCustomerLiability 28,534,000 + us-gaap:IncreaseDecreaseInOtherOperatingCapitalNet 16,643,000 = 48,539,000 (printed values, cash effect). The operating section's 17 rows sum to the printed operating cash flow 515,258,000 within 9,000; classes from config/manual/maps/cashflow-tags.yaml",
+   "entered_by": "store",
+   "verified": "VERIFIED (tied_statement)"
+  },
+  {
+   "name": "annual FY2024 sbc",
+   "value": 35349000.0,
+   "provenance": "us-gaap:ShareBasedCompensation [2023-10-01..2024-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2024 acquisitions_paid",
+   "value": 0.0,
+   "provenance": "us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired [2023-10-01..2024-09-30] 10-K 0001032220-24-000094 filed 2024-11-21",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2025 capex_combined",
+   "value": -63213000.0,
+   "provenance": "us-gaap:PaymentsToAcquireProductiveAssets [2024-10-01..2025-09-30] 10-K 0001032220-26-000056 filed 2026-11-19 -- CONCEPT: the filer's ONE capital-expenditure line, tagged under the broader 'productive assets' element and not the PP&E one; E23's combined line, a record of the issuer's presentation and not a claim about what is inside it",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2025 operating_cash_flow",
+   "value": 429372000.0,
+   "provenance": "us-gaap:NetCashProvidedByUsedInOperatingActivities [2024-10-01..2025-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2025 working_capital_change",
+   "value": -80730000.0,
+   "provenance": "E140(1) tied to the cash flow statement: MMS_FY2026_annual-report-10k_2026-11-19_en_a0.htm, 2024-10-01..2025-09-30. Working capital = us-gaap:IncreaseDecreaseInAccountsReceivable -31,852,000 + us-gaap:IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets -13,804,000 + us-gaap:IncreaseDecreaseInDeferredCharges -2,117,000 + us-gaap:IncreaseDecreaseInAccountsPayableAndAccruedLiabilities -7,492,000 + us-gaap:IncreaseDecreaseInEmployeeRelatedLiabilities 12,225,000 + us-gaap:IncreaseDecreaseInContractWithCustomerLiability -29,990,000 + us-gaap:IncreaseDecreaseInOtherOperatingCapitalNet -7,700,000 = -80,730,000 (printed values, cash effect). The operating section's 17 rows sum to the printed operating cash flow 429,372,000 within 9,000; classes from config/manual/maps/cashflow-tags.yaml",
+   "entered_by": "store",
+   "verified": "VERIFIED (tied_statement)"
+  },
+  {
+   "name": "annual FY2025 sbc",
+   "value": 41182000.0,
+   "provenance": "us-gaap:ShareBasedCompensation [2024-10-01..2025-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2025 acquisitions_paid",
+   "value": 0.0,
+   "provenance": "E107 searched zero, read off the filing. MMS_FY2026_annual-report-10k_2026-11-19_en_a0.htm (10-K 0001032220-26-000056 filed 2026-11-19), Consolidated Statements of Cash Flows, investing activities for 2026, 2025 and 2024 (in thousands): 'Asset acquisition \u2014 \u2014 ( 17,999 )'; no other acquisition line is printed, so fiscal 2025 paid nothing for businesses. (The tag search of companyfacts for the business-acquisition elements also found none.)",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "annual FY2026 capex_combined",
+   "value": -43298000.0,
+   "provenance": "us-gaap:PaymentsToAcquireProductiveAssets [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19 -- CONCEPT: the filer's ONE capital-expenditure line, tagged under the broader 'productive assets' element and not the PP&E one; E23's combined line, a record of the issuer's presentation and not a claim about what is inside it",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2026 operating_cash_flow",
+   "value": 112392000.0,
+   "provenance": "us-gaap:NetCashProvidedByUsedInOperatingActivities [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2026 working_capital_change",
+   "value": -465509000.0,
+   "provenance": "E140(1) tied to the cash flow statement: MMS_FY2026_annual-report-10k_2026-11-19_en_a0.htm, 2025-10-01..2026-09-30. Working capital = us-gaap:IncreaseDecreaseInAccountsReceivable -442,240,000 + us-gaap:IncreaseDecreaseInPrepaidDeferredExpenseAndOtherAssets 2,215,000 + us-gaap:IncreaseDecreaseInDeferredCharges 2,801,000 + us-gaap:IncreaseDecreaseInAccountsPayableAndAccruedLiabilities 5,111,000 + us-gaap:IncreaseDecreaseInEmployeeRelatedLiabilities -30,501,000 + us-gaap:IncreaseDecreaseInContractWithCustomerLiability 1,667,000 + us-gaap:IncreaseDecreaseInOtherOperatingCapitalNet -4,562,000 = -465,509,000 (printed values, cash effect). The operating section's 17 rows sum to the printed operating cash flow 112,392,000 within 9,000; classes from config/manual/maps/cashflow-tags.yaml",
+   "entered_by": "store",
+   "verified": "VERIFIED (tied_statement)"
+  },
+  {
+   "name": "annual FY2026 sbc",
+   "value": 35189000.0,
+   "provenance": "us-gaap:ShareBasedCompensation [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2026 acquisitions_paid",
+   "value": 0.0,
+   "provenance": "E107 searched zero, read off the filing. MMS_FY2026_annual-report-10k_2026-11-19_en_a0.htm (10-K 0001032220-26-000056 filed 2026-11-19), Consolidated Statements of Cash Flows, investing activities for 2026, 2025 and 2024 (in thousands): 'Asset acquisition \u2014 \u2014 ( 17,999 )'; no other acquisition line is printed, so fiscal 2026 paid nothing for businesses. (The tag search of companyfacts for the business-acquisition elements also found none.)",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  }
+ ],
+ "tool_commit": "vss strike 2026-11-22, 482bc7a",
+ "notes": "First full strike on the FY2026 10-K (filed 2026-11-19), owner 2026-11-17: 'k\u00f6r vidare med mms n\u00e4r 10-k kommer'; under E172 (owner 2026-11-22). Was stopped by S-B6 at bear -5.44 before E172.",
+ "money_unit": "whole",
+ "nci_dividends_paid": 0.0,
+ "undetermined": [],
+ "fcf_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_debt_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_income": {
+  "value": 392604000.0,
+  "page": "us-gaap:NetIncomeLoss [2025-10-01..2026-09-30] 10-K 0001032220-26-000056 filed 2026-11-19",
+  "verified": true
+ },
+ "lease": {
+  "in_operating_cash_flow": true,
+  "page": "SEC XBRL companyfacts for CIK 0001032220 (Maximus, Inc.) -- https://data.sec.gov/api/xbrl/companyfacts/CIK0001032220.json. The filing each figure came out of is named on the figure itself, with its tag and context period. ASC 842-20-45-5(a): a lessee classifies payments for operating leases within OPERATING activities, so this filer's `operating_cash_flow` already bears them; the stated cash paid is `us-gaap:OperatingLeasePayments`, written as `operating_lease_payments` where tagged. No filer-specific tag states the classification because the standard leaves no choice",
+  "principal_added_back": null,
+  "leg": "none -- the operating cash flow bears the rent (E117)",
+  "rule": "E117",
+  "lease_cash_deducted": null,
+  "principal_paid": null,
+  "interest_paid": null,
+  "liability_excluded": 86047000.0
+ },
+ "e140": {
+  "years": [
+   {
+    "label": "annual FY2024",
+    "operating_cash_flow": 515258000.0,
+    "working_capital": 48539000.0,
+    "capex": -114190000.0,
+    "sbc": 35349000.0,
+    "acquisitions": 0.0,
+    "lease_cash": null
+   },
+   {
+    "label": "annual FY2025",
+    "operating_cash_flow": 429372000.0,
+    "working_capital": -80730000.0,
+    "capex": -63213000.0,
+    "sbc": 41182000.0,
+    "acquisitions": 0.0,
+    "lease_cash": null
+   },
+   {
+    "label": "annual FY2026",
+    "operating_cash_flow": 112392000.0,
+    "working_capital": -465509000.0,
+    "capex": -43298000.0,
+    "sbc": 35189000.0,
+    "acquisitions": 0.0,
+    "lease_cash": null
+   }
+  ],
+  "tax_country": "US",
+  "tax_rate": 0.25,
+  "ledger": "reference/events/MMS.yaml",
+  "ledger_dated": "2026-11-22",
+  "cut": "2026-09-30",
+  "deals": [
+   {
+    "name": "Agile Defense, LLC (defense and national-security IT services)",
+    "closed": "2026-11-18",
+    "low": 660000000.0,
+    "high": 710000000.0,
+    "fcf": 0.0,
+    "source": "8-K 2026-11-19 item 2.01: \"Maximus Federal completed the Acquisition for a base purchase price of $660 million as adjusted ... In addition, Seller is entitled to receive additional contingent payments of up to $50 million in the aggregate\" (low 660m, high 660m + 50m = 710m). Funded in part by 295m of new Tranche A-2 term loans. Agile Defense is privately held and no revenue, profit or cash flow of it is published in the agreement, the release or the 10-K, so its FCF is not added (fcf 0); the price goes into the bridge at the high end. Closed after the basis balance sheet, so its cash is NOT yet out of the 2026-09-30 sheet."
+   }
+  ],
+  "deals_in_balance_sheet": [],
+  "flow_deal_fcf": 0.0,
+  "rolled_from": null,
+  "wc_since_year_end": null,
+  "wc_since_page": "",
+  "e142": {
+   "history": "config/history/MMS.yaml",
+   "repeat_buyer": false,
+   "acquisitions_mean": 0.0,
+   "roiic_base": 0.05781029326685792,
+   "roiic_bear": 0.0,
+   "roiic_base_how": "operating profit 298,532,667 (2016-2018 mean) -> 543,443,000 (2024-2026 mean); organic x1.238 (4 of 8 years at the view's 2.0%); after tax 25.0%: 130,484,480 on acquisitions 2,257,115,000 = 5.78%",
+   "roiic_bear_how": "operating profit 295,483,000 (2018) -> 294,794,000 (2023); organic x1.145 (4 of 5 years at the view's 2.0%); after tax 25.0%: -32,662,127 on acquisitions 2,257,115,000 = -1.45%",
+   "cyclical": true,
+   "level_base": 0.9837440264586771,
+   "level_bear": 0.5451657726477652,
+   "level_how": "CYCLICAL (operating margin fell from 12.8% to 6.0%): owner-earnings margin median 8.2%, last three 8.4%, lowest 4.6% -> base level x0.984, bear x0.545; FY2024-2026 read ex the working capital FCF0 strips (E172)",
+   "growth_how": "E144: organic 1.97%/yr over 5 years, last five 1.97% (2018-2026, 5 of them PROXY from deal-free years); owner earnings per share 2.62%/yr; cap 4%; worst 3-year 2.17%, best 5-year 1.97%",
+   "pension_after_tax": true
+  },
+  "e154": true,
+  "e154_1": true
+ }
+}

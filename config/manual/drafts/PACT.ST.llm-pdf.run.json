@@ -1,0 +1,29 @@
+{
+  "ticker": "PACT.ST",
+  "target_period": "2025-FY",
+  "origin": "llm-pdf",
+  "model": "deepseek/deepseek-v4-flash",
+  "pdf": "sources/PACT.ST_2025-FY_annual-financial-report_2026-04-07_en_a0.pdf",
+  "pdf_sha256": "3f8f4b43d20d1df28318caeb3c27478adc95f78ac1e815af0f5e142412f62eb3",
+  "pages_sent": [
+    {
+      "pdf_index": 119,
+      "printed": "119"
+    }
+  ],
+  "responses_sha256": [
+    "d6e8c41b039d9027e4a8812e364700c8798c5956883539afd00a3cbecbb7f633",
+    "6fc85c7074274b76efa501fd50fd4955e6188d7ab71c0ef26e73a3e36a585c14"
+  ],
+  "run_at": "2026-11-13T12:12:23+01:00",
+  "kept": [
+    "net_income",
+    "operating_income",
+    "revenue"
+  ],
+  "dropped": {
+    "total_equity": "the column '2025' does not name 2025-12-31",
+    "total_assets": "the column '2025' does not name 2025-12-31",
+    "operating_cash_flow": "the two runs disagree: None then -319.8"
+  }
+}

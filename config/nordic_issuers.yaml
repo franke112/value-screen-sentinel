@@ -1,0 +1,129 @@
+# ticker -> the market and company string api.news.eu.nasdaq.com needs.
+# Resolved once by `vss nordic --resolve` and stored; never worked out per call.
+issuers:
+  PNDORA.CO:
+    market: "Main Market, Copenhagen"
+    company: "Pandora A/S"
+    language: en
+    resolved: 2026-08-24
+    note: "matched 196 release(s) on the feed, newest 2026-08-20"
+  BETS-B.ST:
+    market: "Main Market, Stockholm"
+    company: "Betsson AB"
+    language: en
+    resolved: 2026-08-24
+    note: "matched 192 release(s) on the feed, newest 2026-08-03"
+  AFRY.ST:
+    market: "Main Market, Stockholm"
+    company: "AFRY AB"
+    resolved: 2026-08-25
+    note: "matched 148 release(s) on the feed, newest 2026-07-15"
+  NREST.ST:
+    market: "First North Sweden"
+    company: "Nordrest Holding AB"
+    resolved: 2026-08-25
+    note: "matched 39 release(s) on the feed, newest 2026-08-21"
+  ZZ-B.ST:
+    market: "First North Sweden"
+    company: "Zinzino Holding AB"
+    resolved: 2026-08-25
+    note: "matched 200 release(s) on the feed, newest 2026-08-25"
+  SYNSAM.ST:
+    market: "Main Market, Stockholm"
+    company: "Synsam AB"
+    resolved: 2026-08-25
+    note: "matched 199 release(s) on the feed, newest 2026-08-24"
+  LIAB.ST:
+    market: "Main Market, Stockholm"
+    company: "Lindab AB"
+    language: en
+    resolved: 2026-08-26
+    note: "matched 186 release(s) on the feed, newest 2026-07-17"
+  TRUE-B.ST:
+    market: "Main Market, Stockholm"
+    company: "Truecaller AB"
+    resolved: 2026-08-26
+    note: "matched 195 release(s) on the feed, newest 2026-08-24"
+  KAR.ST:
+    market: "Main Market, Stockholm"
+    company: "Karnov Group AB"
+    resolved: 2026-08-30
+    note: "matched 198 release(s) on the feed, newest 2026-08-24"
+  RVRC.ST:
+    market: "Main Market, Stockholm"
+    company: "RVRC Holding AB"
+    resolved: 2026-08-30
+    note: "matched 135 release(s) on the feed, newest 2026-08-26"
+  LUG.ST:
+    market: "Main Market, Stockholm"
+    company: "Lundin Gold Inc."
+    language: en
+    resolved: 2026-08-30
+    note: "matched 88 release(s) on the feed, newest 2026-08-06. WRITTEN BY HAND: the feed's top full-text candidate for 'Lundin Gold' was Filo Corp. (a Lundin-group company that mentions the name), so --write was not used; the row for Lundin Gold Inc. itself was taken from the same candidate table. Toronto-primary (TSX: LUG), Stockholm secondary listing; the Nasdaq Stockholm feed carries its releases"
+  MEKKO.HE:
+    market: "Main Market, Helsinki"
+    company: "Marimekko Oyj"
+    language: en
+    resolved: 2026-09-08
+    note: "matched 189 release(s) on the feed, newest 2026-08-13"
+  RBREW.CO:
+    market: "Main Market, Copenhagen"
+    company: "Royal UNIBREW A/S"
+    resolved: 2026-10-18
+    note: "matched 192 release(s) on the feed, newest 2026-10-12"
+  DFDS.CO:
+    market: "Main Market, Copenhagen"
+    company: "DFDS A/S"
+    resolved: 2026-10-20
+    note: "matched 191 release(s) on the feed, newest 2026-10-13"
+  TIETO.HE:
+    market: "Main Market, Helsinki"
+    company: "Tieto Oyj"
+    resolved: 2026-10-20
+    note: "matched 69 release(s) on the Helsinki feed, newest 2026-05-11; the Stockholm listing has 129, newest 2026-02-26. Helsinki is the primary listing (TIETO.HE)"
+  ACAD.ST:
+    market: "Main Market, Stockholm"
+    company: "AcadeMedia AB"
+    resolved: 2026-10-20
+    note: "matched 181 release(s) on the feed, newest 2026-10-12"
+  OLVAS.HE:
+    market: "Main Market, Helsinki"
+    company: "Olvi Oyj"
+    language: en
+    resolved: 2026-10-27
+    note: "matched 200 release(s) on the feed, newest 2026-10-22"
+  PACT.ST:
+    market: "Main Market, Stockholm"
+    company: "ProAct IT Group AB"
+    resolved: 2026-11-09
+    note: "matched 185 release(s) on the feed, newest 2026-10-22"
+  SF.ST:
+    market: "Main Market, Stockholm"
+    company: "StillFront AB"
+    resolved: 2026-11-17
+    note: "matched 175 release(s) on the feed, newest 2026-10-23"
+  EVO.ST:
+    market: "Main Market, Stockholm"
+    company: "Evolution AB"
+    resolved: 2026-11-17
+    note: "matched 85 release(s) on the feed, newest 2026-11-16"
+  HIAB.HE:
+    market: "Main Market, Helsinki"
+    company: "Hiab"
+    resolved: 2026-12-04
+    note: "matched 199 release(s) on the feed, newest 2026-11-04"
+  STG.CO:
+    market: "Main Market, Copenhagen"
+    company: "Scandinavian Tobacco Group A/S"
+    resolved: 2026-12-04
+    note: "matched 188 release(s) on the feed, newest 2026-11-11"
+  BIOMAR.CO:
+    market: "Main Market, Copenhagen"
+    company: "BioMar Group A/S"
+    resolved: 2026-12-04
+    note: "session (E141): the second row of --resolve 'BioMar' -- the top row was Schouw (BioMar's former parent, full-text match); BioMar Group A/S has 26 releases, newest 2026-11-02"
+  HEM.ST:
+    market: "Main Market, Stockholm"
+    company: "Hemnet Group AB"
+    resolved: 2026-12-06
+    note: "matched 197 release(s) on the feed, newest 2026-11-13"

@@ -1,0 +1,435 @@
+{
+ "basis": "2025-FY",
+ "bridge": {
+  "items": {
+   "asset_retirement_obligations": 0.0,
+   "current_financial_assets": 5399.0,
+   "leases": 0.0,
+   "non_controlling_interests": "not a bridge item — E105 deducts the dividends PAID to minorities in the FLOW, and declines to value the stake as a liability (a second unaudited lever, E29's ground)",
+   "pensions": 641.0,
+   "prepaid_delivery_obligations": 0.0,
+   "short_term_investments": 5399.0
+  },
+  "net_debt": 8924.0,
+  "note": "borrowings 7,444 + 13,041 + leases 0 -- the IFRS 16 liability 16,261 LEAVES net debt whole (E117: its cash is in the flow; one lessee model, no split) + pension deficit 641 (E35.1) + asset retirement obligations 0 (E68) + prepaid delivery obligations 0 (E81) - cash 6,803 - other current financial assets 5,399. No NCI, associate, preferred or convertible leg exists in this schema (E35); a separately presented pension ASSET is not netted (E35.1). Capex legs: combined: capex_combined, the one line the issuer prints"
+ },
+ "capex": -4567.0,
+ "conventions": {
+  "first_year_flow": "FCF0 * (1 + g)",
+  "horizon_years": 10,
+  "mid_year": false,
+  "terminal_growth": 0.025
+ },
+ "currency": "EUR",
+ "dates": {
+  "balance_sheet": "2026-06-30",
+  "flows_window_end": "2025-12-31",
+  "price": "2026-12-22",
+  "share_count": "2026-06-30"
+ },
+ "e140": {
+  "cut": "2026-06-30",
+  "deals": [
+   {
+    "closed": null,
+    "fcf": 0.0,
+    "high": 0.0,
+    "low": -1200.0,
+    "name": "Divestments pending at the 2026-06-30 cut (DFS Greater China completed March 2026 and is in the H1 balance sheet): DFS LA/SF concessions and DFS Okinawa (completion planned H2 2026, H1 report p.28), Marc Jacobs to WHP (agreement May 2026; ~USD 850-925m press), DFS Japan/Indonesia stakes -- proceeds NOT VERIFIED; credited only at the low end",
+    "source": "H1 2026 report; press"
+   }
+  ],
+  "deals_in_balance_sheet": [
+   "Minority-interest purchases (H1 2026)"
+  ],
+  "e142": {
+   "acquisitions_mean": 386.3333333333333,
+   "cyclical": true,
+   "growth_how": "E144: organic 9.53%/yr over 5 years, last five 9.53% (2016-2025, 2 of them PROXY from deal-free years); owner earnings per share not derivable; cap 4%; worst 3-year 3.22%, best 5-year 9.53%",
+   "history": "./tests/fixtures/strikes/history/MC.PA.yaml",
+   "level_base": 1.0,
+   "level_bear": 0.669880543579934,
+   "level_how": "CYCLICAL (revenue fell -17% in a year): owner-earnings margin median 15.7%, last three 15.4%, lowest 10.3% -> base level x1.000, bear x0.670",
+   "pension_after_tax": true,
+   "repeat_buyer": true,
+   "roiic_base": 0.0,
+   "roiic_base_how": "ROIIC NOT DERIVABLE (the history has no profit and capital pair); struck at ZERO, the conservative end: the programme at zero moves the value 1.9%, inside E106's 3.5% (E142(6))",
+   "roiic_bear": 0.0,
+   "roiic_bear_how": "ROIIC NOT DERIVABLE (the history has no profit and capital pair); struck at ZERO, the conservative end: the programme at zero moves the value 1.9%, inside E106's 3.5% (E142(6))"
+  },
+  "e154": true,
+  "e154_1": true,
+  "flow_deal_fcf": 0.0,
+  "ledger": "tests/fixtures/strikes/events/MC.PA.yaml",
+  "ledger_dated": "2026-10-27",
+  "rolled_from": "2025-12-31",
+  "tax_country": "FR",
+  "tax_rate": 0.258,
+  "wc_since_page": "year to date roll-forward 2026-06-30: pdf page 26, consolidated cash flow statement, first half 2026: 'Change in working capital 15.2 (2,446) (576) (1,990)'",
+  "wc_since_year_end": -2446.0,
+  "years": [
+   {
+    "acquisitions": -721.0,
+    "capex": -7478.0,
+    "label": "annual FY2023",
+    "lease_cash": 2818.0,
+    "operating_cash_flow": 18400.0,
+    "sbc": 117.0,
+    "working_capital": -4577.0
+   },
+   {
+    "acquisitions": -438.0,
+    "capex": -5531.0,
+    "label": "annual FY2024",
+    "lease_cash": 2915.0,
+    "operating_cash_flow": 18924.0,
+    "sbc": 191.0,
+    "working_capital": -1925.0
+   },
+   {
+    "acquisitions": 149.0,
+    "capex": -4567.0,
+    "label": "2025-FY",
+    "lease_cash": 2974.0,
+    "operating_cash_flow": 18874.0,
+    "sbc": 165.0,
+    "working_capital": -576.0
+   }
+  ]
+ },
+ "fcf_reported": {
+  "page": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Operating free cash flow 11,333' (LVMH's own definition, a reference figure)",
+  "value": 11333.0,
+  "verified": true
+ },
+ "growth": {
+  "base": 0.04,
+  "bear": 0.03215872812004861,
+  "bull": 0.04,
+  "view_date": "2026-10-27",
+  "view_file": "E144: derived from ./tests/fixtures/strikes/history/MC.PA.yaml"
+ },
+ "inputs": [
+  {
+   "entered_by": "store",
+   "name": "capex_combined",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Operating investments (4,567)'",
+   "value": -4567.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "operating_cash_flow",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Net cash from/(used in) operating activities 18,874'",
+   "value": 18874.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "sbc",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 52: 'Expense for the period 165' (bonus share plans)",
+   "value": 165.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "finance_costs_paid",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Cost of net financial debt: interest paid (290)' (a positive magnitude)",
+   "value": 290.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "diluted_weighted_average_shares",
+   "provenance": "pdf page 54, earnings per share, first half 2026: 'Average number of shares on which the calculation after dilution is based 494,957,592 497,976,118 498,738,112'",
+   "value": 494957592.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "financial_liabilities_current",
+   "provenance": "pdf page 24: 'Short-term borrowings 19 7,444 7,925 9,927'",
+   "value": 7444.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "financial_liabilities_noncurrent",
+   "provenance": "pdf page 24: 'Long-term borrowings 19 13,041 12,418 12,454'",
+   "value": 13041.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "lease_liabilities",
+   "provenance": "pdf page 24: 'Non-current lease liabilities 7 13,509 13,384 14,128' + 'Current lease liabilities 7 2,752 2,634 2,784' = 13,509 + 2,752 = 16,261 (E71: two stated parts of one liability)",
+   "value": 16261.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "pension_deficit",
+   "provenance": "CARRIED from the fiscal year-end 2025-12-31 onto the roll-forward 2026-06-30 (E140.1(3): measured once a year (E41); the interim balance sheet does not restate it) -- sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 55: 'Provisions for pensions, medical costs and similar commitments 627' non-current + 14 current = 641 (note 20)",
+   "value": 641.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "asset_retirement_obligation",
+   "provenance": "CARRIED from the fiscal year-end 2025-12-31 onto the roll-forward 2026-06-30 (E140.1(3): measured once a year (E41); the interim balance sheet does not restate it) -- sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 34: 'Leasehold rights and property, plant and equipment related to restoration obligations for leased facilities are presented within Right-of-use assets'. A NAMED ZERO (owner, 2026-09-19, MC.PA-E68): restoration obligations sit inside lease accounting, so E117's lease treatment already carries them; deducting again would double-count",
+   "value": 0.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "prepaid_delivery_obligation",
+   "provenance": "CARRIED from the fiscal year-end 2025-12-31 onto the roll-forward 2026-06-30 (E140.1(3): a NAMED ZERO at the year-end, a structural absence; the interim balance sheet does not restate it) -- sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 57, note 22.2: 'Advances and payments on account from customers 1,120' and 'Loyalty programs and gift cards 780' are the two candidates, and NEITHER is E81's leg (owner, 2026-09-19, MC.PA-E81): customer advances are a working-capital item, not a delivery obligation of the kind E81 targets (a stream, a prepaid offtake); loyalty programmes and gift cards are a deferred-revenue liability, not prepaid delivery. E81's second application (EXE's contract liabilities, 2026-08-30) reads the same way. A NAMED ZERO",
+   "value": 0.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "cash_and_equivalents",
+   "provenance": "pdf page 24, consolidated balance sheet: 'Cash and cash equivalents 15 6,803 8,794 8,176'",
+   "value": 6803.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "other_current_financial_assets",
+   "provenance": "pdf page 24: 'Current available for sale financial assets 14 5,399 4,708 4,157'",
+   "value": 5399.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "lease_payments_capital",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Repayment of lease liabilities (2,974)'",
+   "value": -2974.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "lease_interest_paid",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Lease liabilities: interest paid (545)' is its OWN line inside OPERATING ACTIVITIES, apart from 'Cost of net financial debt: interest paid (290)', which is the E115 add-back. The operating cash flow therefore still BEARS the lease interest after E34, so E117 deducts nothing further for it: a named zero, the lease cash counted once (the AUTO.L shape)",
+   "value": 0.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 capex_combined",
+   "provenance": "pdf page 28: 'Operating investments 15.3 (4,567) (5,531) (7,478)' (2023 column)",
+   "value": -7478.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 lease_payments_capital",
+   "provenance": "pdf page 28, financing activities: 'Repayment of lease liabilities 7.2 (2,974) (2,915) (2,818)' (2023 column)",
+   "value": -2818.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 lease_interest_paid",
+   "provenance": "pdf page 28: 'Lease liabilities: interest paid (545) (483) (356)' is its own line INSIDE operating activities, so the operating cash flow already bears it and nothing more is deducted (as the 2025 basis year)",
+   "value": 0.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 operating_cash_flow",
+   "provenance": "pdf page 28, consolidated cash flow statement: 'Net cash from/(used in) operating activities 18,874 18,924 18,400' (2023 column)",
+   "value": 18400.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 working_capital_change",
+   "provenance": "E140(1), pdf page 28: 'Change in working capital 15.2 (576) (1,925) (4,577)' (2023 column)",
+   "value": -4577.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 sbc",
+   "provenance": "pdf page 52, share-based payment plans: 'Expense for the period 165 191 117' (2023 column)",
+   "value": 117.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2023 acquisitions_paid",
+   "provenance": "E140.1(1), pdf page 28, investing activities: 'Purchase and proceeds from sale of consolidated investments 2 149 (438) (721)' (2023 column)",
+   "value": -721.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 capex_combined",
+   "provenance": "pdf page 28: 'Operating investments 15.3 (4,567) (5,531) (7,478)' (2024 column)",
+   "value": -5531.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 lease_payments_capital",
+   "provenance": "pdf page 28, financing activities: 'Repayment of lease liabilities 7.2 (2,974) (2,915) (2,818)' (2024 column)",
+   "value": -2915.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 lease_interest_paid",
+   "provenance": "pdf page 28: 'Lease liabilities: interest paid (545) (483) (356)' is its own line INSIDE operating activities, so the operating cash flow already bears it and nothing more is deducted (as the 2025 basis year)",
+   "value": 0.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 operating_cash_flow",
+   "provenance": "pdf page 28, consolidated cash flow statement: 'Net cash from/(used in) operating activities 18,874 18,924 18,400' (2024 column)",
+   "value": 18924.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 working_capital_change",
+   "provenance": "E140(1), pdf page 28: 'Change in working capital 15.2 (576) (1,925) (4,577)' (2024 column)",
+   "value": -1925.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 sbc",
+   "provenance": "pdf page 52, share-based payment plans: 'Expense for the period 165 191 117' (2024 column)",
+   "value": 191.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "annual FY2024 acquisitions_paid",
+   "provenance": "E140.1(1), pdf page 28, investing activities: 'Purchase and proceeds from sale of consolidated investments 2 149 (438) (721)' (2024 column)",
+   "value": -438.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY capex_combined",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Operating investments (4,567)'",
+   "value": -4567.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY lease_payments_capital",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Repayment of lease liabilities (2,974)'",
+   "value": -2974.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY lease_interest_paid",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Lease liabilities: interest paid (545)' is its OWN line inside OPERATING ACTIVITIES, apart from 'Cost of net financial debt: interest paid (290)', which is the E115 add-back. The operating cash flow therefore still BEARS the lease interest after E34, so E117 deducts nothing further for it: a named zero, the lease cash counted once (the AUTO.L shape)",
+   "value": 0.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY operating_cash_flow",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Net cash from/(used in) operating activities 18,874'",
+   "value": 18874.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY working_capital_change",
+   "provenance": "E140(1), sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28, consolidated cash flow statement: 'Change in working capital 15.2 (576) (1,925) (4,577)' (inventories, trade receivables, customer deposits, trade payables, other receivables and payables, note 15.2)",
+   "value": -576.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY sbc",
+   "provenance": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 52: 'Expense for the period 165' (bonus share plans)",
+   "value": 165.0,
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "entered_by": "store",
+   "name": "2025-FY acquisitions_paid",
+   "provenance": "E140.1(1), sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28, investing activities: 'Purchase and proceeds from sale of consolidated investments 2 149 (438) (721)' -- a NET RECEIPT in 2025, which E140.1(1) counts as zero. 'Purchase and proceeds from sale of minority interests' (financing, the Loro Piana step-up) is not a business acquisition and is not in it",
+   "value": 149.0,
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "entered_by": "store",
+   "name": "working_capital_change 2025-12-31..2026-06-30",
+   "provenance": "year to date roll-forward 2026-06-30: pdf page 26, consolidated cash flow statement, first half 2026: 'Change in working capital 15.2 (2,446) (576) (1,990)'",
+   "value": -2446.0,
+   "verified": "VERIFIED (machine_read_back)"
+  }
+ ],
+ "interest": {
+  "in_operating_cash_flow": true,
+  "net_interest_paid": 290.0,
+  "page": "sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28, CONSOLIDATED CASH FLOW STATEMENT, I. OPERATING ACTIVITIES: 'Cost of net financial debt: interest paid (290)', 'Lease liabilities: interest paid (545)' and 'Tax paid (4,656)' all sit above 'Net cash from/(used in) operating activities 18,874'. No interest RECEIVED line is printed: E115 governs, the add-back is interest paid ALONE, a named one-sided proxy",
+  "source": "cash_paid_only"
+ },
+ "lease": {
+  "in_operating_cash_flow": false,
+  "interest_paid": 0.0,
+  "lease_cash_deducted": 2974.0,
+  "leg": "`lease_payments_capital` + `lease_interest_paid`, DEDUCTED (E117: the IFRS 16 principal and lease interest)",
+  "liability_excluded": 16261.0,
+  "page": "IFRS 16.50(b) sources/MC.PA_2025-FY_annual-financial-report_2026-01-27_en_a0.pdf pdf page 28: 'Repayment of lease liabilities (2,974)' sits in financing, below the operating total",
+  "principal_added_back": null,
+  "principal_paid": 2974.0,
+  "rule": "E117"
+ },
+ "money_unit": "millions",
+ "nci_dividends_paid": -414.0,
+ "net_debt_reported": {
+  "page": "",
+  "value": null,
+  "verified": false
+ },
+ "net_income": {
+  "page": "",
+  "value": null,
+  "verified": false
+ },
+ "notes": "vss strike frozen: re-struck off the store on the record's pre-registered growth view, after MC.PA-2026-11-08-e154-1.json",
+ "operating_cash_flow": 18874.0,
+ "rate": {
+  "band": 0.005,
+  "core_expected_return": 0.07,
+  "premium": 0.025,
+  "rate": 0.095
+ },
+ "run_ts": "2026-12-23T00:00:00+00:00",
+ "sbc": {
+  "amount": 165.0,
+  "basis": "",
+  "treatment": "deducted"
+ },
+ "shares": {
+  "as_of": "2026-06-30",
+  "basis": "weighted-average DILUTED count for roll-forward balance sheet 2026-06-30, the same window as the flows (E38)",
+  "count": 494957592.0,
+  "divisor_basis": "weighted_average",
+  "drift": null,
+  "point_in_time": null,
+  "point_in_time_as_of": null,
+  "prior_average": null,
+  "unit": "whole"
+ },
+ "ticker": "MC.PA",
+ "tool_commit": "frozen",
+ "undetermined": [],
+ "values": {
+  "base": 311.84650974380435,
+  "bear": 188.88563531908105,
+  "bull": 317.7900736343982
+ }
+}

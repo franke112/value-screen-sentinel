@@ -1,0 +1,366 @@
+{
+ "ticker": "DHI",
+ "currency": "USD",
+ "run_ts": "2026-11-19T09:00:03+01:00",
+ "basis": "annual FY2026",
+ "shares": {
+  "count": 285800000.0,
+  "basis": "weighted-average DILUTED count for annual FY2026, the same window as the flows (E38); `shares_point_in_time` 271,435,610 is on the file as a MEMO and is NOT the divisor (E38)",
+  "as_of": "2026-09-30",
+  "point_in_time": 271435610.0,
+  "point_in_time_as_of": "2026-09-30",
+  "unit": "whole",
+  "divisor_basis": "weighted_average",
+  "prior_average": null,
+  "drift": null
+ },
+ "sbc": {
+  "treatment": "deducted",
+  "amount": 134000000.0,
+  "basis": ""
+ },
+ "interest": {
+  "in_operating_cash_flow": true,
+  "page": "SEC XBRL companyfacts for CIK 0000882184 (D.R. Horton, Inc.) -- https://data.sec.gov/api/xbrl/companyfacts/CIK0000882184.json. The filing each figure came out of is named on the figure itself, with its tag and context period. ASC 230-10-45-17(d): under US GAAP interest paid is an OPERATING cash outflow for every filer, so this filer's `operating_cash_flow` already bears its interest. No tag states it because the standard leaves no choice to state",
+  "net_interest_paid": 233800000.0,
+  "source": "cash_flow_statement"
+ },
+ "bridge": {
+  "net_debt": 3993500000.0,
+  "items": {
+   "short_term_investments": null,
+   "current_financial_assets": null,
+   "leases": 0.0,
+   "pensions": 0.0,
+   "asset_retirement_obligations": 0.0,
+   "prepaid_delivery_obligations": 0.0,
+   "non_controlling_interests": "not a bridge item \u2014 E105 deducts the dividends PAID to minorities in the FLOW, and declines to value the stake as a liability (a second unaudited lever, E29's ground)"
+  },
+  "note": "borrowings 0 + 6,053,900,000 + finance leases 0 (E117: the operating lease liability 68,100,000 LEAVES net debt, its rent being in the flow; finance leases stay) + pension deficit 0 (E35.1) + asset retirement obligations 0 (E68) + prepaid delivery obligations 0 (E81) - cash 2,060,400,000 - other current financial assets DATA MISSING, so nothing is subtracted for them: omitting an ASSET raises net debt and lowers the value, which is the safe direction. No NCI, associate, preferred or convertible leg exists in this schema (E35); a separately presented pension ASSET is not netted (E35.1). Capex legs: combined: capex_combined, the one line the issuer prints"
+ },
+ "dates": {
+  "flows_window_end": "2026-09-30",
+  "balance_sheet": "2026-09-30",
+  "share_count": "2026-09-30",
+  "price": "2026-11-18"
+ },
+ "growth": {
+  "base": 0.03535344724027567,
+  "view_file": "E144: derived from config/history/DHI.yaml",
+  "view_date": "2026-11-19",
+  "bear": -0.023256868752098092,
+  "bull": 0.04
+ },
+ "operating_cash_flow": 3507200000.0,
+ "capex": -160400000.0,
+ "conventions": {
+  "horizon_years": 10,
+  "terminal_growth": 0.025,
+  "mid_year": false,
+  "first_year_flow": "FCF0 * (1 + g)"
+ },
+ "rate": {
+  "rate": 0.095,
+  "core_expected_return": null,
+  "premium": null,
+  "band": 0.005
+ },
+ "inputs": [
+  {
+   "name": "capex_combined",
+   "value": -160400000.0,
+   "provenance": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "operating_cash_flow",
+   "value": 3507200000.0,
+   "provenance": "us-gaap:NetCashProvidedByUsedInOperatingActivities [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "sbc",
+   "value": 134000000.0,
+   "provenance": "us-gaap:ShareBasedCompensation [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "net_interest_paid",
+   "value": 233800000.0,
+   "provenance": "HAND, 2026-11-19 (E141 decision, same method as FY2025 of 2026-10-28). DHI_FY2026_annual-report-10k_2026-11-18_en_a0.htm (10-K 0000882184-26-000157 filed 2026-11-18), Note E capitalized interest table, year ended September 30: 'Interest incurred (1) 257.8 241.7 203.7' (2026, 2025, 2024, in millions), footnote (1): 'includes interest on the Company's mortgage repurchase facilities of $ 24.0 million, $ 33.9 million and $ 58.6 million'. This filer prints NO interest paid: 'During fiscal 2026, 2025 and 2024, the Company's active inventory exceeded its debt level, and all interest incurred was capitalized to inventory', so the cash interest leaves through inventory inside operating activities (ASC 230) and is never a separate line. E132 worked: 257.8 - 24.0 = 233.8 million entered. The repurchase facility funds mortgage loans held for sale and its interest is the mortgage operation's own cost of goods; its debt STAYS in net debt (notes payable as printed), so leaving its interest in the flow errs low on both sides. Interest received is not stated apart; nothing is netted.",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "diluted_weighted_average_shares",
+   "value": 285800000.0,
+   "provenance": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "shares_point_in_time",
+   "value": 271435610.0,
+   "provenance": "us-gaap:CommonStockSharesOutstanding [as of 2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "financial_liabilities_current",
+   "value": 0.0,
+   "provenance": "DHI_FY2026_annual-report-10k_2026-11-18_en_a0.htm (10-K 0000882184-26-000157 filed 2026-11-18), Consolidated Balance Sheets, September 30, 2026 (in millions), every liability caption: 'Accounts payable 1,114.6', 'Deferred tax liability, net 99.2', 'Accrued expenses and other liabilities 3,836.4', 'Notes payable 6,053.9', 'Total liabilities 11,104.1'. The balance sheet is UNCLASSIFIED: 'Notes payable' is the whole of the debt -- homebuilding senior notes, Forestar's notes, the rental and Forestar revolvers and the mortgage repurchase facilities -- and the whole caption is carried in `financial_liabilities_noncurrent`. A current part entered here would count it twice. The deferred tax liability is a tax timing balance, not debt.",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "financial_liabilities_noncurrent",
+   "value": 6053900000.0,
+   "provenance": "us-gaap:NotesPayable [as of 2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "lease_liabilities",
+   "value": 68100000.0,
+   "provenance": "us-gaap:OperatingLeaseLiability [as of 2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "pension_deficit",
+   "value": 0.0,
+   "provenance": "DHI_FY2026_annual-report-10k_2026-11-18_en_a0.htm (10-K 0000882184-26-000157 filed 2026-11-18), Consolidated Balance Sheets, September 30, 2026 (in millions), every liability caption: 'Accounts payable 1,114.6', 'Deferred tax liability, net 99.2', 'Accrued expenses and other liabilities 3,836.4', 'Notes payable 6,053.9', 'Total liabilities 11,104.1'. 'defined benefit' and 'pension' appear nowhere in the FY2026 10-K; the employee plan is a 401(k) with matching contributions.",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "asset_retirement_obligation",
+   "value": 0.0,
+   "provenance": "E68.1 caption zero. DHI_FY2026_annual-report-10k_2026-11-18_en_a0.htm (10-K 0000882184-26-000157 filed 2026-11-18), Consolidated Balance Sheets, September 30, 2026 (in millions), every liability caption: 'Accounts payable 1,114.6', 'Deferred tax liability, net 99.2', 'Accrued expenses and other liabilities 3,836.4', 'Notes payable 6,053.9', 'Total liabilities 11,104.1'. No asset retirement or decommissioning caption; neither term appears in the FY2026 10-K. A homebuilder.",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "prepaid_delivery_obligation",
+   "value": 0.0,
+   "provenance": "E81 caption zero. DHI_FY2026_annual-report-10k_2026-11-18_en_a0.htm (10-K 0000882184-26-000157 filed 2026-11-18), Consolidated Balance Sheets, September 30, 2026 (in millions), every liability caption: 'Accounts payable 1,114.6', 'Deferred tax liability, net 99.2', 'Accrued expenses and other liabilities 3,836.4', 'Notes payable 6,053.9', 'Total liabilities 11,104.1'. No streaming, prepaid-offtake or prepaid-delivery caption; customer deposits on homes under contract sit inside 'Accrued expenses and other liabilities' as working capital and are NOT this leg.",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "cash_and_equivalents",
+   "value": 2060400000.0,
+   "provenance": "us-gaap:CashAndCashEquivalentsAtCarryingValue [as of 2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "operating_lease_liabilities",
+   "value": 68100000.0,
+   "provenance": "us-gaap:OperatingLeaseLiability [as of 2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2024 capex_combined",
+   "value": -165300000.0,
+   "provenance": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment [2023-10-01..2024-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2024 operating_cash_flow",
+   "value": 2189800000.0,
+   "provenance": "us-gaap:NetCashProvidedByUsedInOperatingActivities [2023-10-01..2024-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2024 working_capital_change",
+   "value": -269400000.0,
+   "provenance": "E140(1) tied to the cash flow statement: DHI_FY2026_annual-report-10k_2026-11-18_en_a0.htm, 2023-10-01..2024-09-30. Working capital = us-gaap:IncreaseDecreaseInOtherOperatingAssets -331,400,000 + us-gaap:IncreaseDecreaseInMortgageLoansHeldForSale 42,400,000 + us-gaap:IncreaseDecreaseInAccountsPayableAndAccruedLiabilities 19,600,000 = -269,400,000 (printed values, cash effect). The operating section's 11 rows sum to the printed operating cash flow 2,189,800,000 within 600,000; classes from config/manual/maps/cashflow-tags.yaml",
+   "entered_by": "store",
+   "verified": "VERIFIED (tied_statement)"
+  },
+  {
+   "name": "annual FY2024 sbc",
+   "value": 118100000.0,
+   "provenance": "us-gaap:ShareBasedCompensation [2023-10-01..2024-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2024 acquisitions_paid",
+   "value": -40400000.0,
+   "provenance": "us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired [2023-10-01..2024-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2025 capex_combined",
+   "value": -137400000.0,
+   "provenance": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment [2024-10-01..2025-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2025 operating_cash_flow",
+   "value": 3420900000.0,
+   "provenance": "us-gaap:NetCashProvidedByUsedInOperatingActivities [2024-10-01..2025-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2025 working_capital_change",
+   "value": -253500000.0,
+   "provenance": "E140(1) tied to the cash flow statement: DHI_FY2026_annual-report-10k_2026-11-18_en_a0.htm, 2024-10-01..2025-09-30. Working capital = us-gaap:IncreaseDecreaseInOtherOperatingAssets -248,200,000 + us-gaap:IncreaseDecreaseInMortgageLoansHeldForSale -89,000,000 + us-gaap:IncreaseDecreaseInAccountsPayableAndAccruedLiabilities 83,700,000 = -253,500,000 (printed values, cash effect). The operating section's 11 rows sum to the printed operating cash flow 3,420,900,000 within 600,000; classes from config/manual/maps/cashflow-tags.yaml",
+   "entered_by": "store",
+   "verified": "VERIFIED (tied_statement)"
+  },
+  {
+   "name": "annual FY2025 sbc",
+   "value": 131000000.0,
+   "provenance": "us-gaap:ShareBasedCompensation [2024-10-01..2025-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2025 acquisitions_paid",
+   "value": -53100000.0,
+   "provenance": "us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired [2024-10-01..2025-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2026 capex_combined",
+   "value": -160400000.0,
+   "provenance": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2026 operating_cash_flow",
+   "value": 3507200000.0,
+   "provenance": "us-gaap:NetCashProvidedByUsedInOperatingActivities [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2026 working_capital_change",
+   "value": -167900000.0,
+   "provenance": "E140(1) tied to the cash flow statement: DHI_FY2026_annual-report-10k_2026-11-18_en_a0.htm, 2025-10-01..2026-09-30. Working capital = us-gaap:IncreaseDecreaseInOtherOperatingAssets -421,000,000 + us-gaap:IncreaseDecreaseInMortgageLoansHeldForSale -3,500,000 + us-gaap:IncreaseDecreaseInAccountsPayableAndAccruedLiabilities 256,600,000 = -167,900,000 (printed values, cash effect). The operating section's 11 rows sum to the printed operating cash flow 3,507,200,000 within 600,000; classes from config/manual/maps/cashflow-tags.yaml",
+   "entered_by": "store",
+   "verified": "VERIFIED (tied_statement)"
+  },
+  {
+   "name": "annual FY2026 sbc",
+   "value": 134000000.0,
+   "provenance": "us-gaap:ShareBasedCompensation [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  },
+  {
+   "name": "annual FY2026 acquisitions_paid",
+   "value": -124100000.0,
+   "provenance": "us-gaap:PaymentsToAcquireBusinessesNetOfCashAcquired [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+   "entered_by": "store",
+   "verified": "VERIFIED (tagged)"
+  }
+ ],
+ "tool_commit": "vss strike 2026-11-19, 940914f",
+ "notes": "Re-strike on the FY2026 10-K (filed 2026-11-18), owner 2026-11-19: 'fixa dhi'. Store rebuilt annual FY2022-26 (cfrecon-tied WC), FY2026 hand legs (interest incurred less repurchase facility 233.8m; unclassified-sheet zeros; NCI searched), ledger: SK Builders + Clearview Homes inside the basis year.",
+ "money_unit": "whole",
+ "nci_dividends_paid": 0.0,
+ "undetermined": [],
+ "fcf_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_debt_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_income": {
+  "value": 2889400000.0,
+  "page": "us-gaap:NetIncomeLoss [2025-10-01..2026-09-30] 10-K 0000882184-26-000157 filed 2026-11-18",
+  "verified": true
+ },
+ "lease": {
+  "in_operating_cash_flow": true,
+  "page": "SEC XBRL companyfacts for CIK 0000882184 (D.R. Horton, Inc.) -- https://data.sec.gov/api/xbrl/companyfacts/CIK0000882184.json. The filing each figure came out of is named on the figure itself, with its tag and context period. ASC 842-20-45-5(a): a lessee classifies payments for operating leases within OPERATING activities, so this filer's `operating_cash_flow` already bears them; the stated cash paid is `us-gaap:OperatingLeasePayments`, written as `operating_lease_payments` where tagged. No filer-specific tag states the classification because the standard leaves no choice",
+  "principal_added_back": null,
+  "leg": "none -- the operating cash flow bears the rent (E117)",
+  "rule": "E117",
+  "lease_cash_deducted": null,
+  "principal_paid": null,
+  "interest_paid": null,
+  "liability_excluded": 68100000.0
+ },
+ "e140": {
+  "years": [
+   {
+    "label": "annual FY2024",
+    "operating_cash_flow": 2189800000.0,
+    "working_capital": -269400000.0,
+    "capex": -165300000.0,
+    "sbc": 118100000.0,
+    "acquisitions": -40400000.0,
+    "lease_cash": null
+   },
+   {
+    "label": "annual FY2025",
+    "operating_cash_flow": 3420900000.0,
+    "working_capital": -253500000.0,
+    "capex": -137400000.0,
+    "sbc": 131000000.0,
+    "acquisitions": -53100000.0,
+    "lease_cash": null
+   },
+   {
+    "label": "annual FY2026",
+    "operating_cash_flow": 3507200000.0,
+    "working_capital": -167900000.0,
+    "capex": -160400000.0,
+    "sbc": 134000000.0,
+    "acquisitions": -124100000.0,
+    "lease_cash": null
+   }
+  ],
+  "tax_country": "US",
+  "tax_rate": 0.25,
+  "ledger": "reference/events/DHI.yaml",
+  "ledger_dated": "2026-11-19",
+  "cut": "2026-09-30",
+  "deals": [],
+  "deals_in_balance_sheet": [
+   "SK Builders (homebuilding operations, Greenville SC)",
+   "Clearview Homes (homebuilding operations, Detroit MI)"
+  ],
+  "flow_deal_fcf": 0.0,
+  "rolled_from": null,
+  "wc_since_year_end": null,
+  "wc_since_page": "",
+  "e142": {
+   "history": "config/history/DHI.yaml",
+   "repeat_buyer": true,
+   "acquisitions_mean": 72533333.33333333,
+   "roiic_base": 0.07952596153126501,
+   "roiic_bear": 0.0,
+   "roiic_base_how": "operating profit 1,671,866,667 (2016-2018 mean) -> 4,976,933,333 (2024-2026 mean); organic x2.061 (2 of 8 years at the view's 3.5%); after tax 25.0%: 1,148,105,703 on capital added 14,436,866,667 = 7.95%",
+   "roiic_bear_how": "operating profit 5,356,300,000 (2021) -> 3,906,200,000 (2026); organic x1.190; after tax 25.0%: -1,849,705,393 on capital added 9,373,000,000 = -19.73%",
+   "cyclical": false,
+   "level_base": 1.0,
+   "level_bear": 0.6914177254977816,
+   "level_how": "not cyclical (E143(3)); bear level x0.691: the weakest E140 year 1,906,400,000 over the mean 2,757,233,333 (E143(4))",
+   "growth_how": "E144: organic 10.04%/yr over 8 years, last five 3.54% (2017-2026, 8 of them PROXY from deal-free years); owner earnings per share 29.51%/yr; cap 4%; worst 3-year -2.33%, best 5-year 18.20%",
+   "pension_after_tax": true
+  },
+  "e154": true,
+  "e154_1": true
+ }
+}

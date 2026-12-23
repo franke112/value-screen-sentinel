@@ -1,0 +1,376 @@
+ticker: UMG.AS
+currency: EUR
+money_unit: millions
+sources:
+  ar2025:
+    kind: pdf
+    file: sources/UMG.AS_2025-FY_annual-report_2026-03-26_en_a0.pdf
+  ar2022:
+    kind: pdf
+    file: sources/UMG.AS_2022-FY_annual-report_en_a0.pdf
+  ar2021:
+    kind: pdf
+    file: sources/UMG.AS_2021-FY_annual-report_en_a0.pdf
+  ar2023:
+    kind: pdf
+    file: sources/UMG.AS_2023-FY_annual-report_en_a0.pdf
+  ar2024:
+    kind: pdf
+    file: sources/UMG.AS_2024-FY_annual-report_en_a0.pdf
+rows:
+- field: revenue
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  - 2023
+  values:
+  - 12507
+  - 11834
+  - 11108
+  quote: Revenues 12,507 11,834 11,108
+  unit: millions
+- field: revenue
+  source: ar2022
+  years:
+  - 2022
+  - 2021
+  - 2020
+  values:
+  - 10340
+  - 8504
+  - 7432
+  quote: Revenues 10,340 8,504 7,432
+  unit: millions
+- field: revenue
+  source: ar2021
+  years:
+  - 2019
+  values:
+  - 7159
+  quote: Revenues 8,504 7,432 7,159
+  unit: millions
+- field: operating_profit
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  - 2023
+  values:
+  - 1998
+  - 1775
+  - 1418
+  quote: Operating profit 1,998 1,775 1,418
+  unit: millions
+- field: operating_profit
+  source: ar2022
+  years:
+  - 2022
+  - 2021
+  - 2020
+  values:
+  - 1600
+  - 1394
+  - 1230
+  quote: Operating profit2 1,600 1,394 1,230
+  unit: millions
+- field: operating_profit
+  source: ar2021
+  years:
+  - 2019
+  values:
+  - 1039
+  quote: Operating profit 1,399 1,221 1,039
+  unit: millions
+- field: operating_cash_flow
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 1739
+  - 1755
+  quote: Net cash provided by/(used for) operating activities 1,739 1,755
+  unit: millions
+- field: operating_cash_flow
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 1885
+  - 1732
+  quote: Net cash provided by/(used for) operating activities 1,885 1,732
+  unit: millions
+- field: operating_cash_flow
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - 1140
+  - 926
+  quote: Net cash provided by/(used for) operating activities 1,140 926
+  unit: millions
+- field: acquisitions_paid
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -62
+  - -163
+  quote: Purchases of consolidated companies, after acquired cash (62) (163)
+  unit: millions
+- field: acquisitions_paid
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -97
+  - -22
+  quote: Purchases of consolidated companies, after acquired cash (97) (22)
+  unit: millions
+- field: acquisitions_paid
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - -11
+  - -4
+  quote: Purchases of consolidated companies, after acquired cash (11) (4)
+  unit: millions
+- field: equity
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 4568
+  - 4551
+  quote: Total equity 4,568 4,551
+  unit: millions
+- field: equity
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 2983
+  - 2352
+  quote: Total equity 2,983 2,352
+  unit: millions
+- field: equity
+  source: ar2022
+  years:
+  - 2021
+  values:
+  - 2030
+  quote: Total equity 2,352 2,030
+  unit: millions
+- field: equity
+  source: ar2021
+  years:
+  - 2020
+  values:
+  - 1634
+  quote: Total equity 2,030 1,634
+  unit: millions
+- field: equity
+  source: ar2021
+  years:
+  - 2019
+  values:
+  - 2984
+  quote: Balance as of December 31, 2019 – – – – – 3,275 (291) 2,984 2,984
+  unit: millions
+- field: goodwill
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 1754
+  - 1895
+  quote: Goodwill 9 1,754 1,895
+  unit: millions
+- field: goodwill
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 1624
+  - 1578
+  quote: Goodwill 8 1,624 1,578
+  unit: millions
+- field: goodwill
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - 1480
+  - 1369
+  quote: Goodwill 9 1,480 1,369
+  unit: millions
+- field: net_debt
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  - 2023
+  values:
+  - 2390
+  - 2098
+  - 1689
+  quote: (2,390) (2,098) (1,689)
+  unit: millions
+- field: net_debt
+  source: ar2022
+  years:
+  - 2022
+  - 2021
+  - 2020
+  values:
+  - 1810
+  - 2010
+  - 1868
+  quote: Net Cash Position/(Financial Net Debt)1 (1,810) (2,010) (1,868)
+  unit: millions
+- field: capex
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -70
+  - -91
+  quote: Capital expenditures 11 (70) (91)
+  unit: millions
+- field: capex
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -47
+  - -33
+  quote: Capital expenditures 10 (47) (33)
+  unit: millions
+- field: capex
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - -13
+  - -29
+  quote: Capital expenditures 11 (13) (29)
+  unit: millions
+- field: capex
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -125
+  - -92
+  quote: Other intangible assets investments (125) (92)
+  unit: millions
+- field: capex
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -74
+  - -60
+  quote: Other intangible assets investments (74) (60)
+  unit: millions
+- field: capex
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - -48
+  - -37
+  quote: Other intangible assets investments 10 (48) (37)
+  unit: millions
+- field: capex
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - -345
+  - -266
+  quote: Catalogue investments (345) (266)
+  unit: millions
+- field: capex
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - -178
+  - -359
+  quote: Catalogue investments (178) (359)
+  unit: millions
+- field: capex
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - -388
+  - -929
+  quote: Catalogue investments 10 (388) (929)
+  unit: millions
+- field: organic_growth_pct
+  source: ar2025
+  years:
+  - 2025
+  values:
+  - 8.7
+  quote: up 5.7% compared to 2024 and up 8.7% at
+- field: organic_growth_pct
+  source: ar2024
+  years:
+  - 2024
+  values:
+  - 7.6
+  quote: were up 6.5% compared to 2023 and up 7.6% at constant
+- field: organic_growth_pct
+  source: ar2023
+  years:
+  - 2023
+  values:
+  - 11.1
+  quote: and up 11.1% at constant currency. This increase was driven by improvements
+- field: organic_growth_pct
+  source: ar2022
+  years:
+  - 2022
+  values:
+  - 13.6
+  quote: and up 13.6% at constant currency. This increase was driven by improvements
+- field: organic_growth_pct
+  source: ar2021
+  years:
+  - 2021
+  values:
+  - 17.0
+  quote: and up 17.0% at constant currency. This increase was driven by improvements
+business:
+  text: Universal Music Group records, publishes and licenses music (Republic, Interscope, Island, Def Jam, Universal Music
+    Publishing) to streaming services, labels and media; the services keep paying because listeners keep streaming its catalogue
+    and new artists.
+  source: ar2025
+  quote: We are Universal Music Group, the world’s leading music company.
+notes: Built 2026-11-17 from the annual reports 2021-2025 (comparatives back to 2019, restated figures where a later report
+  restates). Net debt is UMG's own definition. Organic growth is UMG's constant-currency revenue growth (acquisitions inside
+  it are small except Downtown, 2026). Catalogue investments are in capex (E141, as in the store).

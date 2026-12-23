@@ -1,0 +1,299 @@
+ticker: CMCSA
+currency: USD
+money_unit: whole
+owner_earnings_before_window:
+  2012: 8217000000.0
+  2013: 6555000000.0
+  2014: 8403000000.0
+sources:
+  tenk25:
+    kind: 10-K
+    document: sources/CMCSA_FY2025_annual-report-10k_2026-02-03_en_a0.htm
+    url: https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/cmcsa-20251231.htm
+  xbrl:
+    kind: sec-xbrl
+    url: https://data.sec.gov/api/xbrl/companyfacts/
+    fetched: '2026-11-16'
+rows:
+- field: revenue
+  source: xbrl
+  tag: Revenues
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  values:
+  - 74510000000.0
+  - 80736000000.0
+  - 85029000000.0
+  - 94507000000.0
+  - 108942000000.0
+  - 103564000000.0
+  - 116385000000.0
+  - 121427000000.0
+  - 121572000000.0
+- field: revenue
+  source: xbrl
+  tag: RevenueFromContractWithCustomerExcludingAssessedTax
+  years:
+  - 2024
+  - 2025
+  values:
+  - 123731000000.0
+  - 123707000000.0
+- field: operating_profit
+  source: xbrl
+  tag: OperatingIncomeLoss
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 15998000000.0
+  - 16831000000.0
+  - 18018000000.0
+  - 19009000000.0
+  - 21125000000.0
+  - 17493000000.0
+  - 20817000000.0
+  - 14041000000.0
+  - 23314000000.0
+  - 23297000000.0
+  - 20672000000.0
+- field: operating_cash_flow
+  source: xbrl
+  tag: NetCashProvidedByUsedInOperatingActivities
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 19485000000.0
+  - 19691000000.0
+  - 21261000000.0
+  - 24297000000.0
+  - 25697000000.0
+  - 24737000000.0
+  - 29146000000.0
+  - 26413000000.0
+  - 28501000000.0
+  - 27673000000.0
+  - 33643000000.0
+- field: capex
+  source: xbrl
+  tag: PaymentsToAcquirePropertyPlantAndEquipment
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 8499000000.0
+  - 9135000000.0
+  - 9550000000.0
+  - 9774000000.0
+  - 9953000000.0
+  - 9179000000.0
+  - 9174000000.0
+  - 10626000000.0
+  - 12242000000.0
+  - 12181000000.0
+  - 11750000000.0
+- field: capex
+  source: xbrl
+  tag: PaymentsToAcquireIntangibleAssets
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1370000000.0
+  - 1552000000.0
+  - 1605000000.0
+  - 1935000000.0
+  - 2475000000.0
+  - 2455000000.0
+  - 2883000000.0
+  - 3141000000.0
+  - 3298000000.0
+  - 2949000000.0
+  - 2658000000.0
+- field: acquisitions_paid
+  source: xbrl
+  tag: PaymentsToAcquireBusinessesNetOfCashAcquired
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1786000000.0
+  - 3929000000.0
+  - 532000000.0
+  - 38219000000.0
+  - 370000000.0
+  - 233000000.0
+  - 1374000000.0
+  - 12000000.0
+  - 0.0
+  - 119000000.0
+  - 1306000000.0
+- field: equity
+  source: xbrl
+  tag: StockholdersEquity
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 52269000000.0
+  - 53943000000.0
+  - 68616000000.0
+  - 71613000000.0
+  - 82726000000.0
+  - 90323000000.0
+  - 96092000000.0
+  - 80943000000.0
+  - 82703000000.0
+  - 85560000000.0
+  - 96903000000.0
+- field: goodwill
+  source: xbrl
+  tag: Goodwill
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 32945000000.0
+  - 35980000000.0
+  - 36780000000.0
+  - 66154000000.0
+  - 68725000000.0
+  - 70700000000.0
+  - 70200000000.0
+  - 58500000000.0
+  - 59300000000.0
+  - 58209000000.0
+  - 61502000000.0
+- field: shares
+  source: xbrl
+  tag: WeightedAverageNumberOfDilutedSharesOutstanding
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 5035000000.0
+  - 4875000000.0
+  - 4786000000.0
+  - 4640000000.0
+  - 4610000000.0
+  - 4624000000.0
+  - 4654000000.0
+  - 4430000000.0
+  - 4148000000.0
+  - 3908000000.0
+  - 3709000000.0
+  unit: whole
+- field: net_debt
+  source: xbrl
+  tag: 'derived: the debt lines of vss/usdebt.py, each debt once (a year with no debt line and signs of borrowing is DATA MISSING) - CashAndCashEquivalentsAtCarryingValue'
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 50326000000.0
+  - 57745000000.0
+  - 61128000000.0
+  - 107929000000.0
+  - 96717000000.0
+  - 92020000000.0
+  - 86139000000.0
+  - 90062000000.0
+  - 90885000000.0
+  - 91778000000.0
+  - 89456000000.0
+business:
+  text: Comcast sells broadband, wireless and video to US homes and businesses (Xfinity, Comcast Business) and in Europe (Sky), and owns NBCUniversal (NBC, Peacock, Universal studios and theme parks); Versant's
+    cable networks were spun off on 2026-01-02, and NBCUniversal and Sky are to be spun off in about a year.
+  source: tenk25
+  quote: We deliver broadband, wireless, video and voice services primarily under the Xfinity, Comcast Business, Sky and NOW brands; produce, distribute and stream leading entertainment, sports and news
+    through brands including NBC, Telemundo, Universal, Peacock and Sky; and own and operate Universal theme parks.

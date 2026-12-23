@@ -1,0 +1,367 @@
+ticker: EVO.ST
+currency: EUR
+money_unit: whole
+sources:
+  xbrl:
+    kind: esef-ixbrl
+    fetched: '2026-11-07'
+    packages:
+    - file: sources/EVO.ST_2021-FY_annual-financial-report_2022-03-18_en_a0.zip
+      sha256: e8f1c2adef3351ced69d79c4f5facc1f4b0ec528394fad7e7bbcbd8e4769eff6
+      filed: '2022-03-18'
+      lei: 549300SUH6ZR1RF6TA88
+    - file: sources/EVO.ST_2022-FY_annual-financial-report_2023-03-14_en_a0.zip
+      sha256: bbbdbc08b2471439742aed56c5a0c4897198fc13a0d26152f161eadad647e090
+      filed: '2023-03-14'
+      lei: 549300SUH6ZR1RF6TA88
+    - file: sources/EVO.ST_2023-FY_annual-financial-report_2024-04-05_en_a0.zip
+      sha256: da51d4f8bc7938004a00ee25e78879f3e043cd9b47e43745710ecfab61252602
+      filed: '2024-04-05'
+      lei: 549300SUH6ZR1RF6TA88
+    - file: sources/EVO.ST_2024-FY_annual-financial-report_2025-04-14_en_a0.zip
+      sha256: b1b850c2a8ae486d95c1d097806b0114c48ada2981a7566ba8e0a26687c55790
+      filed: '2025-04-14'
+      lei: 549300SUH6ZR1RF6TA88
+    - file: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.zip
+      sha256: 0883e0af87886868228802fa528aaea68db268b07e231647cc2356875a308a86
+      filed: '2026-04-01'
+      lei: 549300SUH6ZR1RF6TA88
+  ar2017:
+    kind: pdf
+    file: sources/EVO.ST_2017-FY_annual-financial-report_2018-03-23_en_a0.pdf
+  ar2019:
+    kind: pdf
+    file: sources/EVO.ST_2019-FY_annual-financial-report_2020-03-24_en_a0.pdf
+  ar2021:
+    kind: pdf
+    file: sources/EVO.ST_2021-FY_annual-financial-report_2022-03-18_en_a0.pdf
+  ar2023:
+    kind: pdf
+    file: sources/EVO.ST_2023-FY_annual-financial-report_2024-04-05_en_a0.pdf
+  ar2025:
+    kind: pdf
+    file: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+rows:
+- field: operating_profit
+  source: xbrl
+  tag: ProfitLossFromOperatingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 299700000.0
+  - 654004000.0
+  - 908062000.0
+  - 1142730000.0
+  - 1419553000.0
+  - 1257306000.0
+- field: operating_cash_flow
+  source: xbrl
+  tag: CashFlowsFromUsedInOperatingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 316051000.0
+  - 598895000.0
+  - 877465000.0
+  - 1168447000.0
+  - 1301004000.0
+  - 1255217000.0
+- field: capex
+  source: xbrl
+  tag: PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 23251000.0
+  - 33307000.0
+  - 60661000.0
+  - 42219000.0
+  - 65318000.0
+  - 64599000.0
+- field: capex
+  source: xbrl
+  tag: PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 13635000.0
+  - 28285000.0
+  - 36278000.0
+  - 51973000.0
+  - 71395000.0
+  - 70231000.0
+- field: acquisitions_paid
+  source: xbrl
+  tag: CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - -46085000.0
+  - 92230000.0
+  - 273136000.0
+  - 47536000.0
+  - 7583000.0
+  - 11191000.0
+- field: equity
+  source: xbrl
+  tag: Equity
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 2726171000.0
+  - 3190950000.0
+  - 3460281000.0
+  - 4006215000.0
+  - 3971835000.0
+  - 4076449000.0
+- field: goodwill
+  source: xbrl
+  tag: Goodwill
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1834333000.0
+  - 2188482000.0
+  - 2315332000.0
+  - 2324005000.0
+  - 2276524000.0
+  - 2370154000.0
+- field: shares
+  source: xbrl
+  tag: AdjustedWeightedAverageShares
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 189021346.0
+  - 221818828.0
+  - 217505567.0
+  - 217069145.0
+  - 210473394.0
+  - 202951204.0
+  unit: whole
+- field: revenue
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 2066540
+  - 2063085
+  quote: Net revenues 4 2,066,540 2,063,085
+  unit: thousands
+- field: revenue
+  source: ar2025
+  years:
+  - 2023
+  - 2022
+  - 2021
+  values:
+  - 1798601
+  - 1456737
+  - 1068777
+  quote: Total operating revenues 2,118,207 2,214,143 1,798,601 1,456,737 1,068,777
+  unit: thousands
+- field: revenue
+  source: ar2021
+  years:
+  - 2020
+  - 2019
+  - 2018
+  - 2017
+  values:
+  - 561134
+  - 365752
+  - 245418
+  - 178385
+  quote: Total operating revenues 1,068,777 561,134 365,752 245,418 178,385
+  unit: thousands
+- field: revenue
+  source: ar2017
+  years:
+  - 2016
+  values:
+  - 115461
+  quote: Total operating revenues 178,385 115,461
+  unit: thousands
+- field: operating_profit
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - 157472
+  - 89484
+  quote: Operating profit 157,472 89,484
+  unit: thousands
+- field: operating_profit
+  source: ar2017
+  years:
+  - 2017
+  - 2016
+  values:
+  - 66882
+  - 34864
+  quote: Operating profit 66,882 34,864
+  unit: thousands
+- field: operating_cash_flow
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - 175786
+  - 100036
+  quote: Cash flows from operating activites 175,786 100,036
+  unit: thousands
+- field: operating_cash_flow
+  source: ar2017
+  years:
+  - 2017
+  - 2016
+  values:
+  - 62484
+  - 40027
+  quote: Cash flows from operating activites 62,484 40,027
+  unit: thousands
+- field: capex
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - -11158
+  - -15262
+  quote: Acquisition of intangible assets 8 –11,158 –15,262
+  unit: thousands
+- field: capex
+  source: ar2019
+  years:
+  - 2019
+  - 2018
+  values:
+  - -18950
+  - -17868
+  quote: Acquisition of property, plant and equipment 9 –18,950 –17,868
+  unit: thousands
+- field: capex
+  source: ar2017
+  years:
+  - 2017
+  - 2016
+  values:
+  - -10558
+  - -10209
+  quote: Acquisition of intangible assets 8 -10,558 -10,209
+  unit: thousands
+- field: capex
+  source: ar2017
+  years:
+  - 2017
+  - 2016
+  values:
+  - -10191
+  - -8353
+  quote: Acquisition of property, plant and equipment 9 -10,191 -8,353
+  unit: thousands
+- field: capex
+  source: ar2017
+  years:
+  - 2017
+  - 2016
+  values:
+  - -200
+  - -12620
+  quote: Acquisition of building 9 -200 -12,620
+  unit: thousands
+- field: acquisitions_paid
+  source: ar2019
+  years:
+  - 2019
+  values:
+  - -11812
+  quote: Acquisition of subsidiaries 25 –11,812
+  unit: thousands
+- field: net_debt
+  source: ar2025
+  years:
+  - 2025
+  - 2024
+  values:
+  - 817951
+  - 801474
+  quote: Cash and cash equivalents 23 817,951 801,474
+  unit: thousands
+  subtract: true
+- field: net_debt
+  source: ar2023
+  years:
+  - 2023
+  - 2022
+  values:
+  - 985756
+  - 532554
+  quote: Cash and cash equivalents 14 985,756 532,554
+  unit: thousands
+  subtract: true
+- field: net_debt
+  source: ar2021
+  years:
+  - 2021
+  - 2020
+  values:
+  - 421432
+  - 221675
+  quote: Cash and cash equivalents 14 421,432 221,675
+  unit: thousands
+  subtract: true
+business:
+  text: Evolution develops and runs live-dealer casino tables and online slots (Evolution Live, NetEnt, Red Tiger, Big Time
+    Gaming, Nolimit City) and licenses them business-to-business to licensed online casino operators, who return because players
+    expect its tables and games in the lobby.
+  source: ar2025
+  quote: produces content for online casino on
+notes: 'Hand rows added 2026-11-17: the ESEF packages carry no revenue fact this reader maps and reach back only to 2020.
+  Revenue 2024-25 is NET revenues (2025 total operating revenues 2,118,207 include the 51.7m non-cash BTG earn-out reduction);
+  2016-2023 total operating revenues (other operating revenues nil or immaterial before 2024). Net debt is minus cash: no
+  borrowings since 2020; the lease liabilities (about 80-110m) are left out of this history measure. 2016-2018 have no acquisitions
+  line (none made); 2020''s ESEF acquisitions figure is net cash ACQUIRED with NetEnt, a share deal.'

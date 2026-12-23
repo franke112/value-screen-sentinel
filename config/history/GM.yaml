@@ -1,0 +1,270 @@
+ticker: GM
+currency: USD
+money_unit: whole
+owner_earnings_before_window:
+  2012: 2537000000.0
+  2013: 5065000000.0
+  2014: 2970000000.0
+sources:
+  tenk25:
+    kind: 10-K
+    document: sources/GM_FY2025_annual-report-10k_2026-01-27_en_a0.htm
+    url: https://www.sec.gov/Archives/edgar/data/1467858/000146785826000013/gm-20251231.htm
+  xbrl:
+    kind: sec-xbrl
+    url: https://data.sec.gov/api/xbrl/companyfacts/
+    fetched: '2026-11-16'
+rows:
+- field: revenue
+  source: xbrl
+  tag: Revenues
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 135725000000.0
+  - 149184000000.0
+  - 145588000000.0
+  - 147049000000.0
+  - 137237000000.0
+  - 122485000000.0
+  - 127004000000.0
+  - 156735000000.0
+  - 171842000000.0
+  - 187442000000.0
+  - 185019000000.0
+- field: operating_profit
+  source: xbrl
+  tag: OperatingIncomeLoss
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 5538000000.0
+  - 8686000000.0
+  - 8661000000.0
+  - 4445000000.0
+  - 5481000000.0
+  - 6634000000.0
+  - 9324000000.0
+  - 10315000000.0
+  - 9298000000.0
+  - 12784000000.0
+  - 2909000000.0
+- field: operating_cash_flow
+  source: xbrl
+  tag: NetCashProvidedByUsedInOperatingActivities
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 11769000000.0
+  - 16607000000.0
+  - 17328000000.0
+  - 15256000000.0
+  - 15021000000.0
+  - 16670000000.0
+  - 15188000000.0
+  - 16043000000.0
+  - 20930000000.0
+  - 20129000000.0
+  - 26867000000.0
+- field: capex
+  source: xbrl
+  tag: PaymentsToAcquirePropertyPlantAndEquipment
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 6813000000.0
+  - 8384000000.0
+  - 8453000000.0
+  - 8761000000.0
+  - 7592000000.0
+  - 5300000000.0
+  - 7509000000.0
+  - 9238000000.0
+  - 10970000000.0
+  - 10830000000.0
+  - 9303000000.0
+- field: acquisitions_paid
+  source: xbrl
+  tag: PaymentsToAcquireBusinessesNetOfCashAcquired
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  values:
+  - 927000000.0
+  - 804000000.0
+  - 41000000.0
+  - 83000000.0
+- field: acquisitions_paid
+  source: xbrl
+  tag: 'searched: no acquisition element tagged (zero)'
+  years:
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+- field: equity
+  source: xbrl
+  tag: StockholdersEquity
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 39871000000.0
+  - 43836000000.0
+  - 35001000000.0
+  - 38860000000.0
+  - 41792000000.0
+  - 45030000000.0
+  - 59744000000.0
+  - 67792000000.0
+  - 64286000000.0
+  - 63072000000.0
+  - 61119000000.0
+- field: goodwill
+  source: xbrl
+  tag: Goodwill
+  years:
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1900000000.0
+  - 1900000000.0
+  - 1900000000.0
+  - 1900000000.0
+  - 1900000000.0
+  - 1900000000.0
+  - 1900000000.0
+  - 1900000000.0
+  - 1900000000.0
+  - 1900000000.0
+- field: shares
+  source: xbrl
+  tag: WeightedAverageNumberOfDilutedSharesOutstanding
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1640000000.0
+  - 1570000000.0
+  - 1492000000.0
+  - 1431000000.0
+  - 1439000000.0
+  - 1442000000.0
+  - 1468000000.0
+  - 1454000000.0
+  - 1369000000.0
+  - 1129000000.0
+  - 973000000.0
+  unit: whole
+- field: net_debt
+  source: xbrl
+  tag: 'derived: the debt lines of vss/usdebt.py, each debt once (a year with no debt line and signs of borrowing is DATA MISSING) - CashAndCashEquivalentsAtCarryingValue'
+  years:
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 48600000000.0
+  - 73047000000.0
+  - 79778000000.0
+  - 85304000000.0
+  - 84882000000.0
+  - 90032000000.0
+  - 89800000000.0
+  - 97064000000.0
+  - 104641000000.0
+  - 111886000000.0
+  - 110629000000.0
+business:
+  text: GM designs, builds and sells trucks, crossovers and cars, mostly in North America (Chevrolet, GMC, Cadillac, Buick), with China through joint ventures, and lends to its buyers and dealers through
+    GM Financial, which is valued here only through its dividends to GM (E171).
+  source: tenk25
+  quote: We design, build, and sell trucks, crossovers, cars, and automobile parts, and provide software-enabled services and subscriptions worldwide. We also provide automotive financing services through
+    GM Financial.

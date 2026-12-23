@@ -1,0 +1,27 @@
+ticker: BLDR
+dated: '2026-11-17'
+ruling: E140(3)-(4), E140.2, E142(4)
+money: USD whole
+money_unit: whole
+basis_balance_sheet: '2026-09-30'
+searched:
+- '10-Q Q3 2026 (filed 2026-10-29) note 2 Business Combinations, read by the session'
+- 'EDGAR submissions 2026-01-01..2026-11-17: 8-Ks 2026-02-17, 04-30, 05-18, 06-05, 07-30, 08-07, 10-16 (8-K/A), 10-29 --
+  results (2.02) and officer/director changes (5.02: COO succession, a division president, a director); no 1.01 or
+  2.01 (no material agreement or completed acquisition after the 10-Q)'
+deals:
+- name: PBC, Precision Design, ICG, Gleckler and Sons (four private US lumber/truss/installation businesses)
+  date: '2026-09-30'
+  status: closed
+  closed: '2026-09-30'
+  low: 129271000
+  high: 129271000
+  fcf: 0
+  source: '10-Q Q3 2026 note 2: "During the first nine months of 2026, we completed the acquisitions of ... for a combined
+    total purchase consideration of approximately $ 129.3 million"; cash consideration 116,678, accrued contingent
+    consideration and price adjustments 12,593. Closed after the FY2025 year-end and before the cut, so the price is in
+    the 2026-09-30 balance sheet (the date is the window end; the note gives no single closing date). Private sellers
+    file no FCF: fcf 0 -- CONSERVATIVE.'
+none_found: false
+notes: 'A serial buyer (1,123m cash acquisitions in FY2025, 336m in FY2024). Repurchases continue (3.x m shares in Q1
+  2026). COO succession effective 2026-12-31 is planned; the CEO and CFO are unchanged (E163 4.2.6 not met).'

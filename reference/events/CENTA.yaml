@@ -1,0 +1,59 @@
+ticker: CENTA
+dated: '2026-11-26'
+ruling: E140(3)-(4)
+money: whole units of the reporting currency
+money_unit: whole
+basis_balance_sheet: '2026-09-26'
+searched:
+- 'EDGAR submissions: every 8-K, 10-Q and 10-K filed after the basis balance-sheet date, deal sentences extracted
+  by tools (scan 2026-10-27)'
+- issuer press releases and news search (subagent sweep 2026-10-27)
+- 'EDGAR submissions re-swept 2026-11-26 (automatic run): since 2026-10-27 one 8-K only (2026-11-23, items 2.02/9.01,
+  the Q4 release, sources/CENTA_FY2026_press-release-8k-ex99-1_2026-11-23_en_a0.htm), the FY2026 10-K (2026-11-25),
+  Forms 4 and 13G; no 8-K on TRIXIE closing'
+- 'news search 2026-11-26 (two searches): no Q4 FY2026 call transcript found; no Burpee revenue and no TRIXIE profit
+  published anywhere found'
+deals:
+- name: Champion USA (acquired)
+  date: '2025-12-12'
+  status: closed
+  closed: '2025-12-12'
+  low: 57720000.0
+  high: 57720000.0
+  fcf: 0
+  source: 10-Q 2026-06-27 note 3; FY2026 10-K acquisitions 57,720k. Closed before the basis (2026-09-26), so in the
+    balance sheet and the FY2026 cash flow, not in the bridge; kept for the record
+- name: Pet Distribution contributed to Phillips partnership (cash 31m + note 5m received; 20% stake 26.1m kept)
+  date: '2026-04-13'
+  status: closed
+  closed: '2026-04-13'
+  low: -62100000.0
+  high: -36000000.0
+  fcf: 0
+  source: 10-Q 2026-06-27 note 3. Closed before the basis, so not in the bridge; kept for the record
+- name: TRIXIE 80% (EUR 340m cash + earn-out max EUR 60m on 2026 performance + put/call on the Continuing Shareholders'
+    ~20% after 3+ years, put price NOT stated, session estimate pro rata EUR 100m = EUR 500m at 1.16)
+  date: 2026-07-27 agreed; regulatory approvals obtained; closing Q2 FY2027 (Jan-Mar 2027)
+  status: pending
+  closed: null
+  low: 580000000.0
+  high: 580000000.0
+  fcf: 0
+  source: 8-K 2026-07-27; FY2026 10-K 'Pending Acquisition' note and risk factors ('foreign regulatory approvals,
+    which have been obtained', 'expected to occur in the second quarter of fiscal 2027', funded from cash on hand); no
+    TRIXIE profit, revenue or put price disclosed in the 10-K or the Q4 release
+- name: Burpee (W. Atlee Burpee Company), approximately $129m in cash
+  date: '2026-09-30'
+  status: closed
+  closed: '2026-09-30'
+  low: 129000000.0
+  high: 129000000.0
+  fcf: 0
+  source: 'FY2026 10-K note 19 Subsequent Events: ''acquired W. Atlee Burpee Company ... for approximately $ 129 million
+    in cash''; MD&A: ''funded using cash on hand''. Closed 4 days after the basis, so in the bridge (E140.2). Burpee''s
+    revenue and profit NOT disclosed (private; 10-K, Q4 release and news searched), so fcf 0; earlier range 90-260m
+    replaced by the price'
+none_found: false
+notes: 'Re-cut 2026-11-26 on the FY2026 10-K (basis moved from 2025-09-27 to 2026-09-26): the bridge now holds Burpee
+  (129m, closed) and TRIXIE (pending). Q4 release: FY2027 outlook non-GAAP EPS $2.65 or better, both deals give minimal
+  FY2027 EPS (purchase accounting), capex ~50m.'

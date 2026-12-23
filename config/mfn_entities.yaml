@@ -1,0 +1,172 @@
+# ticker -> MFN issuer, found by tools/fetch_mfn.py; edit by hand if wrong
+ACAD.ST:
+  entity_id: 1162b9f6-26f5-4f4b-86cf-9e8afc701493
+  found: matched ACAD via 'AcadeMedia ()'
+  isins:
+  - SE0007897079
+  leis:
+  - 549300H47PGHY4JNKO68
+  name: AcadeMedia
+  slug: academedia
+BETS-B.ST:
+  found: 'LEI read from all three ESEF packages (FY2021/22, FY2024, FY2025) and checked
+    2026-11-30 against GLEIF api.gleif.org: Betsson AB, SE, 556090-4251 (session,
+    E141); MFN feed slug from tools/fetch_mfn.py'
+  leis:
+  - 549300W61XW8OFGBG077
+  name: Betsson
+  slug: betsson
+BIOMAR.CO:
+  entity_id: 62e1243f-0476-4ffe-be5b-ffe49b12140b
+  found: matched BIOMAR via 'BioMar'
+  isins:
+  - DK0064867972
+  leis:
+  - 213800O6S18WUKPWKU13
+  name: BioMar Group
+  slug: biomar-group
+BOUV.OL:
+  entity_id: d3a25edc-66ce-4ccd-8438-1c1740575275
+  found: matched BOUV via 'Bouvet'
+  isins:
+  - NO0010360266
+  leis:
+  - 5967007LIEEXZXFMBC26
+  name: Bouvet
+  slug: bouvet
+EVO.ST:
+  entity_id: 135a020d-b58c-428e-9132-b3ceb1abc59f
+  found: matched EVO via 'Evolution'
+  isins:
+  - SE0012673267
+  leis:
+  - 549300SUH6ZR1RF6TA88
+  name: Evolution
+  slug: evolution
+HEM.ST:
+  entity_id: 9cd5ff4b-3786-4319-a089-b74df1807f5f
+  found: matched HEM via 'HEM'
+  isins:
+  - SE0015671995
+  leis:
+  - 5493008VIU67J3HUAR07
+  name: Hemnet Group
+  slug: hemnet-group
+HIAB.HE:
+  entity_id: cbf1b76c-42fb-4d99-95e4-da6f087736a9
+  found: matched HIAB via 'Hiab'
+  isins:
+  - FI4000571013
+  leis:
+  - 5493002B0GOVF42KWX33
+  name: Hiab
+  slug: hiab
+LIAB.ST:
+  entity_id: 82863fb0-9276-4892-969e-758c8313ccaa
+  found: matched LIAB via 'Lindab International'
+  isins:
+  - SE0001852419
+  leis:
+  - 54930085MH6IRQ1JP227
+  name: Lindab International AB
+  slug: lindab-international
+MEKKO.HE:
+  entity_id: fb8a8b33-1f44-46e5-accb-042de5d78e57
+  found: matched MEKKO via 'Marimekko'
+  isins:
+  - FI0009007660
+  leis:
+  - 74370053IOY42B9YJ350
+  name: Marimekko
+  slug: marimekko
+OLVAS.HE:
+  entity_id: 93e455e9-576c-4090-91ec-ac7df13235df
+  found: matched OLVAS via 'Olvi'
+  isins:
+  - FI0009900401
+  leis:
+  - 7437003NX7WWVRT6AJ55
+  name: Olvi
+  slug: olvi
+PACT.ST:
+  entity_id: a75fe1ec-dd25-4030-bae5-9d990ff8368d
+  found: matched PACT via 'Proact IT Group'
+  isins:
+  - SE0015961222
+  leis:
+  - 549300HMPIC1B86ZHC96
+  name: Proact IT Group AB
+  slug: proact-it-group
+PNDORA.CO:
+  entity_id: 99f1071e-685d-4eac-aef1-a19b0327f2a9
+  found: matched PNDORA via 'PANDORA'
+  isins:
+  - DK0060252690
+  leis:
+  - 5299007OWYZ6I1E46843
+  name: Pandora
+  slug: pandora
+RBREW.CO:
+  entity_id: 05aae70b-e970-4052-aebf-8a2596091eef
+  found: matched RBREW via 'Royal Unibrew'
+  isins:
+  - DK0060634707
+  leis:
+  - 529900D69KFL8IAP8Q63
+  name: Royal Unibrew
+  slug: royal-unibrew
+RVRC.ST:
+  entity_id: dd0529e7-558e-43d0-8499-a6f55273df83
+  found: matched RVRC via 'RVRC'
+  isins:
+  - SE0015962485
+  leis:
+  - 549300YU7003VHQV3J57
+  name: RVRC Holding AB
+  slug: rvrc-holding
+SF.ST:
+  entity_id: 66d60ec4-cef8-42c8-9ecb-09b6db97a400
+  found: matched SF via 'Stillfront'
+  isins:
+  - SE0015346135
+  - SE0007704788
+  leis:
+  - 529900SYKCO4GYBTIJ54
+  name: Stillfront Group AB (publ)
+  slug: stillfront-group
+SINCH.ST:
+  entity_id: 997aa79d-a693-424f-ae0e-1e97c39e8203
+  found: matched SINCH via 'Sinch'
+  isins:
+  - SE0016101844
+  leis:
+  - 549300UXY7QM6IDCGI12
+  name: Sinch
+  slug: sinch
+STG.CO:
+  entity_id: 4875c1ed-f690-4828-b406-c0480d08874b
+  found: matched STG via 'Scandinavian Tobacco Group'
+  isins:
+  - DK0060696300
+  leis:
+  - 5299003KG4JS99TRML67
+  name: Scandinavian Tobacco Group
+  slug: scandinavian-tobacco-group
+WAWI.OL:
+  entity_id: 1561b62d-4c7e-4a54-942c-107965b418e6
+  found: matched WAWI via 'Wallenius Wilhelmsen'
+  isins:
+  - NO0010571680
+  leis:
+  - 549300NBN0URT3RA3Y54
+  name: Wallenius Wilhelmsen
+  slug: wallenius-wilhelmsen
+ZZ-B.ST:
+  entity_id: 5277353b-4f57-49c2-8d6e-0ce91094dd5f
+  found: matched ZZ B via 'Zinzino ()'
+  isins:
+  - SE0002480442
+  leis:
+  - 549300Z20D1BP4MA0040
+  name: Zinzino
+  slug: zinzino

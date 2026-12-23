@@ -1,0 +1,27 @@
+ticker: UMG.AS
+dated: '2026-11-17'
+ruling: E140(3)-(4), E140.2, E142(4)
+money: EUR millions
+money_unit: millions
+basis_balance_sheet: '2026-06-30'
+searched:
+- 'Half Year Results 2026 (2026-07-30) and the Q3 2026 results release (2026-10-29), read by a fetch agent and checked by
+  the session; Annual Reports 2021-2025'
+- 'News after the Q3 release (web): the Pershing Square proposal of April 2026 (rejected 2026-05-29) and the buyback size
+  are reported by press only and are NOT relied on'
+deals:
+- name: Downtown Music Holdings (EU approval 2026-02-13)
+  date: '2026-02-20'
+  status: closed
+  closed: '2026-02-20'
+  low: 766
+  high: 766
+  fcf: 0
+  source: 'H1 2026 report: USD 730m (EUR 621m) cash plus USD 168m (EUR 145m) of Downtown debt repaid at closing. Closed
+    after the FY2025 year-end and before the 2026-06-30 cut: in the balance sheet (net debt 4,131 against 2,390). E140.2
+    adds its filed FCF: Downtown files none; the H1 report gives it EUR 288m revenue and EUR 0 profit before tax, so fcf 0.'
+none_found: false
+notes: 'Capital returned after the year-end, already in the cut''s net debt: the 2025 dividend (EUR 0.28, 514m, May 2026),
+  the EUR 500m buyback (from 2026-04-01) and the 14.16m shares bought from Pershing Square funds at 17.66 (250m,
+  2026-06-04). Buybacks after 2026-06-30 move cash and shares together and are left out of both. Equity-affiliate
+  investments (81/390/198m in 2023-25) are outside FCF0 and their holdings are not in the bridge: conservative.'

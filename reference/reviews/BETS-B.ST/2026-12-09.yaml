@@ -1,0 +1,151 @@
+schema: vss/review v1
+ticker: BETS-B.ST
+date: 2026-12-09
+status_at_start: PIPELINE
+prepare_report: reports/prepare/BETS-B.ST-2026-12-09.json
+prepare_waived: null
+started_at: verdict
+resume_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+steps:
+  - step: gate-1
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: gate-2
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: gate-3
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: gate-4
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: gate-5
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: hard-kills
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: conviction
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: basis
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: flow
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: net-debt
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: divisor
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: growth-view
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: strike
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: tier-mbp
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: true
+    skip_reason: "Prepare report 2026-12-09 flags INCONSISTENT WITH E27 (fv_base set, status PIPELINE): struck 2026-11-30 (reference/BETS-B.ST-STRIKE-2026-11-30.md, run record BETS-B.ST-2026-11-30), so the walk starts at verdict and does not go back up the chain."
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: verdict
+    outcome: null
+    text: null
+    answered_at: null
+    skipped: false
+    skip_reason: null
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+growth_view:
+  base: -0.03
+  bear: -0.09
+  bull: 0.015
+  reasons: "standing view of 2026-11-30, reference/growth-views/BETS-B.ST.md"
+  registered_at: 2026-11-30T18:54:00+01:00
+note: null

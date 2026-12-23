@@ -1,0 +1,50 @@
+ticker: OLVAS.HE
+dated: '2026-11-17'
+ruling: E140(3)-(4), E140.2, E142(4)
+money: EUR whole
+money_unit: whole
+basis_balance_sheet: '2026-09-30'
+searched:
+- 'Interim reports Q4 2025 (financial statement release 2026-02-12), Q1 (2026-04-23), Q2 (2026-08-14) and Q3 2026
+  (2026-10-22), read by a fetch agent and checked by the session: acquisition notes (Q1 p.19, Q3 pp.20-21), changes in
+  holdings, financial position'
+- 'Nasdaq Helsinki feed for Olvi to 2026-11-17: share-repurchase notices and the periodic reports only; no deal announced
+  after the Q3 report'
+deals:
+- name: Valmiermuizas alus (Latvia), Banjaluka Pivara (Bosnia and Herzegovina), Brewery International (Norway/Sweden, 51 %
+    with an option on the rest) -- closed 2 and 15 January 2026
+  date: '2026-01-15'
+  status: closed
+  closed: '2026-01-15'
+  low: 40407000
+  high: 40407000
+  fcf: 0
+  source: 'Q1 2026 report p.19 "Total acquisition prices 40,407" (cash 35,736 + contingent 4,670). Closed after the FY2025
+    year-end and before the cut: in the 2026-09-30 balance sheet. E140.2 adds their FILED FCF: none is printed per
+    target, so fcf 0 -- CONSERVATIVE. The company estimates all 2026 deals at +10 % net sales and +5 % operating result
+    (about EUR 4m) on 2025 (Q4 2025 release p.10).'
+- name: Varska Originaal AS (Estonia, mineral water) -- closed 19 June 2026
+  date: '2026-06-19'
+  status: closed
+  closed: '2026-06-19'
+  low: 39445000
+  high: 39445000
+  fcf: 0
+  source: 'Q3 2026 report p.21 "Total acquisition prices 79,852" for all four deals, less the three January deals 40,407 =
+    39,445 (derived; no per-deal price is printed). Before the cut: in the balance sheet. fcf 0 as above.'
+- name: Contingent purchase prices on the four 2026 deals (preliminary)
+  date: '2027-06-30'
+  status: pending
+  closed: null
+  low: 5371000
+  high: 5371000
+  fcf: 0
+  source: 'Q3 2026 report p.21 "Contingent purchase prices 5,371"; timing not printed. Paid after the cut, so in the bridge.
+    Non-current "Other liabilities" rose from 848 to 14,601 (p.13) without explanation -- possibly this plus a put option
+    on Brewery International''s other 49 %; only the printed contingent amount is taken.'
+none_found: false
+notes: 'BELARUS, named and NOT valued apart (no rule reaches it): OAO Lidskoe Pivo is fully consolidated -- FY2025 net sales
+  164.5m (25 % of the group) and operating result 34.6m (42 %); the restriction on dividends from Western-owned companies
+  runs to the end of 2026, the cash cannot leave Belarus, and Olvi may not sell the shares. A 35.0m impairment (2022)
+  stands; the segment is carried at 85.1m. FCF0 counts Belarus''s cash flow as the owner''s; if it never reaches him, the
+  value is roughly 40 % lower. Treasury shares: 2,665k bought Jan-Mar 2026.'

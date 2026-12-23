@@ -1,0 +1,20 @@
+ticker: GDDY
+dated: '2026-12-21'
+ruling: E140(3)-(4)
+money: whole units of the reporting currency
+money_unit: whole
+basis_balance_sheet: '2026-09-30'
+searched:
+- 'EDGAR submissions: every 8-K, 10-Q and 10-K filed after the basis balance-sheet date, deal sentences extracted
+  by tools (scan 2026-10-27)'
+- issuer press releases and news search (subagent sweep 2026-10-27)
+- 'EDGAR submissions 2026-10-05 to 2026-12-21: 8-K 2026-10-29 (Q3 release), 10-Q 2026-10-30, 8-K 2026-12-11
+  (convertible notes) read; the rest are Forms 4 and 144 and one Schedule 13G'
+- news search for acquisitions and a takeover (2026-12-21)
+deals: []
+none_found: true
+notes: 'No deal. FT reported an unsolicited Gen Digital approach (~$11.8-12bn) in early October 2026; nothing
+  found since. FINANCING AFTER THE BALANCE SHEET (8-K 0001609711-26-000141, 2026-12-10): 2,530m of 0.75%
+  convertible notes due 2032 and 2033 (conversion at 125.59 and 120.56), net proceeds 2,480.3m, of which
+  368.1m paid for capped calls, 750m for 7,464,840 shares at 100.47 and 602m to redeem the 5.25% notes due
+  2027. Not an acquisition, so not in the bridge; its effect per share is worked in the strike note.'

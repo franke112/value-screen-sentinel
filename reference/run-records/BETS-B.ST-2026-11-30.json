@@ -1,0 +1,451 @@
+{
+ "ticker": "BETS-B.ST",
+ "currency": "EUR",
+ "run_ts": "2026-11-30T18:51:04+01:00",
+ "basis": "annual FY2025",
+ "shares": {
+  "count": 139656744.0,
+  "basis": "weighted-average DILUTED count for roll-forward balance sheet 2026-09-30, the same window as the flows (E38)",
+  "as_of": "2026-09-30",
+  "point_in_time": null,
+  "point_in_time_as_of": null,
+  "unit": "whole",
+  "divisor_basis": "weighted_average",
+  "prior_average": null,
+  "drift": null
+ },
+ "sbc": {
+  "treatment": "deducted",
+  "amount": 1.3,
+  "basis": ""
+ },
+ "interest": {
+  "in_operating_cash_flow": true,
+  "page": "Betsson AB (publ) Annual Report 2025 (published 2026-04-01) p.117, consolidated cash flow statement, 'Additional information' beneath it: 'Interest paid during the year amounted to -15.6' and 'Interest received during the year amounted to 3.5'; the statement itself starts from 'Cash flow from operating activities before changes in working capital 261.5' with no interest line in operating, investing or financing",
+  "net_interest_paid": 12.1,
+  "source": "cash_flow_statement"
+ },
+ "bridge": {
+  "net_debt": -62.39999999999998,
+  "items": {
+   "short_term_investments": null,
+   "current_financial_assets": null,
+   "leases": 0.0,
+   "pensions": 0.0,
+   "asset_retirement_obligations": 0.0,
+   "prepaid_delivery_obligations": 48.5,
+   "non_controlling_interests": "not a bridge item \u2014 E105 deducts the dividends PAID to minorities in the FLOW, and declines to value the stake as a liability (a second unaudited lever, E29's ground)"
+  },
+  "note": "borrowings 100 + 74 + leases 0 -- the IFRS 16 liability 28 LEAVES net debt whole (E117: its cash is in the flow; one lessee model, no split) + pension deficit 0 (E35.1) + asset retirement obligations 0 (E68) + prepaid delivery obligations 48 (E81) - cash 285 - other current financial assets DATA MISSING, so nothing is subtracted for them: omitting an ASSET raises net debt and lowers the value, which is the safe direction. No NCI, associate, preferred or convertible leg exists in this schema (E35); a separately presented pension ASSET is not netted (E35.1). Capex legs: split: capex_ppe + capex_intangibles, as the accounts print them"
+ },
+ "dates": {
+  "flows_window_end": "2025-12-31",
+  "balance_sheet": "2026-09-30",
+  "share_count": "2026-09-30",
+  "price": "2026-11-27"
+ },
+ "growth": {
+  "base": -0.03,
+  "view_file": "reference/growth-views/BETS-B.ST.md",
+  "view_date": "2026-11-30",
+  "bear": -0.09,
+  "bull": 0.015
+ },
+ "operating_cash_flow": 215.6,
+ "capex": -64.6,
+ "conventions": {
+  "horizon_years": 10,
+  "terminal_growth": 0.025,
+  "mid_year": false,
+  "first_year_flow": "FCF0 * (1 + g)"
+ },
+ "rate": {
+  "rate": 0.095,
+  "core_expected_return": null,
+  "premium": null,
+  "band": 0.005
+ },
+ "inputs": [
+  {
+   "name": "capex_ppe",
+   "value": -3.8,
+   "provenance": "p.117, 2025 column: 'Acquisition of property, plant and equipment 15 \u22123.8 \u22122.3'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "capex_intangibles",
+   "value": -60.8,
+   "provenance": "p.117, 2025 column: 'Acquisition of intangible fixed assets 14 \u221260.8 \u221247.7'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "operating_cash_flow",
+   "value": 215.6,
+   "provenance": "p.117, 2025 column: 'Cash flow from operating activities 215.6 272.9'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "sbc",
+   "value": 1.3,
+   "provenance": "p.118, consolidated statement of changes in equity, 'Share-based remuneration' 1.3 under retained earnings (2025); the cash flow's 'Share-based remuneration 7 3.6' on p.117 is the add-back INCLUDING social-security charges, which the accounting policy (p.124) books as a liability rather than equity",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "net_interest_paid",
+   "value": 12.1,
+   "provenance": "p.117, 'Additional information' beneath the cash flow statement: 'Interest paid during the year amounted to -15.6' and 'Interest received during the year amounted to 3.5' (2025); net 15.6 - 3.5 = 12.1. E135 STAND-IN (owner, 2026-10-13) for the 2025-Q3 to 2026-Q2 window: no interim report states interest paid or received",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "diluted_weighted_average_shares",
+   "value": 139656744.0,
+   "provenance": "CARRIED from the fiscal year-end 2025-12-31 (E88 / E41 annual-only: no interim report prints a weighted-average diluted count -- the Q3 2026 key ratios p.21 give only 'Number of shares outstanding at end of period (million) 135.3'). AR 2025 p.113, five-year summary, 2025 column: 'Average number of shares outstanding after dilution 139,656,744 138,529,950 137,124,334 136,881,934 136,726,751'. Conservative: 3.2 % above the 135,305,282 outstanding at 2026-09-30, which stays memo (E88)",
+   "entered_by": "store",
+   "verified": "UNVERIFIED"
+  },
+  {
+   "name": "financial_liabilities_current",
+   "value": 99.6,
+   "provenance": "p.17, current, 30 Sep 26: 'Bond 99.6 71.0 -' (the 2024/2027 series, due Sep 2027; p.10 'Bond 2024/2027 (MEUR) 99.6'). The EUR 75m RCF signed in July was 'undrawn at the end of the quarter' (p.10)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "financial_liabilities_noncurrent",
+   "value": 74.2,
+   "provenance": "p.17, non-current, 30 Sep 26: 'Bond 74.2 99.1 173.2' (the 2025/2029 series, p.10 'Bond 2025/2029 (MEUR) 74.2')",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "lease_liabilities",
+   "value": 27.9,
+   "provenance": "E71: p.17, 30 Sep 26: 'Lease liabilities 23.7 5.7 11.0' (non-current) + 'Lease liabilities 4.2 4.6 4.3' (current); the interim states no total, the annual report's note 30 treats them as one liability. E132 worked: 23.7 + 4.2 = 27.9",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "pension_deficit",
+   "value": 0.0,
+   "provenance": "CARRIED from the fiscal year-end 2025-12-31 onto the roll-forward 2026-09-30 (E140.1(3): measured once a year (E41); the interim balance sheet does not restate it) -- Note 2 / accounting policies: the Group has 'only defined-contribution pension plans' (the Alecta ITP part is defined-benefit in form and REPORTED as defined-contribution); no net defined-benefit liability is recognised. Same reading as the 2026-Q2 entry (E110 sweep 2026-09-04), placed on the fiscal year so the roll-forward carries it (E140.1(3))",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "asset_retirement_obligation",
+   "value": 0.0,
+   "provenance": "CARRIED from the fiscal year-end 2025-12-31 onto the roll-forward 2026-09-30 (E140.1(3): measured once a year (E41); the interim balance sheet does not restate it) -- E107 SEARCHED ABSENCE, as the 2026-Q2 entry (E110 sweep 2026-09-04): 'asset retirement', 'restoration', 'dismantl', 'make good' -- zero occurrences in the Annual Report 2025; no such caption on the balance sheet p.116. Placed on the fiscal year so the roll-forward carries it",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "prepaid_delivery_obligation",
+   "value": 48.5,
+   "provenance": "p.10, Financial position: 'Customer balances and reserves for accumulated jackpots were EUR 48.5 (54.1) million' -- players' money at 30 Sep 2026, inside 'Other current liabilities 333.9' (E136)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "cash_and_equivalents",
+   "value": 284.7,
+   "provenance": "p.17, consolidated balance sheet, 30 Sep 26 column: 'Cash and cash equivalents 284.7 394.2 322.7'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "lease_payments_capital",
+   "value": -8.3,
+   "provenance": "p.117, 2025 column: 'Lease payments 15 \u22128.3 \u22126.1'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "lease_interest_paid",
+   "value": 0.764,
+   "provenance": "pdf page 137, note on leases, amounts recognised in the financial statements (EUR thousands, 2025 2024): 'Depreciation, premises -7,573 -6,929' / 'Interest expenses recognised in the financial net -764 -1,260' / 'Payments of leasing fees amounts to EUR 8.3 (6.1) million'. The IFRS 16.53(b) interest EXPENSE, EUR 764 thousand = 0.764 million; no cash lease interest is stated separately. E120 STAND-IN for the 2025-Q3 to 2026-Q2 window: the interim reports print 'Lease payments' but no lease interest. E117 leg",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 capex_ppe",
+   "value": -3.4,
+   "provenance": "p.72, Koncernens kassafl\u00f6desanalyser, 2023 column: 'F\u00f6rv\u00e4rv av materiella anl\u00e4ggningstillg\u00e5ngar 15 -2,3 -3,4'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 capex_intangibles",
+   "value": -38.0,
+   "provenance": "p.72, Koncernens kassafl\u00f6desanalyser, 2023 column: 'F\u00f6rv\u00e4rv av immateriella anl\u00e4ggningstillg\u00e5ngar 14 -47,7 -38,0'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 lease_payments_capital",
+   "value": -6.2,
+   "provenance": "p.72, financing activities, 2023 column: 'Erlagda leasingavgifter 15 -6,1 -6,2'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 lease_interest_paid",
+   "value": 0.985,
+   "provenance": "p.94, Not 15 leasing (kEUR, 2024 2023): 'R\u00e4ntekostnader redovisade i finansnettot. \u22121 260 \u2212985' -- the IFRS 16.53(b) interest expense, 0.985 EUR millions; no cash lease interest stated separately (as FY2025)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 operating_cash_flow",
+   "value": 230.4,
+   "provenance": "p.112, five-year summary, 2023 column: 'Cash flow from operating activities 215.6 272.9 230.4 178.7 143.6'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 working_capital_change",
+   "value": -5.4,
+   "provenance": "p.72, Koncernens kassafl\u00f6desanalyser, 2023 column: 'F\u00f6r\u00e4ndring av kortfristiga fordringar -27,1 -16,4' + 'F\u00f6r\u00e4ndring av kortfristiga skulder 20,4 11,0'. No total is printed; E132 worked: 11.0 - 16.4 = 5.4, a net OUTFLOW entered negative",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 sbc",
+   "value": 0.3,
+   "provenance": "p.73, F\u00f6r\u00e4ndringar i koncernens eget kapital, transactions 2023: 'Personaloptioner \u2014 v\u00e4rdet av anst\u00e4lldas prestationer 0,3 0,3' (retained earnings; the equity-settled charge, as FY2025's 1.3)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 acquisitions_paid",
+   "value": -109.6,
+   "provenance": "p.72, Koncernens kassafl\u00f6desanalyser, 2023 column: 'F\u00f6rv\u00e4rv av aktier dotterbolag 33 -36,4 -109,6' (the earn-out line 'Erlagd till\u00e4ggsk\u00f6peskilling -1,3 -8,0' is separate and not in this figure, as in every year of this store). E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 capex_ppe",
+   "value": -2.3,
+   "provenance": "p.117, 2024 column: 'Acquisition of property, plant and equipment 15 \u22123.8 \u22122.3'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 capex_intangibles",
+   "value": -47.7,
+   "provenance": "p.117, 2024 column: 'Acquisition of intangible fixed assets 14 \u221260.8 \u221247.7'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 lease_payments_capital",
+   "value": -6.1,
+   "provenance": "p.117, 2024 column: 'Lease payments 15 \u22128.3 \u22126.1'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 lease_interest_paid",
+   "value": 1.26,
+   "provenance": "p.137, note on leases, amounts recognised in the income statements (EUR thousands, 2025 2024): 'Interest expenses recognised' / '\u2212764 \u22121,260' / 'in the financial net' -- 2024: 1.260 EUR millions, the IFRS 16.53(b) interest expense",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 operating_cash_flow",
+   "value": 272.9,
+   "provenance": "p.117, consolidated cash flow statements, 2024 column: 'Cash flow from operating activities 215.6 272.9'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 working_capital_change",
+   "value": -6.7,
+   "provenance": "p.117, Changes in working capital, 2024 column: 'Changes in current receivables \u221224.8 \u221227.1' + 'Changes in current liabilities \u221221.1 20.4'. No total is printed; E132 worked: 20.4 - 27.1 = 6.7, a net OUTFLOW entered negative",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 sbc",
+   "value": 0.9,
+   "provenance": "p.118, Changes in equity for the Group, transactions 2024: 'Employee stock options, value of employee' / 'services - - - 0.9 - 0.9' (retained earnings, the equity-settled charge -- the cash flow's 'Share-based remuneration 7 3.6 2.5' includes social charges booked as a liability, as FY2025)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 acquisitions_paid",
+   "value": -36.4,
+   "provenance": "p.117, 2024 column: 'Acquisition of shares in subsidiary companies 21.0 \u221236.4' (earn-out 'Paid earn out \u22123.4 \u22121.3' separate). Of it EUR 26.5m was an advance for Holland Gaming Technology / Holland Power Gaming (note 20, p.140: 'Advance payment for acquisitions of shares * ... 26,526'), cancelled and repaid in 2025 (note 33, p.145). E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 capex_ppe",
+   "value": -3.8,
+   "provenance": "p.117, 2025 column: 'Acquisition of property, plant and equipment 15 \u22123.8 \u22122.3'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 capex_intangibles",
+   "value": -60.8,
+   "provenance": "p.117, 2025 column: 'Acquisition of intangible fixed assets 14 \u221260.8 \u221247.7'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 lease_payments_capital",
+   "value": -8.3,
+   "provenance": "p.117, 2025 column: 'Lease payments 15 \u22128.3 \u22126.1'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 lease_interest_paid",
+   "value": 0.764,
+   "provenance": "pdf page 137, note on leases, amounts recognised in the financial statements (EUR thousands, 2025 2024): 'Depreciation, premises -7,573 -6,929' / 'Interest expenses recognised in the financial net -764 -1,260' / 'Payments of leasing fees amounts to EUR 8.3 (6.1) million'. The IFRS 16.53(b) interest EXPENSE, EUR 764 thousand = 0.764 million; no cash lease interest is stated separately. E120 STAND-IN for the 2025-Q3 to 2026-Q2 window: the interim reports print 'Lease payments' but no lease interest. E117 leg",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 operating_cash_flow",
+   "value": 215.6,
+   "provenance": "p.117, 2025 column: 'Cash flow from operating activities 215.6 272.9'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 working_capital_change",
+   "value": -45.9,
+   "provenance": "p.117, Changes in working capital, 2025 column: 'Changes in current receivables \u221224.8 \u221227.1' + 'Changes in current liabilities \u221221.1 20.4'. No total is printed; E132 worked: 24.8 + 21.1 = 45.9, a net OUTFLOW entered negative (the Q3 2026 interim p.18 prints the Jan-Dec 25 total 'Changes in working capital ... -45.9')",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 sbc",
+   "value": 1.3,
+   "provenance": "p.118, consolidated statement of changes in equity, 'Share-based remuneration' 1.3 under retained earnings (2025); the cash flow's 'Share-based remuneration 7 3.6' on p.117 is the add-back INCLUDING social-security charges, which the accounting policy (p.124) books as a liability rather than equity",
+   "entered_by": "store",
+   "verified": "VERIFIED (same_page)"
+  },
+  {
+   "name": "annual FY2025 acquisitions_paid",
+   "value": 21.0,
+   "provenance": "p.117, 2025 column: 'Acquisition of shares in subsidiary companies 21.0 \u221236.4' -- a NET INFLOW, entered positive as printed: note 33 (p.145) 'During the third quarter of 2025, the purchase price was repaid to Betsson, which had a positive impact on cash flow for the period of EUR 24.8 million' (Holland Gaming, cancelled), less BetClic Italy 'EUR 1.3 million' and the rest of Bukmacherska 'EUR 5.1 million'. Earn-out 'Paid earn out \u22123.4 \u22121.3' separate, as every year here",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "working_capital_change 2025-12-31..2026-09-30",
+   "value": 42.4,
+   "provenance": "year to date roll-forward 2026-09-30: p.18, consolidated cash flow statement, Jan-Sep 26 column: 'Changes in working capital 4.3 -15.6 42.4 -16.4 -45.9' -- a net INFLOW year to date (the Jan-Dec 25 column -45.9 is the annual report's two lines summed). E140.1(3): neutralised in the bridge",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  }
+ ],
+ "tool_commit": "vss strike 2026-11-30, ce9abf8",
+ "notes": "vss strike 2026-11-30: re-struck off the store on the record's pre-registered growth view (first strike: the view is the entry's)",
+ "money_unit": "millions",
+ "nci_dividends_paid": -7.4,
+ "undetermined": [],
+ "fcf_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_debt_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_income": {
+  "value": 177.4,
+  "page": "p.114, 2025 column: '- shareholders in the Parent Company 177.4 181.3'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30).",
+  "verified": true
+ },
+ "lease": {
+  "in_operating_cash_flow": false,
+  "page": "FRAMEWORK-EDITS E70, applied 2026-08-30 to an IFRS 16 filer IFRS 16.50(b): a lessee classifies cash payments for the principal portion of the lease liability within FINANCING activities, so this filer's `operating_cash_flow` never bore the principal; the interest portion follows the filer's IAS 7 policy, which `interest_in_ocf` records. The standard leaves no choice on the principal",
+  "principal_added_back": null,
+  "leg": "`lease_payments_capital` + `lease_interest_paid`, DEDUCTED (E117: the IFRS 16 principal and lease interest)",
+  "rule": "E117",
+  "lease_cash_deducted": 9.064,
+  "principal_paid": 8.3,
+  "interest_paid": 0.764,
+  "liability_excluded": 27.9
+ },
+ "e140": {
+  "years": [
+   {
+    "label": "annual FY2023",
+    "operating_cash_flow": 230.4,
+    "working_capital": -5.4,
+    "capex": -41.4,
+    "sbc": 0.3,
+    "acquisitions": -109.6,
+    "lease_cash": 7.1850000000000005
+   },
+   {
+    "label": "annual FY2024",
+    "operating_cash_flow": 272.9,
+    "working_capital": -6.7,
+    "capex": -50.0,
+    "sbc": 0.9,
+    "acquisitions": -36.4,
+    "lease_cash": 7.359999999999999
+   },
+   {
+    "label": "annual FY2025",
+    "operating_cash_flow": 215.6,
+    "working_capital": -45.9,
+    "capex": -64.6,
+    "sbc": 1.3,
+    "acquisitions": 21.0,
+    "lease_cash": 9.064
+   }
+  ],
+  "tax_country": "SE",
+  "tax_rate": 0.206,
+  "ledger": "reference/events/BETS-B.ST.yaml",
+  "ledger_dated": "2026-11-30",
+  "cut": "2026-09-30",
+  "deals": [
+   {
+    "name": "Rhino Entertainment, purchase price still owed",
+    "closed": null,
+    "low": 7.8,
+    "high": 7.8,
+    "fcf": 0.0,
+    "source": "Q3 2026 interim p.26: preliminary purchase price 73.1m less paid 65.3m = 7.8m, the part AR 2025 note 32 says is paid six months after closing (about 2027-02-03). Inside \"Other current liabilities\" at 2026-09-30, not in a net-debt leg: added to the bridge here."
+   }
+  ],
+  "deals_in_balance_sheet": [
+   "Rhino Entertainment Group (Ontario/Canada B2C, front-end and middleware technology)"
+  ],
+  "flow_deal_fcf": 0.0,
+  "rolled_from": "2025-12-31",
+  "wc_since_year_end": 42.4,
+  "wc_since_page": "year to date roll-forward 2026-09-30: p.18, consolidated cash flow statement, Jan-Sep 26 column: 'Changes in working capital 4.3 -15.6 42.4 -16.4 -45.9' -- a net INFLOW year to date (the Jan-Dec 25 column -45.9 is the annual report's two lines summed). E140.1(3): neutralised in the bridge",
+  "e142": {
+   "history": "config/history/BETS-B.ST.yaml",
+   "repeat_buyer": true,
+   "acquisitions_mean": 48.666666666666664,
+   "roiic_base": 0.6814384507023965,
+   "roiic_bear": 0.6814384507023965,
+   "roiic_base_how": "operating profit 117,600,000 (2021) -> 253,100,000 (2025); organic x0.885 (4 of 4 years at the view's -3.0%); after tax 20.6%: 118,297,715 on acquisitions 173,600,000 = 68.14%",
+   "roiic_bear_how": "operating profit 117,600,000 (2021) -> 253,100,000 (2025); organic x0.885 (4 of 4 years at the view's -3.0%); after tax 20.6%: 118,297,715 on acquisitions 173,600,000 = 68.14%",
+   "cyclical": false,
+   "level_base": 1.0,
+   "level_bear": 0.7859818812163394,
+   "level_how": "not cyclical (E143(3)); bear level x0.786: the weakest E140 year 141 over the mean 179 (E143(4))",
+   "growth_how": "VIEW, NOT DERIVED (E144(4)): fewer than five organic years in config/history/BETS-B.ST.yaml; the registered view reference/growth-views/BETS-B.ST.md",
+   "pension_after_tax": true
+  },
+  "e154": true,
+  "e154_1": true
+ }
+}

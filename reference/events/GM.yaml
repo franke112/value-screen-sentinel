@@ -1,0 +1,22 @@
+ticker: GM
+dated: '2026-11-16'
+ruling: E140(3)-(4), E171
+money: whole units of the reporting currency
+money_unit: whole
+basis_balance_sheet: '2025-12-31'
+searched:
+- 'EDGAR submissions: every 8-K, 10-Q and 10-K filed 2026-01-01..2026-11-16, read by item number (scan 2026-11-16):
+  2.02 releases (2026-01-27, 04-28, 07-21, 10-20); 8.01 2026-01-08 (EV strategic realignment charges); 1.01/2.03
+  2026-03-23 (a credit agreement, financing); 5.02 2026-05-26, 06-04 (with 5.07), 10-29 (CAO retires 2027-04-01);
+  1.01/2.03/8.01 2026-08-11 (Master IPU Agreement with Procura Auto Parts, a supplier inventory banking facility
+  of up to 4.5bn); 3.01/5.03/7.01 2026-10-27 (listing moves from NYSE to Nasdaq)'
+- '10-Q 2026-09-30: the Automotive Cash Flow table (investing: capital expenditures, marketable securities, Ultium
+  loan repayments; no acquisition), the Inventory Banking Facility note ("As of September 30, 2026, an insignificant
+  amount has been drawn"), segment note (Cruise non-controlling interests bought in February 2025, inside FY2025)'
+- issuer press releases and news (subagent read of the Q3 release, 2026-11-16)
+deals: []
+none_found: true
+notes: 'No acquisition or divestiture after the basis. The IPU inventory facility is debt when drawn (presented as
+  unsecured debt) and was insignificant at 2026-09-30; a later draw shows in automotive debt at the next balance
+  sheet. The EV realignment cash (4.2bn in nine months 2026, excluded from GM''s adjusted FCF) is in the 2026 flows,
+  not a deal.'

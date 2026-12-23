@@ -1,0 +1,452 @@
+{
+ "ticker": "ZZ-B.ST",
+ "currency": "SEK",
+ "run_ts": "2026-11-17T09:32:06+01:00",
+ "basis": "TTM 2025-Q4+2026-Q1+2026-Q2+2026-Q3",
+ "shares": {
+  "count": 39060271.87671233,
+  "basis": "E91: the coded DAY-WEIGHTED average of the four stated per-quarter diluted counts for TTM 2025-Q4+2026-Q1+2026-Q2+2026-Q3 -- (2025-Q4 38,054,898 x 92d; 2026-Q1 38,665,512 x 90d; 2026-Q2 39,528,665 x 91d; 2026-Q3 39,988,522 x 92d) / 365d = 39,060,272. The window's own average, so the dates agree; stated operands, the arithmetic the code's (E86's pattern), superseding E88's annual fall-back for this issuer",
+  "as_of": "2026-09-30",
+  "point_in_time": null,
+  "point_in_time_as_of": null,
+  "unit": "whole",
+  "divisor_basis": "window_day_weighted",
+  "prior_average": null,
+  "drift": null
+ },
+ "sbc": {
+  "treatment": "deducted",
+  "amount": 0.0,
+  "basis": "annual FY2025 (E41: annual-only, year-end 2025-12-31 inside the window)"
+ },
+ "interest": {
+  "in_operating_cash_flow": true,
+  "page": "Zinzino Interim Report Q2 2026 (Nasdaq First North release 1459993, 2026-08-25), sources/ZZ-B.ST_2026-Q2_interim-report-q1-and-q3_2026-08-25_en_a1.pdf p.25, Summary of cash flows, OPERATING ACTIVITIES: 'Interest received 1,660 1,287 3,261 2,388 6,227' and 'Interest paid -912 -958 -2,084 -1,907 -3,527' (Apr-Jun 2026, Apr-Jun 2025, Jan-Jun 2026, Jan-Jun 2025, Jan-Dec 2025) ABOVE 'Cash flow from operating activities before changes in operating capital'; the same layout in the Annual Report 2025 p.82 ('Interest received 6,227', 'Interest paid -3,527' under 'Cash flow from operating activities'). AR note 22 p.114: 'The interest portion of the leasing payment remains cash flow from operating activities'",
+  "net_interest_paid": -1684.0,
+  "source": "cash_flow_statement"
+ },
+ "bridge": {
+  "net_debt": -1019054.0,
+  "items": {
+   "short_term_investments": null,
+   "current_financial_assets": null,
+   "leases": 0.0,
+   "pensions": 0.0,
+   "asset_retirement_obligations": 0.0,
+   "prepaid_delivery_obligations": 0.0,
+   "non_controlling_interests": "not a bridge item \u2014 E105 deducts the dividends PAID to minorities in the FLOW, and declines to value the stake as a liability (a second unaudited lever, E29's ground)"
+  },
+  "note": "borrowings 0 + 0 + leases 0 -- the IFRS 16 liability 58,169 LEAVES net debt whole (E117: its cash is in the flow; one lessee model, no split) + pension deficit 0 (E35.1) + asset retirement obligations 0 (E68) + prepaid delivery obligations 0 (E81) - cash 1,019,054 - other current financial assets DATA MISSING, so nothing is subtracted for them: omitting an ASSET raises net debt and lowers the value, which is the safe direction. No NCI, associate, preferred or convertible leg exists in this schema (E35); a separately presented pension ASSET is not netted (E35.1). Capex legs: split: capex_ppe + capex_intangibles, as the accounts print them"
+ },
+ "dates": {
+  "flows_window_end": "2026-09-30",
+  "balance_sheet": "2026-09-30",
+  "share_count": "2026-09-30",
+  "price": "2026-11-16"
+ },
+ "growth": {
+  "base": 0.08,
+  "view_file": "E144: derived from config/history/ZZ-B.ST.yaml",
+  "view_date": "2026-11-17",
+  "bear": 0.08,
+  "bull": 0.08
+ },
+ "operating_cash_flow": 739935.0,
+ "capex": -6820.0,
+ "conventions": {
+  "horizon_years": 10,
+  "terminal_growth": 0.025,
+  "mid_year": false,
+  "first_year_flow": "FCF0 * (1 + g)"
+ },
+ "rate": {
+  "rate": 0.095,
+  "core_expected_return": null,
+  "premium": null,
+  "band": 0.005
+ },
+ "inputs": [
+  {
+   "name": "capex_ppe",
+   "value": -3447.0,
+   "provenance": "p.25, INVESTMENT ACTIVITY, 01/10/2025-31/12/2025 column: 'Investments in tangible fixed assets -84'; FY -6,101 = -6,017 (9M) - 84; E59: cross-document: FY '-6,101' (p.25; AR p.82) less the Q3 report's 9M '-6,017' (p.24) = -84 exactly; p.19, INVESTMENT ACTIVITY, 01/01/2026-31/03/2026 column: 'Investments in tangible fixed assets -477'; Q2 2026 report H1 -2,188 = -477 - 1,711; E59: cross-document: Q2 2026 report p.25 H1 '-2,188' less Q2 '-1,711' = -477 exactly; p.25, INVESTMENT ACTIVITY, 01/04/2026-30/06/2026 column: 'Investments in tangible fixed assets -1,711'; H1 -2,188 = -477 - 1,711; E59: cross-document: p.25 H1 '-2,188' less the Q1 2026 report's '-477' (p.19) = -1,711 exactly; p.24, INVESTMENT ACTIVITY, 01/07/2026-30/09/2026 column: 'Investments in tangible fixed assets -1,175 -1,848 -3,364'",
+   "entered_by": "store",
+   "verified": "VERIFIED (cross_document/machine_read_back)"
+  },
+  {
+   "name": "capex_intangibles",
+   "value": -3373.0,
+   "provenance": "p.25, INVESTMENT ACTIVITY, 01/10/2025-31/12/2025 column: 'Investments in intangible fixed assets -1,393'; FY -5,807 = -4,414 (9M) - 1,393; E59: cross-document: FY '-5,807' (p.25; AR p.82) less the Q3 report's 9M '-4,414' (p.24) = -1,393 exactly; p.19, INVESTMENT ACTIVITY, 01/01/2026-31/03/2026 column: 'Investments in intangible fixed assets -1,570'; Q2 2026 report H1 -1,980 = -1,570 - 410; E59: cross-document: Q2 2026 report p.25 H1 '-1,980' less Q2 '-410' = -1,570 exactly; p.25, INVESTMENT ACTIVITY, 01/04/2026-30/06/2026 column: 'Investments in intangible fixed assets -410'; H1 -1,980 = -1,570 - 410. NOT the acquisitions (notes 5 and 6), which are outside E23's capex lines and were paid in shares; E59: cross-document: p.25 H1 '-1,980' less the Q1 2026 report's '-1,570' (p.19) = -410 exactly; p.24, INVESTMENT ACTIVITY, 01/07/2026-30/09/2026 column: 'Investments in intangible fixed assets - -1,100 -1,980' -- a dash for the quarter; the nine-month -1,980 equals H1's -1,980",
+   "entered_by": "store",
+   "verified": "VERIFIED (cross_document/machine_read_back)"
+  },
+  {
+   "name": "operating_cash_flow",
+   "value": 739935.0,
+   "provenance": "p.25, Summary of cash flows, 01/10/2025-31/12/2025 column: 'Cash flow from operating activities 271,519'; FY column 541,870 = AR p.82; E59: p.25 component sum 167,446 + 104,073 = 271,519 exactly (FY 541,870 less the Q3 report's 9M 270,352 = 271,518, one off from rounding, is not the tie); p.19, Summary of cash flows, 01/01/2026-31/03/2026 column: 'Cash flow from operating activities 125,618'. SEE THE HEADER: the Q2 2026 report's H1 figure 280,002 less its Q2 175,818 leaves 104,184 -- 21,434 less, the cash acquired with the ItWorks! subsidiaries, which the Q2 report presents in investing. The PRINTED Q1 figure is carried (E19); the difference is flagged, not resolved; E59: p.19 component sum 'Cash flow from operating activities before changes in operating capital 90,865' + 'Total 34,753' = 125,618 exactly. The Q2 2026 report's H1 280,002 less its Q2 175,818 = 104,184 does NOT tie, by the 21,434 the header records; the component sum verifies the figure AS THIS REPORT PRINTS IT; p.25, Summary of cash flows, 01/04/2026-30/06/2026 column: 'Cash flow from operating activities 175,818'; H1 column 280,002 (see the header on Q1); E59: p.25 component sum 'Cash flow from operating activities before changes in operating capital 131,639' + 'Total 44,179' = 175,818 exactly; p.24, Summary of cash flows, 01/07/2026-30/09/2026 column: 'Cash flow from operating activities 166,980 136,614 446,983'",
+   "entered_by": "store",
+   "verified": "VERIFIED (cross_document/machine_read_back)"
+  },
+  {
+   "name": "sbc",
+   "value": 0.0,
+   "provenance": "note 39 Options programme, p.123: 'At all subscription events, the option premium is determined at an estimated market value through Black & Scholes calculations' (p.55 the same); note 8 Employee benefits p.101 lists salaries and other remuneration 172,068, social security 40,037, pension costs 14,133 and NO share-based payment line; note 38 p.123 lists no share-based add-back; the statement of changes in equity p.81 shows 'Issued warrants 277' in 2024 (a premium RECEIVED, presented in the cash flow p.82 as a financing inflow 'Issuance of options 277') and no warrant entry in 2025. An instrument subscribed at fair value carries no IFRS 2 expense. NO SENTENCE SAYS 'no share-based payment expense': the zero rests on the premium sentence and the absence of any charge, and the owner may refuse it (FCF0 then DATA MISSING, E36)",
+   "entered_by": "store",
+   "verified": "VERIFIED (caption_statement)"
+  },
+  {
+   "name": "net_interest_paid",
+   "value": -1684.0,
+   "provenance": "E18: finance_costs_paid - finance_income_received, both on TTM 2025-Q4+2026-Q1+2026-Q2+2026-Q3",
+   "entered_by": "store",
+   "verified": "VERIFIED (cross_document/machine_read_back)"
+  },
+  {
+   "name": "diluted_weighted_average_shares",
+   "value": 39060271.87671233,
+   "provenance": "p.35, Earnings per share note, 01/10/2025-31/12/2025 column: 'Weighted average number of ordinary shares and potential ordinary shares ... after dilution 38,054,898'; p.6 'Average number of issued shares for the period with full dilution 38,054,898'. A QUARTERLY average, entered as stated (E41); p.28, Note 4 Earnings per share, 01/01/2026-31/03/2026 column: 'Weighted average number of ordinary shares and potential ordinary shares used as denominator in calculating earnings per share after dilution 38,665,512'. THE DOCUMENT DISAGREES WITH ITSELF: p.5 key figures print 'with full dilution 38,665,212', 300 fewer; the note is the accounting presentation and is entered, the key-figures print is named. First entered 2026-08-30 as 38,665,212 with the note misquoted; corrected in the E59 read-back the same day. 104,470 / either count = 2.70, so the EPS tie cannot choose between them -- NOT verified. A QUARTERLY average, entered as stated (E41); not read on the TTM basis; p.34, Note 4 Earnings per share, 01/04/2026-30/06/2026 column: 'Weighted average number of ordinary shares and potential ordinary shares used as denominator in calculating earnings per share after dilution 39,528,665' (H1 2026 column 38,867,263); p.6 'Average number of issued shares for the period with full dilution 39,528,665'. A QUARTERLY average, entered as stated; on the TTM basis the store takes the FY2025 annual figure under E41 (see the header); p.33, Note 4 Earnings per share, 01/07/2026-30/09/2026 column: '39,988,522 38,001,886 39,245,123 37,355,916 37,530,107' (the row captioned 'Weighted average number of ordinary shares' and 'and potential ordinary shares used as denominator in calculating earnings per share after dilution')",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "financial_liabilities_current",
+   "value": 0.0,
+   "provenance": "p.15, Financial position: 'The Group has an unused overdraft facility of SEK 80 (80) million' -- the group's only credit facility, unused; p.22 presents no borrowings caption",
+   "entered_by": "store",
+   "verified": "VERIFIED (caption_statement)"
+  },
+  {
+   "name": "financial_liabilities_noncurrent",
+   "value": 0.0,
+   "provenance": "p.22, Summary of financial position 30/09/2026, long-term liabilities presented: 'Lease liabilities 31,510', 'Deferred tax liability 17,949', 'Other long-term liabilities 43,453' -- no borrowings caption; p.15 'The Group has an unused overdraft facility of SEK 80 (80) million'",
+   "entered_by": "store",
+   "verified": "VERIFIED (caption_statement)"
+  },
+  {
+   "name": "lease_liabilities",
+   "value": 58169.0,
+   "provenance": "E71: p.22, Summary of financial position 30/09/2026: 'Lease liabilities 31,510' (long-term liabilities) + 'Lease liabilities 26,659' (current liabilities) = 58,169",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "pension_deficit",
+   "value": 0.0,
+   "provenance": "note 2.7.2 Post-employment benefits, p.91: 'The Group companies only have defined contribution pension plans. ... The Group does not have any legal or constructive obligations to pay any additional fees'; note 8 p.101 'Pension costs - defined contribution plans 14,133'; remuneration guidelines pp.103-104 'shall be a defined contribution' (CEO; ITP2 for other executives); balance sheet p.80 presents no pension provision",
+   "entered_by": "store",
+   "verified": "VERIFIED (caption_statement)"
+  },
+  {
+   "name": "asset_retirement_obligation",
+   "value": 0.0,
+   "provenance": "Consolidated Balance Sheet p.80, liabilities presented at 31/12/2025: 'Deferred tax liability', 'Other liabilities' (note 31: contingent consideration 70,936, debt to minority interests 9,973), 'Lease liabilities', 'Accounts payable', 'Tax liabilities', 'Lease liabilities', 'Other current liabilities' (note 32, fully itemised: VAT 50,602, withholding tax 3,885, social security 4,384, commission liability 354,945, contingent consideration 13,733, loyalty-programme liability 104,440, other 12,325), 'Accrued costs and deferred revenues' (note 33: accrued discount, wage-related, accrued commission 41,915, contractual debt 105,551, 'Other items 28,976' -- the one caption with room, named). No provision caption of any kind; 'decommission', 'restoration', 'dismantl' and 'asset retirement' appear nowhere in the annual report (full-text search of the extracted text, 2026-08-30; the only 'provision' mentions are IFRS 9 loss allowances and 'provisionally capitalised' acquisition surpluses). Dietary supplements sold by direct selling from leased premises, with one Norwegian contract-manufacturing unit (Faun Pharma AS, right-of-use assets 8,274): not extractive, utility, mining, shipping, chemical or heavy industrial (E68.1). The absence is evidence",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "prepaid_delivery_obligation",
+   "value": 0.0,
+   "provenance": "E81: p.22, Summary of financial position 30/09/2026, liabilities presented: 'Lease liabilities 31,510', 'Deferred tax liability 17,949', 'Other long-term liabilities 43,453', 'Accounts payable 120,321', 'Tax liabilities 43,519', 'Other current liabilities 640,106', 'Accrued costs and deferred revenues 289,824' -- no contract-liability or customer-prepayment caption",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "cash_and_equivalents",
+   "value": 1019054.0,
+   "provenance": "p.22, 30/09/2026, current assets: 'Cash and bank balances 1,019,054 529,232 771,004'; p.24 'Cash and cash equivalents at end of period 1,019,054'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "lease_payments_capital",
+   "value": -24616.0,
+   "provenance": "p.25, FINANCING ACTIVITIES, 01/10/2025-31/12/2025 column: 'Amortisation of lease liabilities attributable to lease agreements -5,314'. A MEMO (E70); E59: cross-document: FY '-21,499' (p.25; AR p.82 and the lease roll-forward's 'Cash outflow -21,499', AR p.122) less the Q3 report's 9M '-16,185' (p.24) = -5,314 exactly; p.19, FINANCING ACTIVITIES, 01/01/2026-31/03/2026 column: 'Amortisation of lease liabilities attributable to lease agreements -6,195'. A MEMO (E70); E59: cross-document: Q2 2026 report p.25 H1 '-12,451' less Q2 '-6,256' = -6,195 exactly; p.25, FINANCING ACTIVITIES, 01/04/2026-30/06/2026 column: 'Amortisation of lease liabilities attributable to lease agreements -6,256'; H1 -12,451 = -6,195 - 6,256. A MEMO (E70); E59: cross-document: p.25 H1 '-12,451' less the Q1 2026 report's '-6,195' (p.19) = -6,256 exactly; p.24, FINANCING ACTIVITIES, 01/07/2026-30/09/2026 column: 'attributable to lease agreements -6,851 -5,405 -19,303'. A MEMO (E70)",
+   "entered_by": "store",
+   "verified": "VERIFIED (cross_document/machine_read_back)"
+  },
+  {
+   "name": "lease_interest_paid",
+   "value": 3100.0,
+   "provenance": "STAND-IN (E120): FY2025 -- pdf page 114, note on IFRS 16 (valuation of the leasing liability): 'Interest on lease liabilities has had a negative impact on net financial income/expense of SEK 3.1 (3.4) million' -- the IFRS 16.53(b) interest EXPENSE for 2025, SEK 3,100 thousand; no cash lease interest is stated separately ('Interest paid -3,527' in the cash flow is all interest). Expense, not cash -- stated as the field spec requires. E120 STAND-IN for the 2025-Q3 to 2026-Q2 window: no quarterly report states lease interest",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 capex_ppe",
+   "value": -1348.0,
+   "provenance": "p.83, 2023 column: 'Investering i materiella anl\u00e4ggningstillg\u00e5ngar -4 095 -1 348'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 capex_intangibles",
+   "value": -10436.0,
+   "provenance": "p.83, 2023 column: 'Investering i immateriella anl\u00e4ggningstillg\u00e5ngar -9 823 -10 436'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 lease_payments_capital",
+   "value": -20069.0,
+   "provenance": "p.83, 2023 column: 'Amorteringar av leasingskulder -21 381 -20 069'. A MEMO (E70)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 lease_interest_paid",
+   "value": 3800.0,
+   "provenance": "p.106, IFRS 16 note, V\u00e4rdering av leasingskulden: 'har haft en negativ inverkan p\u00e5 finansnettot med' ... '3,4 (3,8) mSEK' -- the 2023 expense, 3.8 million, as a stand-in for the cash interest",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 operating_cash_flow",
+   "value": 246140.0,
+   "provenance": "p.83, Koncernens rapport \u00f6ver kassafl\u00f6den, 2023 column: 'Kassafl\u00f6de fr\u00e5n den l\u00f6pande verksamheten 309 110 246 140'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 working_capital_change",
+   "value": 7913.0,
+   "provenance": "p.83, 2023 column: 'Summa f\u00f6r\u00e4ndring av r\u00f6relsekapital 99 103 7 913'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 sbc",
+   "value": 0.0,
+   "provenance": "p.123, optionsprogram: 'Vid samtliga teckningstillf\u00e4llen fastst\u00e4lls optionspremien till ett ber\u00e4knat marknadsv\u00e4rde genom Black & Scholes-ber\u00e4kningar' -- no IFRS 2 charge",
+   "entered_by": "store",
+   "verified": "VERIFIED (caption_statement)"
+  },
+  {
+   "name": "annual FY2023 acquisitions_paid",
+   "value": 0.0,
+   "provenance": "p.83, 2023 column: 'Inkr\u00e5msf\u00f6rv\u00e4rv -23 185 -' and 'F\u00f6rv\u00e4rv av intressebolag -28 308 -' -- dashes for 2023",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 capex_ppe",
+   "value": -4095.0,
+   "provenance": "p.82, 2024 column: 'Investments in tangible fixed assets -6,101 -4,095'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 capex_intangibles",
+   "value": -9823.0,
+   "provenance": "p.82, 2024 column: 'Investments in intangible fixed assets -5,807 -9,823'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 lease_payments_capital",
+   "value": -21381.0,
+   "provenance": "p.82, 2024 column: 'Amortisation of leasing liabilities -21,499 -21,381'. A MEMO (E70)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 lease_interest_paid",
+   "value": 3400.0,
+   "provenance": "p.114, IFRS 16 note, valuation of the leasing liability: 'Interest on lease liabilities has had a negative impact on net financial income/expense of SEK 3.1 (3.4) million' -- the 2024 expense, 3.4 million, as a stand-in for the cash interest, as on FY2025",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 operating_cash_flow",
+   "value": 303079.0,
+   "provenance": "p.82, Group report - cash flow statement, 2024 column: 'Cash flow from operating activities 541,870 303,079' (the 2024 report printed 309,110 before the restatement)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 working_capital_change",
+   "value": 99103.0,
+   "provenance": "p.82, 2024 column: 'Total change in operating capital 122,016 99,103'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 sbc",
+   "value": 0.0,
+   "provenance": "note 39 Options programme, p.123: 'At all subscription events, the option premium is determined at an estimated market value through Black & Scholes calculations' -- the same programmes in 2024; no IFRS 2 charge in either year",
+   "entered_by": "store",
+   "verified": "VERIFIED (caption_statement)"
+  },
+  {
+   "name": "annual FY2024 acquisitions_paid",
+   "value": -51493.0,
+   "provenance": "p.82, 2024 column: 'Acquisition of assets -71,020 -23,185' + 'Acquisition of affiliated companies -8,065 -28,308' = -51,493 (Xelliss assets; 49% of Cleanthi as an associate)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 capex_ppe",
+   "value": -6101.0,
+   "provenance": "p.82, 'Cash flow from investment activities', 2025: 'Investments in tangible fixed assets -6,101'; note 21 p.114 'Acquisitions during the year 6,639' (accrual basis)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 capex_intangibles",
+   "value": -5807.0,
+   "provenance": "p.82, 'Cash flow from investment activities', 2025: 'Investments in intangible fixed assets -5,807'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 lease_payments_capital",
+   "value": -21499.0,
+   "provenance": "p.82, 'Cash flow from financing activities', 2025: 'Amortisation of leasing liabilities -21,499'; note 22 p.115 'The total cash flow for leases was SEK 21,499 (21,381) million' (sic -- thousand); note 37 p.122 lease liabilities cash outflow -21,499. A MEMO (E70)",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 lease_interest_paid",
+   "value": 3100.0,
+   "provenance": "pdf page 114, note on IFRS 16 (valuation of the leasing liability): 'Interest on lease liabilities has had a negative impact on net financial income/expense of SEK 3.1 (3.4) million' -- the IFRS 16.53(b) interest EXPENSE for 2025, SEK 3,100 thousand; no cash lease interest is stated separately ('Interest paid -3,527' in the cash flow is all interest). Expense, not cash -- stated as the field spec requires. E120 STAND-IN for the 2025-Q3 to 2026-Q2 window: no quarterly report states lease interest",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 operating_cash_flow",
+   "value": 541870.0,
+   "provenance": "p.82, Group report - cash flow statement, 2025: 'Cash flow from operating activities 541,870'; p.5 '541.8'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 working_capital_change",
+   "value": 122016.0,
+   "provenance": "p.82, Group report - cash flow statement, 2025: 'Total change in operating capital 122,016 99,103'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 sbc",
+   "value": 0.0,
+   "provenance": "note 39 Options programme, p.123: 'At all subscription events, the option premium is determined at an estimated market value through Black & Scholes calculations' (p.55 the same); note 8 Employee benefits p.101 lists salaries and other remuneration 172,068, social security 40,037, pension costs 14,133 and NO share-based payment line; note 38 p.123 lists no share-based add-back; the statement of changes in equity p.81 shows 'Issued warrants 277' in 2024 (a premium RECEIVED, presented in the cash flow p.82 as a financing inflow 'Issuance of options 277') and no warrant entry in 2025. An instrument subscribed at fair value carries no IFRS 2 expense. NO SENTENCE SAYS 'no share-based payment expense': the zero rests on the premium sentence and the absence of any charge, and the owner may refuse it (FCF0 then DATA MISSING, E36)",
+   "entered_by": "store",
+   "verified": "VERIFIED (caption_statement)"
+  },
+  {
+   "name": "annual FY2025 acquisitions_paid",
+   "value": -79085.0,
+   "provenance": "p.82, 'Cash flow from investment activities', 2025: 'Acquisition of assets -71,020 -23,185' + 'Acquisition of affiliated companies -8,065 -28,308' = -79,085 (asset deals Zurvita, Valentus, Truvy, Bode Pro, Ecosystem in cash; 35% of Xion as an associate). Deals paid in NEWLY ISSUED SHARES are not in this line",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "working_capital_change 2025-12-31..2026-09-30",
+   "value": 77383.0,
+   "provenance": "year to date roll-forward 2026-09-30: p.24, Summary of cash flows, 01/01/2026-30/09/2026 column: 'Total 19,886 42,841 77,383 17,943 122,016' under 'Cash flow from changes in operating capital'. E140.1(3): neutralised in the bridge",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  }
+ ],
+ "tool_commit": "vss strike 2026-11-17, dbde3c6",
+ "notes": "First full strike after the Q3 2026 report (owner 2026-11-17: 'k\u00f6r v\u00e4rdera p\u00e5 riktigt'); FY2023-24 annual legs, Q3 2026 and the ten-year history hand-read and machine-checked the same day",
+ "money_unit": "thousands",
+ "nci_dividends_paid": 0.0,
+ "undetermined": [],
+ "fcf_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_debt_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_income": {
+  "value": 455611.0,
+  "page": "p.22, 2025-10-01 - 2025-12-31 column, 'Periodens resultat h\u00e4nf\u00f6rligt till: Moderbolagets aktie\u00e4gare 123 618' (profit attributable to parent company shareholders; total 123,656 incl. non-controlling 38); E59: note 4 p.35 'Earnings attributable to shareholders of the parent company ... 123,618' restates it exactly",
+  "verified": true
+ },
+ "lease": {
+  "in_operating_cash_flow": false,
+  "page": "FRAMEWORK-EDITS E70, applied 2026-08-30 to an IFRS 16 filer IFRS 16.50(b): a lessee classifies cash payments for the principal portion of the lease liability within FINANCING activities, so this filer's `operating_cash_flow` never bore the principal. The filer's own statement: Q2 2026 p.25, FINANCING ACTIVITIES, 'Amortisation of lease liabilities attributable to lease agreements -6,256'; AR p.82 'Amortisation of leasing liabilities -21,499' under 'Cash flow from financing activities'; AR note 22 p.114: 'As the main payment is reported as financing activities, cash flow from financing activities decreases with a corresponding increase in cash flow from operating activities.' The interest portion follows `interest_in_ocf` (yes)",
+  "principal_added_back": null,
+  "leg": "`lease_payments_capital` + `lease_interest_paid`, DEDUCTED (E117: the IFRS 16 principal and lease interest); lease interest STAND-IN (E120, FY2025)",
+  "rule": "E117",
+  "lease_cash_deducted": 27716.0,
+  "principal_paid": 24616.0,
+  "interest_paid": 3100.0,
+  "liability_excluded": 58169.0
+ },
+ "e140": {
+  "years": [
+   {
+    "label": "annual FY2023",
+    "operating_cash_flow": 246140.0,
+    "working_capital": 7913.0,
+    "capex": -11784.0,
+    "sbc": 0.0,
+    "acquisitions": 0.0,
+    "lease_cash": 23869.0
+   },
+   {
+    "label": "annual FY2024",
+    "operating_cash_flow": 303079.0,
+    "working_capital": 99103.0,
+    "capex": -13918.0,
+    "sbc": 0.0,
+    "acquisitions": -51493.0,
+    "lease_cash": 24781.0
+   },
+   {
+    "label": "annual FY2025",
+    "operating_cash_flow": 541870.0,
+    "working_capital": 122016.0,
+    "capex": -11908.0,
+    "sbc": 0.0,
+    "acquisitions": -79085.0,
+    "lease_cash": 24599.0
+   }
+  ],
+  "tax_country": "SE",
+  "tax_rate": 0.206,
+  "ledger": "reference/events/ZZ-B.ST.yaml",
+  "ledger_dated": "2026-11-17",
+  "cut": "2026-09-30",
+  "deals": [
+   {
+    "name": "Uzesta Global (Taiwan, Hong Kong, Thailand) -- distributor database, inventory and IP",
+    "closed": "2026-11-11",
+    "low": 11400.0,
+    "high": 68300.0,
+    "fcf": 0.0,
+    "source": "Q3 2026 note 7 / p.6: USD 0.8m cash at closing + USD 0.4m deferred, plus up to USD 6.0m contingent on sales (91 % in new shares); seller turnover ~USD 4m a year. After the 2026-09-30 cut, so in the bridge: low = the fixed USD 1.2m, high = with the full contingent USD 7.2m, at ~9.5 SEK/USD."
+   }
+  ],
+  "deals_in_balance_sheet": [
+   "Sanki (S&M Nano-Biotechnology, Mexico) -- distributor database, inventory and IP",
+   "ItWorks! (US/Ireland) -- distributor database, inventory, IP and ItWorks! Marketing International UC"
+  ],
+  "flow_deal_fcf": 0.0,
+  "rolled_from": "2025-12-31",
+  "wc_since_year_end": 77383.0,
+  "wc_since_page": "year to date roll-forward 2026-09-30: p.24, Summary of cash flows, 01/01/2026-30/09/2026 column: 'Total 19,886 42,841 77,383 17,943 122,016' under 'Cash flow from changes in operating capital'. E140.1(3): neutralised in the bridge",
+  "e142": {
+   "history": "config/history/ZZ-B.ST.yaml",
+   "repeat_buyer": true,
+   "acquisitions_mean": 43526.0,
+   "roiic_base": 2.914687651651383,
+   "roiic_bear": 1.3989684923968897,
+   "roiic_base_how": "operating profit 7,133,333 (2016-2018 mean) -> 279,587,333 (2023-2025 mean); organic x3.653 (1 of 7 years at the view's 8.0%); after tax 20.6%: 201,299,988 on acquisitions 69,064,000 = 291.47%",
+   "roiic_bear_how": "operating profit 86,578,000 (2020) -> 410,029,000 (2025); organic x1.818 (2 of 5 years at the view's 8.0%); after tax 20.6%: 200,578,507 on acquisitions 143,376,000 = 139.90%",
+   "cyclical": true,
+   "level_base": 0.5952439775366459,
+   "level_bear": 0.02006188736289044,
+   "level_how": "CYCLICAL (operating margin fell from 3.2% to 0.2%): owner-earnings margin median 8.8%, last three 14.8%, lowest 0.3% -> base level x0.595, bear x0.020",
+   "growth_how": "E144: organic 21.19%/yr over 7 years, last five 25.74% (2017-2023, 7 of them PROXY from deal-free years); owner earnings per share 54.60%/yr; cap 8%; worst 3-year 15.95%, best 5-year 25.74%",
+   "pension_after_tax": true
+  },
+  "e154": true,
+  "e154_1": true
+ }
+}

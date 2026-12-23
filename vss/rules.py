@@ -1,0 +1,1213 @@
+"""Pure rule logic for vss.
+
+This module performs ZERO I/O. No file access, no network, no logging, and
+deliberately no ``datetime.now()`` -- every rule that needs "today" takes an
+``as_of`` date as a parameter so it can be tested at any point in time.
+
+Inputs are plain scalars; outputs are Verdict / Blocker / TickerAssessment
+objects. Nothing here touches pandas or yfinance.
+
+Authority for these rules, in order of precedence:
+  1. The SCOPE given by the user, plus their explicit answers on
+     verdict combination, RSI's role, DATA MISSING reach and --dry-run.
+  2. reference/SPEC.md, for the items that do not conflict with (1):
+     52w high semantics (the dislocation band went in E161), DATA MISSING never
+     meaning FAIL, and blockers being emitted instead of verdicts.
+
+The catalyst gate reads the structured ``catalyst_resolved`` date only.
+It never parses ``notes``.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import date, timedelta
+from typing import Sequence
+
+# --- Constants -------------------------------------------------------------
+
+#: MBP is COMPUTED, never entered by hand, and there is ONE arithmetic for it.
+#: E90 (2026-08-30): MBP = the BASE-case value x this cushion -- tier 1 0.85 /
+#: tier 2 0.75 / tier 3 0.65. The cushion covers MODEL AND INPUT ERROR --
+#: REVIEW-4's actual fault class, typically 5-15% of value -- and NOT scenario
+#: risk, which the pre-registered growth views carry; bear and bull values
+#: print as information.
+#:
+#: The two earlier arithmetics (fv_base x 0.80/0.70/0.60, E32; the bear value x
+#: the same, E28) were TAKEN OUT 2026-12-23: the review's anchoring guard still
+#: called the oldest and looked for a buy line nobody had, 18.96 for GNTX where
+#: the page said 20.31. The rows struck under them keep their `mbp_basis`.
+MBP_TIER_CUSHION_E90: dict[int, float] = {1: 0.85, 2: 0.75, 3: 0.65}
+
+#: E32's marker. Appended rather than substituted, so a reader who knows
+#: the old sentence still finds it and cannot miss what is now beside it.
+MBP_SUPERSEDED_MARK = "[SUPERSEDED DEFINITION, E32]"
+
+#: Which definition an mbp was struck under. E32 supersedes the first AS A
+#: DEFINITION and keeps it as a VALUE, because three stored figures carry
+#: it. Defined here rather than in `config` because `config` imports this
+#: module and not the other way round; one spelling, one place.
+MBP_DEF_SUPERSEDED = "fv_base_x_tier"
+MBP_DEF_E28 = "e28_bear_case"
+#: E90 (2026-08-30): the live definition -- base-case value x tier cushion.
+MBP_DEF_E90 = "e90_base_cushion"
+VALID_MBP_DEFINITIONS = (MBP_DEF_SUPERSEDED, MBP_DEF_E28, MBP_DEF_E90)
+
+#: price <= mbp * this factor (and above mbp) => APPROACHING MBP.
+APPROACHING_MBP_FACTOR = 1.05
+
+#: A close strictly older than this many TRADING days blocks the ticker.
+#:
+#: FRAMEWORK-EDITS C3, DECIDED 2026-08-26 -- ruled by the owner after
+#: REVIEW-4; the trading days are sessions on the EXCHANGE CALENDAR where
+#: the caller supplies one (E47; the screener does, `vss/calendars.py`). This
+#: was three CALENDAR days and the comment here defended the choice. The
+#: defence was wrong in the one direction that costs money: measured in
+#: calendar days, EVERY held name is blocked -- no stop check, no verdict --
+#: on the first trading day after any holiday of two days or more. Measured
+#: by REVIEW-4 report A 4.2: the Tuesday after US Memorial Day 4 days, the
+#: Tuesday after Easter 5, the Monday after Midsommar 4. The day after a
+#: long weekend is precisely the day the stop check should run.
+#:
+#: THE LIMIT IS UNCHANGED AT 3. On an ordinary week a trading day and a
+#: calendar day coincide from Monday to Thursday, so this is the same
+#: tightness the gate has always had -- what changed is that a market
+#: holiday no longer counts against the feed.
+MAX_CLOSE_AGE_TRADING_DAYS = 3
+
+
+#: THE LIMIT FOR A NAME CARRYING A LEVEL (owner, 2026-09-19): a HELD name,
+#: or one with an MBP (no stop level since E162), is BLOCKED when its newest close is more
+#: than ONE trading day old; every other name keeps
+#: MAX_CLOSE_AGE_TRADING_DAYS. A block is visible, a stale close is not.
+#: The block names the last known close, its date and age, and says in
+#: words that the level was NOT CHECKED. The exchange's closed days are not
+#: counted (vss/calendars.py).
+#:
+#: A DRY RUN REFUSES on the same judgement -- exits with an error and prints
+#: no report when any name carrying a level is blocked by it. Why, and the
+#: case that found it:
+#: THE DRY-RUN LIMIT (owner, 2026-09-19): a dry run REFUSES -- exits with an
+#: error and prints no report -- when any name's newest settled close is
+#: more than this many trading days old. A dry run is how a trigger is
+#: checked by hand, and a trigger check on a stale close is the one failure
+#: that loses money silently: a name crosses its MBP or stop and nothing
+#: fires. Found on 2026-09-19: yfinance had no 2026-09-17 row and a NaN
+#: close on 2026-09-18 for SAP.DE and LIAB.ST (a HELD name), so both were
+#: served their 2026-09-16 close as "live" and passed the 3-session gate.
+#: The nightly run keeps MAX_CLOSE_AGE_TRADING_DAYS and blocks per name.
+MAX_CLOSE_AGE_TRADING_DAYS_LEVEL = 1
+
+
+def carries_level(status: str | None, mbp: float | None) -> bool:
+    """HELD, or an MBP to compare a close with (E162: no price stop)."""
+    return status == "HELD" or mbp is not None
+
+
+def unchecked_levels(status: str | None, mbp: float | None) -> str:
+    """The words a stale block carries for a name with a level."""
+    parts = []
+    if mbp is not None:
+        parts.append(f"MBP {mbp:,.2f}")
+    if not parts:
+        parts.append("the HELD checks")
+    return ("LEVEL NOT CHECKED: " + " and ".join(parts)
+            + " -- tonight's close was not compared with it")
+
+#: The CALENDAR-day limit on a PRICED FIGURE in a manual file (a market
+#: capitalisation or enterprise value, which is struck on a date rather than
+#: filed for a window). Left in calendar days deliberately: a priced figure
+#: is not a feed, and nothing about it improves for being counted in
+#: sessions. `manual.section5_gate` is its only consumer.
+MAX_CLOSE_AGE_DAYS = 3
+
+#: DROPPED is a RECORD, not a stage: a name rejected at some phase and
+#: kept so it is not screened again from scratch, and so the reason
+#: survives in notes. It collects no verdicts -- there is no position to
+#: exit and no entry to prepare for, so the pre-entry stop flag and the
+#: MBP checks would both be answering questions nobody is asking.
+#: WATCH was split into two by FRAMEWORK-EDITS E27 (2026-08-25), because
+#: the one word carried two states whose RE-ENTRY RULES ARE OPPOSITE:
+#:
+#:   WATCH-PRICED  the name passed section 5 and is merely too expensive.
+#:                 Section 5.3 applies as written -- a limit-alert price,
+#:                 armed, computed from MBP. Price is the correct trigger
+#:                 because price is the only thing standing between the
+#:                 analysis and the purchase.
+#:   WATCH-GATED   the name failed a gate in section 3 and the failure was
+#:                 NOT about price. Re-entry requires a named information
+#:                 event, NEVER a price level, because the price was not
+#:                 what disqualified it.
+#:
+#: The bare "WATCH" is GONE rather than aliased. A file that still carries
+#: it has not yet said which state the name is in, and that is a question
+#: only a person can answer -- so the validator refuses it and says so.
+#: INTAKE (E111, 2026-09-04): READ, NOT WATCHED. A name whose figures have
+#: been built into a store and whose growth view may be registered, so
+#: E108's floor and E106 clause 4 can run for it -- and which carries NO
+#: entry stamp of any kind.
+#:
+#: **THE GROUND IS E12's OWN.** E12 freezes Gate 1 because a PIPELINE name
+#: is review work with a DATED STARTING POINT. A name somebody has only read
+#: the figures of has no such starting point and must not acquire one by
+#: accident -- but its growth view has to live where a machine can read it
+#: (E109 put that on the watchlist entry), and before this the only way to
+#: get an entry was to start the clock. PROMOTION TO PIPELINE IS WHAT STAMPS
+#: E12's ENTRY, and that promotion is the owner's act.
+VALID_STATUSES = ("HELD", "WATCH-PRICED", "WATCH-GATED", "PIPELINE",
+                  "INTAKE", "DROPPED")
+
+#: What an INTAKE entry may NOT carry, because each is an ENTRY FACT and an
+#: intake is not an entry. `tier` is on the list and that is what removes
+#: the MBP: `compute_mbp` is fv_base x the tier cushion, so a name with
+#: no tier has no maximum buy price to be measured against.
+INTAKE_REFUSED_KEYS = ("dd_at_entry", "peak_date", "stop_price", "tier",
+                       "mbp_basis")
+
+#: The two halves of the old WATCH, for code that means "waiting, not held".
+#: Derived nowhere else: anything testing for a waiting name uses this.
+WATCH_STATUSES = ("WATCH-PRICED", "WATCH-GATED")
+
+#: What the validator says when it meets the retired spelling. Not an
+#: auto-migration: E27 requires the reason to be stated on the row.
+RETIRED_STATUSES = {
+    "WATCH": (
+        "WATCH was split by FRAMEWORK-EDITS E27 (2026-08-25). Use "
+        "WATCH-PRICED if the name passed section 5 and is only too "
+        "expensive (section 5.3 applies: a limit alert computed from MBP), "
+        "or WATCH-GATED if it failed a section 3 gate on something other "
+        "than price (re-entry on a named information event, never a price "
+        "level). State the reason on the row."
+    ),
+}
+VALID_TIERS = (1, 2, 3)
+
+
+# --- Value objects ---------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Verdict:
+    """One evaluated check. ``code`` is stable, ``label`` is for humans."""
+
+    code: str
+    label: str
+    detail: str = ""
+
+    def __str__(self) -> str:  # pragma: no cover - trivial
+        return f"{self.label} ({self.detail})" if self.detail else self.label
+
+
+@dataclass(frozen=True)
+class Blocker:
+    """A reason a ticker may not receive any verdict at all."""
+
+    code: str
+    reason: str
+
+    def __str__(self) -> str:  # pragma: no cover - trivial
+        return self.reason
+
+
+@dataclass(frozen=True)
+class TickerAssessment:
+    ticker: str
+    blockers: tuple[Blocker, ...] = ()
+    verdicts: tuple[Verdict, ...] = ()
+    mbp: float | None = None
+    #: E32: this `mbp` was struck under the superseded `fv_base x tier`
+    #: definition. True whenever an mbp exists and nothing says it came
+    #: from E28's engine -- absence of a record is not evidence of one.
+    mbp_superseded: bool = False
+
+    @property
+    def blocked(self) -> bool:
+        return bool(self.blockers)
+
+    @property
+    def actionable(self) -> bool:
+        """True when this ticker belongs in the ACTIONS section."""
+        if self.blocked:
+            return False
+        return any(v.code not in (NO_ACTION, DROPPED, INTAKE)
+                   for v in self.verdicts)
+
+
+# Verdict codes
+AT_BELOW_MBP = "AT_BELOW_MBP"
+APPROACHING_MBP = "APPROACHING_MBP"
+DROPPED = "DROPPED"
+#: E111: the verdict an INTAKE name collects, which is none of the others.
+INTAKE = "INTAKE"
+DATA_MISSING = "DATA_MISSING"
+NO_ACTION = "NO_ACTION"
+
+# Blocker codes
+NO_DATA = "NO_DATA"
+STALE_DATA = "STALE_DATA"
+NO_STOP = "NO_STOP"
+#: E122(d): the vendor restated a close ACROSS a level this name carries.
+#: The held close stands, the name collects no verdict, and the owner rules.
+PRICE_CORRECTION = "PRICE_CORRECTION"
+#: E121(e), amended 2026-09-20: the vendor printed a close on a day this
+#: name's DERIVED calendar calls closed, so the suffix is mapped to the
+#: wrong exchange and the session count may UNDER-state staleness.
+CALENDAR_MISMATCH = "CALENDAR_MISMATCH"
+#: The bull case a holding must carry is enforced where a name BECOMES
+#: held -- `config.load_watchlist` refuses status HELD without `fv_bull`
+#: (owner, 2026-09-20). NOT a blocker: a blocker suppresses every verdict,
+#: and silencing a holding's STOP to enforce a bull would be the failure
+#: the gate exists to prevent.
+CATALYST_UNRESOLVED = "CATALYST_UNRESOLVED"
+
+
+# --- MBP ------------------------------------------------------------------
+
+
+def compute_mbp(base_value: float | None, tier: int | None) -> float | None:
+    """E90's MBP: the BASE-case value x the tier cushion, rounded to 2dp.
+
+    ``base_value`` is the fair value the linked run record replays to --
+    the record struck at its pre-registered g_base -- and the cushion is
+    E90's (0.85 / 0.75 / 0.65) applied to THAT. The cushion covers model
+    and input error, not scenario risk; bear and bull stay printed as
+    information, not the buy line. None when either input is absent --
+    never a guessed cushion, never a defaulted value.
+    """
+    if base_value is None or tier is None:
+        return None
+    cushion = MBP_TIER_CUSHION_E90.get(tier)
+    if cushion is None:
+        return None
+    return round(float(base_value) * cushion, 2)
+
+
+def no_data_blocker(last_close: float | None, fetch_error: str | None) -> Blocker | None:
+    """A ticker with no usable price data can never be evaluated."""
+    if fetch_error and last_close is None:
+        return Blocker(NO_DATA, f"fetch failed and no cached data: {fetch_error}")
+    if last_close is None:
+        return Blocker(NO_DATA, "no price data available")
+    return None
+
+
+def trading_days_between(
+    start: date,
+    end: date,
+    *,
+    holidays: frozenset[date] | set[date] = frozenset(),
+) -> int:
+    """Sessions from the day AFTER ``start`` through ``end`` inclusive.
+
+    A TRADING day here is a weekday that is not in ``holidays``. NO CALENDAR
+    IS BUILT IN, and that is deliberate: this module does no I/O and the
+    universe spans seventeen exchanges whose holidays do not coincide. The
+    exchange's closed days are the CALLER'S to supply, and with the default
+    empty set this is Monday-to-Friday counting.
+
+    WHO SUPPLIES THEM (E47, 2026-08-26): the screener does, from
+    `vss/calendars.py` -- the universe row's market mapped to an exchange
+    calendar -- for both the fetch-time STALE status and filter 1's gate.
+    `vss run` still passes nothing: a watchlist entry carries no market, and
+    a calendar guessed from a ticker suffix would be a guess.
+
+    What the default costs, measured (SCREENER-REVIEW-3 Part 10): a weekday
+    the exchange was shut still counts against the feed, so Christmas Eve to
+    Boxing Day -- three closed weekdays on seven of eleven markets --
+    collapsed a 3-session gate to ONE real session and removed a whole
+    market on value the first morning after; Easter and New Year collapsed
+    it to two on every European exchange. Still a smaller error, and in the
+    safer direction, than the calendar-day rule this replaced -- which
+    blocked on every ordinary two-day holiday (C3).
+
+    Returns 0 when ``end`` is not after ``start``.
+    """
+    if end <= start:
+        return 0
+    sessions = 0
+    day = start + timedelta(days=1)
+    while day <= end:
+        if day.weekday() < 5 and day not in holidays:
+            sessions += 1
+        day += timedelta(days=1)
+    return sessions
+
+
+def stale_close_blocker(
+    last_close_date: date | None,
+    as_of: date,
+    max_age_trading_days: int = MAX_CLOSE_AGE_TRADING_DAYS,
+    holidays: frozenset[date] | set[date] = frozenset(),
+    *,
+    last_close: float | None = None,
+    level_note: str | None = None,
+) -> Blocker | None:
+    """BLOCK when the newest close is older than ``max_age_trading_days``.
+
+    ``last_close`` and ``level_note``, when given, go into the reason, so a
+    blocked night still says where the name stood and what went unchecked.
+
+    TRADING days, not calendar days (C3) -- see MAX_CLOSE_AGE_TRADING_DAYS.
+
+    A CACHED row is measured the same way and that is right: when the fetch
+    failed and the report fell back to the cache, the age of the cache IS
+    the age of the newest close the tool has, and a cache that has stopped
+    moving should block.
+    """
+    if last_close_date is None:
+        return Blocker(STALE_DATA, "no close date available")
+    age = trading_days_between(last_close_date, as_of, holidays=holidays)
+    if age > max_age_trading_days:
+        close = f" at {last_close:,.2f}" if last_close is not None else ""
+        reason = (f"newest close{close} {last_close_date.isoformat()} is {age} "
+                  f"trading days old (limit {max_age_trading_days})")
+        if level_note:
+            reason += f". {level_note}"
+        return Blocker(STALE_DATA, reason)
+    return None
+
+
+def catalyst_blocker(
+    catalyst_date: date | None,
+    catalyst_resolved: date | None,
+    as_of: date,
+    catalyst_event: str | None = None,
+) -> Blocker | None:
+    """BLOCK when a catalyst date has passed and it has not been resolved.
+
+    Resolution is the structured ``catalyst_resolved`` date -- the day the
+    outcome was actually ingested. This rule NEVER reads ``notes``: a prose
+    prefix match let any free text satisfy the gate, including text saying
+    the outcome was *not* ingested. Notes keep their prose "outcome:" lines
+    as a human record, but they carry no machine meaning.
+
+    A ticker with no catalyst_date is never blocked by this rule.
+    A catalyst dated today has not yet passed.
+    """
+    if catalyst_date is None:
+        return None
+    if catalyst_date >= as_of:
+        return None
+    if catalyst_resolved is not None:
+        return None
+    event = f" ({catalyst_event})" if catalyst_event else ""
+    return Blocker(
+        CATALYST_UNRESOLVED,
+        f"catalyst {catalyst_date.isoformat()}{event} has passed and "
+        f"catalyst_resolved is not set",
+    )
+
+
+def missing_stop_blocker(status: str | None, stop_price: float | None,
+                         stop_none: bool = False) -> Blocker | None:
+    """E162: a HELD name whose `stop_price` is EMPTY is blocked.
+
+    There is no price stop any more, but "no stop" must be WRITTEN
+    (`stop_price: none  # E162`) so a decision and a forgotten field never
+    look alike. Only HELD: a waiting name has no position to exit.
+    """
+    if status != "HELD" or stop_price is not None or stop_none:
+        return None
+    return Blocker(NO_STOP, "stop_price is empty -- write `stop_price: none` "
+                            "(no price stop, E162) or a level")
+
+
+def collect_blockers(
+    *,
+    status: str | None,
+    last_close: float | None,
+    last_close_date: date | None,
+    catalyst_date: date | None,
+    catalyst_resolved: date | None,
+    catalyst_event: str | None,
+    as_of: date,
+    fetch_error: str | None = None,
+    mbp: float | None = None,
+    holidays: frozenset[date] | None = frozenset(),
+    pending_correction: str | None = None,
+    calendar_mismatch: str | None = None,
+    stop_price: float | None = None,
+    stop_none: bool = False,
+) -> tuple[Blocker, ...]:
+    """Every blocker that applies. Blockers always fire, independently."""
+    no_data = no_data_blocker(last_close, fetch_error)
+    # With no price series at all there is nothing to be stale about; the
+    # no-data blocker already says so. Every other blocker still fires.
+    # A name carrying a level is held to ONE session (owner, 2026-09-19).
+    # ``holidays`` is the exchange's closed weekdays over the window (owner,
+    # 2026-09-19: no block when the exchange had no session); None means no
+    # calendar could answer, and the naive count is used AND NAMED.
+    level = carries_level(status, mbp)
+    notes = []
+    if holidays is None:
+        notes.append("no exchange calendar for this name: counted Monday to Friday")
+    if level:
+        notes.append(unchecked_levels(status, mbp))
+    stale = None if no_data else stale_close_blocker(
+        last_close_date, as_of,
+        MAX_CLOSE_AGE_TRADING_DAYS_LEVEL if level else MAX_CLOSE_AGE_TRADING_DAYS,
+        holidays=holidays or frozenset(),
+        last_close=last_close,
+        level_note=". ".join(notes) or None)
+    found = [
+        no_data,
+        stale,
+        # E122(d): a correction that moves a close across a level does not
+        # apply silently -- it blocks and asks.
+        Blocker(PRICE_CORRECTION, pending_correction) if pending_correction else None,
+        # E121(e): compliance BY DETECTION. A wrong mapping is loud within
+        # one trading day of the name being live.
+        Blocker(CALENDAR_MISMATCH, calendar_mismatch) if calendar_mismatch else None,
+        catalyst_blocker(catalyst_date, catalyst_resolved, as_of, catalyst_event),
+        missing_stop_blocker(status, stop_price, stop_none),
+    ]
+    return tuple(b for b in found if b is not None)
+
+
+# --- Verdicts (SCOPE 5) ----------------------------------------------------
+
+
+#: E100 (2026-09-01): the mark on a crossing the DEFINITION caused.
+#:
+#: A name is at or below its MBP tonight and was NOT at last night's MBP --
+#: and tonight's close is still strictly ABOVE the MBP the previous run
+#: recorded. The price did not reach the old line; THE LINE CAME TO THE
+#: PRICE. E100 marks it and arms nothing on it.
+#:
+#: THE SEQUENCE THAT PROMPTED THE RULING. On 2026-08-30 CTSH's MBP rose 43%
+#: on two same-day rule changes while the price did not move, four days
+#: after a measurement expressly recommended no change -- and that produced
+#: this framework's only BUY signal. E28 makes `g` pre-registered before the
+#: solve for exactly this reason; the cushion is the same lever and had none
+#: of the discipline.
+MBP_DEFINITION_MARK = ("[DEFINITION-CAUSED CROSSING, E100 -- the MBP moved, "
+                       "not the price; no alert is armed]")
+
+DEFINITION_CROSSING = "MBP_DEFINITION_CROSSING"
+
+
+def crossing_is_definition_caused(last_close: float | None,
+                                  mbp: float | None,
+                                  previous_mbp: float | None) -> bool:
+    """E100 clause 3, as a TEST rather than a judgement.
+
+    True when the name is at or below its MBP tonight and would NOT have
+    been at the MBP the previous run recorded. Both figures are already in
+    `run_metrics`, so this needs no new input and nobody has to remember
+    anything.
+
+    False where there is no previous MBP to compare against: a first run
+    cannot tell a definition change from a price move, and asserting one
+    would be inventing the answer. False also where the MBP did not move --
+    then the price did it, which is a real crossing.
+    """
+    if last_close is None or mbp is None or previous_mbp is None:
+        return False
+    if last_close > mbp:
+        return False                 # not a crossing at all tonight
+    return last_close > previous_mbp
+
+
+def mbp_verdict(last_close: float | None, mbp: float | None,
+                superseded: bool = False,
+                series_finding: str | None = None,
+                previous_mbp: float | None = None) -> Verdict | None:
+    """AT/BELOW MBP or APPROACHING MBP -- mutually exclusive.
+
+    AT/BELOW wins at and under the MBP; APPROACHING covers the band
+    strictly above MBP up to mbp * 1.05 inclusive. Both boundaries are
+    inclusive: exactly at MBP is AT/BELOW, exactly at mbp*1.05 is
+    APPROACHING.
+
+    E32: where the mbp was struck under the SUPERSEDED definition, every
+    sentence that names the number says so. The mark is APPENDED, not
+    substituted -- the arithmetic is unchanged and the old sentence is
+    still the true description of it; what is added is that the
+    definition behind it no longer governs.
+    """
+    if last_close is None:
+        return None
+    if mbp is None:
+        return Verdict(
+            DATA_MISSING, "DATA MISSING", "MBP checks: mbp requires fv_base and tier"
+        )
+    if series_finding:
+        # K4: the close being compared may be the phantom bar itself.
+        return Verdict(
+            DATA_MISSING, "DATA MISSING",
+            f"MBP checks: the price series cannot be measured (K4) -- "
+            f"{series_finding}",
+        )
+    mark = f" {MBP_SUPERSEDED_MARK}" if superseded else ""
+    if last_close <= mbp:
+        # E100: is this the price reaching the line, or the line reaching
+        # the price? The report already knew the MBP's derivation and had
+        # never asked.
+        if crossing_is_definition_caused(last_close, mbp, previous_mbp):
+            return Verdict(
+                DEFINITION_CROSSING, "AT/BELOW MBP — DEFINITION-CAUSED",
+                f"close {last_close:.2f} <= mbp {mbp:.2f}{mark}, but the "
+                f"previous run's mbp was {previous_mbp:.2f} and this close "
+                f"is ABOVE it: the crossing is the DENOMINATOR moving. "
+                f"{MBP_DEFINITION_MARK}"
+            )
+        return Verdict(
+            AT_BELOW_MBP, "AT/BELOW MBP",
+            f"close {last_close:.2f} <= mbp {mbp:.2f}{mark}"
+        )
+    if last_close <= mbp * APPROACHING_MBP_FACTOR:
+        return Verdict(
+            APPROACHING_MBP,
+            "APPROACHING MBP",
+            f"close {last_close:.2f} within 5% of mbp {mbp:.2f}{mark}",
+        )
+    return None
+
+
+
+
+def collect_verdicts(
+    *,
+    status: str | None,
+    last_close: float | None,
+    drawdown: float | None,
+    mbp: float | None,
+    mbp_superseded: bool = False,
+    previous_mbp: float | None = None,
+    series_finding: str | None = None,
+) -> tuple[Verdict, ...]:
+    """Every verdict that applies, in stable reporting order.
+
+    Verdicts are COLLECTED, not first-match-wins. E162: there is no price
+    stop any more (attempts #10, #18), so no stop verdict and no
+    pre-entry stop flag.
+
+    E161: Gate 1's 15-50% band is no longer a verdict (attempts #12, #21);
+    the drawdown stays on the row as a field.
+    """
+    # A dropped name is out of the funnel. Running the entry checks over
+    # it would report a missing stop "required before entry" for a name
+    # nobody will enter, and a distance to an MBP that was never
+    # computed. It keeps its row and its reason; it collects no verdicts.
+    if status == "DROPPED":
+        return (Verdict(DROPPED, "DROPPED",
+                        "rejected and kept as a record -- no checks run"),)
+
+    # E111: an INTAKE name has been READ and is not WATCHED. There is no
+    # position to exit, no entry to prepare for and no MBP to be measured
+    # against, so every check below would be answering a question nobody is
+    # asking -- exactly the argument DROPPED rests on, for the opposite
+    # reason. What it DOES carry is a store, and where the owner has
+    # registered one, a growth view: enough for E108's floor and E106
+    # clause 4 to run without the name acquiring a dated starting point.
+    if status == "INTAKE":
+        return (Verdict(INTAKE, "INTAKE",
+                        "read, not watched -- no entry stamp, no MBP and no "
+                        "stop, and no checks run. Promotion to PIPELINE is "
+                        "what starts E12's clock, and it is the owner's act"),)
+
+    found = [
+        mbp_verdict(last_close, mbp, mbp_superseded, series_finding,
+                    previous_mbp=previous_mbp),
+    ]
+    verdicts = [v for v in found if v is not None]
+    if not verdicts:
+        return (Verdict(NO_ACTION, "NO ACTION"),)
+    return tuple(verdicts)
+
+
+# --- Composition -----------------------------------------------------------
+
+
+def assess(
+    *,
+    ticker: str,
+    status: str | None,
+    last_close: float | None,
+    last_close_date: date | None,
+    drawdown: float | None,
+    fv_base: float | None,
+    tier: int | None,
+    catalyst_date: date | None,
+    catalyst_resolved: date | None,
+    catalyst_event: str | None,
+    as_of: date,
+    fetch_error: str | None = None,
+    bear_value: float | None = None,
+    series_finding: str | None = None,
+    #: E100: the MBP the previous FULL run recorded for this name. Where a
+    #: close sits at or below tonight's MBP and ABOVE that one, the crossing
+    #: is the definition moving and not the price, and it arms nothing.
+    previous_mbp: float | None = None,
+    #: The exchange's closed weekdays between the newest close and ``as_of``
+    #: (vss/calendars.py), or None when no calendar could answer.
+    holidays: frozenset[date] | None = frozenset(),
+    #: E122(d): a refused price correction waiting on the owner, in words.
+    pending_correction: str | None = None,
+    #: E121(e): a session the derived calendar denies, in words.
+    calendar_mismatch: str | None = None,
+    #: E162: the entry's stop field -- a level, or `none` by decision
+    #: (stop_none). Read only to tell a decision from an empty field.
+    stop_price: float | None = None,
+    stop_none: bool = False,
+) -> TickerAssessment:
+    """Full assessment for one ticker.
+
+    A blocked ticker carries its blocker reasons and NO verdicts, ever.
+
+    K4: `series_finding` is `series_sanity.check`'s detail for the price
+    series, or None. It is NOT a blocker -- the run still prices the name
+    and still reports it -- but every check that compares the close with
+    a level (stop, MBP, dislocation band) returns DATA MISSING with the
+    finding in it, so a phantom halving can never print STOP BREACHED.
+    """
+    # E90 (2026-08-30): MBP = the record-backed BASE-case value x the tier
+    # cushion. ``bear_value`` no longer enters the buy line -- it stays on
+    # the row as information. ``fv_base`` here is None unless a complete
+    # record replays to it (item 9), so an E90 figure is record-backed by
+    # construction and carries no mark; E28's bear arithmetic and the
+    # marked `fv_base x old multiplier` fallback are retired together
+    # (E32's mark remains on the stored-basis rows it always marked).
+    del bear_value          # E90: information on the row, not an input here
+    mbp = compute_mbp(fv_base, tier)
+    superseded = False
+    blockers = collect_blockers(
+        status=status,
+        last_close=last_close,
+        last_close_date=last_close_date,
+        catalyst_date=catalyst_date,
+        catalyst_resolved=catalyst_resolved,
+        catalyst_event=catalyst_event,
+        as_of=as_of,
+        fetch_error=fetch_error,
+        mbp=mbp,
+        holidays=holidays,
+        pending_correction=pending_correction,
+        calendar_mismatch=calendar_mismatch,
+        stop_price=stop_price,
+        stop_none=stop_none,
+    )
+    if blockers:
+        return TickerAssessment(ticker=ticker, blockers=blockers, verdicts=(),
+                                mbp=mbp, mbp_superseded=superseded)
+    verdicts = collect_verdicts(
+        status=status,
+        last_close=last_close,
+        drawdown=drawdown,
+        mbp=mbp,
+        mbp_superseded=superseded,
+        previous_mbp=previous_mbp,
+        series_finding=series_finding,
+    )
+    return TickerAssessment(ticker=ticker, blockers=(), verdicts=verdicts,
+                            mbp=mbp, mbp_superseded=superseded)
+
+
+# =========================================================================
+# FRAMEWORK 4.2 -- HARD KILLS (any one invalidates)
+#
+# Pure functions over an ordered sequence of Quarter records, OLDEST FIRST.
+# Each returns a KillResult with one of three states. There is no fourth
+# state and no silent skip: a rule that lacks its inputs says so and names
+# the field it needs.
+#
+# These evaluate; they never decide materiality and never recommend an
+# action. A trip means "verify against the source", nothing more.
+# =========================================================================
+
+TRIP = "TRIP"
+NO_TRIP = "NO_TRIP"
+CANNOT_EVALUATE = "CANNOT_EVALUATE"
+
+
+#: THE UNIT CONTRACT. A ratio is stored as a FRACTION, never a percentage:
+#: an operating margin of 6.6 per cent is 0.066. Every layer obeys it --
+#: the extractor converts a quoted percentage, the watchlist loader
+#: rejects anything outside these bands, and the rules below assume it
+#: (4.2.2 multiplies by 10,000 for basis points). See SPEC.md section 2,
+#: "Quarter figure units".
+#:
+#: The bands are arithmetic, not taste. Operating income above revenue is
+#: not a thing, so a margin cannot exceed 1.0 -- but a pre-revenue name
+#: can lose many times its revenue, so the floor is generous. Revenue
+#: cannot fall by more than 100%; growth above 100% is possible but rare
+#: enough that saying so in a fraction is worth the one-line error.
+FRACTION_BANDS: dict[str, tuple[float, float]] = {
+    "op_margin": (-10.0, 1.0),
+    "revenue_yoy": (-1.0, 1.0),
+    "revenue_yoy_organic": (-1.0, 1.0),
+    "covenant_headroom": (-1.0, 1.0),
+}
+
+#: Money fields whose magnitude is stable quarter to quarter, and the
+#: factor between two of them that can only be a UNIT MIX rather than a
+#: business event. XBRL states whole units (11,279,000,000) where a press
+#: release states millions (11,279); a history holding both is out by
+#: 1,000,000 and every other check passes, because each row is internally
+#: consistent.
+#:
+#: Only these three fields. op_income and class_c_impact are excluded on
+#: purpose: they cross zero and can genuinely swing by orders of
+#: magnitude, so a jump there is not evidence of anything.
+SCALE_STABLE_FIELDS = ("revenue", "receivables", "inventory")
+SCALE_JUMP_FACTOR = 1_000.0
+
+#: E79 (2026-08-30): op_income / revenue must agree with op_margin AT THE
+#: PRECISION THE ISSUER PRINTED, read from the entered margin's decimals --
+#: 0.68 is a whole percent, 0.297 a tenth -- floored at the first value
+#: (a margin typed 0.7 for a printed 70% is still a whole percent) and
+#: capped at the second (a margin printed to a hundredth of a percent is
+#: compared at a tenth: looser by at most 0.05pp, never tighter). Both
+#: figures are rounded to that many decimals and must be equal. This
+#: still catches a quarter assembled from two measures -- an adjusted
+#: margin beside a reported operating income -- and no longer fires on
+#: the issuer's own rounding (RMV.L: 67.71% printed as 68%).
+MARGIN_PRECISION_DECIMALS = (2, 3)
+
+#: E79's floor: the band is never TIGHTER than the 0.1pp the check applied
+#: before the ruling. Half a unit of a margin printed to a tenth would be
+#: 0.05pp, and the components that margin was struck from are printed
+#: rounded too (SYNSAM.ST 2026-Q1: 10.33% against a printed 10.4%), so a
+#: band that narrow fires on the issuer's rounding again -- the thing E79
+#: exists to stop. Whole-percent margins get half a unit, 0.5pp.
+MARGIN_TOLERANCE_FLOOR = 0.001
+
+GUIDANCE_CUT_LIMIT = 2
+GUIDANCE_CUT_WINDOW = 4
+
+EPS_MISS_LIMIT = 3
+EPS_MISS_WINDOW = 8
+
+#: NOT from FRAMEWORK 4.2, which says only "covenant proximity" without a
+#: number. This is a chosen default; change it deliberately.
+COVENANT_HEADROOM_MIN = 0.10
+
+
+EXEC_DEPARTURE_WINDOW_DAYS = 365
+
+#: A YoY comparison needs the same quarter one year earlier.
+QUARTERS_PER_YEAR = 4
+
+#: How often a ticker reports. FRAMEWORK 4.2 states its windows in quarters
+#: ("trailing 8 quarters", "2+ consecutive quarters") because US names
+#: report quarterly. A half-yearly reporter (Unilever, most of Europe)
+#: publishes half as many observations over the same span, so every window
+#: is converted by TIME, not by count: a trailing 8 quarters is a trailing
+#: 4 half-years, a YoY comparison looks back 2 periods instead of 4, and
+#: "2+ consecutive quarters" is the same six months, which is ONE half-year.
+#: That last conversion makes the run-length rules fire on a single
+#: half-year observation; it is the literal span, stated here so it can be
+#: overruled deliberately rather than discovered. See periods_for().
+VALID_REPORTING_FREQUENCIES = ("quarterly", "half_yearly")
+DEFAULT_REPORTING_FREQUENCY = "quarterly"
+PERIODS_PER_YEAR: dict[str, int] = {"quarterly": 4, "half_yearly": 2}
+
+#: Period labels and the months each covers. A quarterly ticker stores
+#: YYYY-Qn; a half_yearly ticker stores YYYY-H1, YYYY-H2 or YYYY-FY. The
+#: spans are what the OVERLAP GUARD compares: no two loaded periods of one
+#: ticker may cover the same month. FY contains both halves and all four
+#: quarters; H1 contains Q1 and Q2; H2 contains Q3 and Q4.
+PERIOD_SPANS: dict[str, tuple[int, int]] = {
+    "Q1": (1, 3), "Q2": (4, 6), "Q3": (7, 9), "Q4": (10, 12),
+    "H1": (1, 6), "H2": (7, 12), "FY": (1, 12),
+}
+#: Which label kinds each reporting frequency stores.
+PERIOD_KINDS_BY_FREQUENCY: dict[str, tuple[str, ...]] = {
+    "quarterly": ("Q1", "Q2", "Q3", "Q4"),
+    "half_yearly": ("H1", "H2", "FY"),
+}
+
+
+def periods_for(quarters: int, ppy: int) -> int:
+    """A window stated in quarters, expressed in this frequency's periods.
+
+    Converted by time and rounded UP, never below one: 8 quarters are 4
+    half-years, 4 quarters are 2, 3 quarters are 2 (18 months does not fit
+    in one half-year), 2 quarters are 1. Identity for a quarterly name.
+    """
+    return max(1, -(-quarters * ppy // QUARTERS_PER_YEAR))
+
+
+def period_unit(ppy: int) -> str:
+    """The word for one period at this frequency, for rule names and details."""
+    return "quarters" if ppy == QUARTERS_PER_YEAR else "half-years"
+
+
+def period_parts(label: str | None) -> tuple[int, str] | None:
+    """(year, kind) for a well-formed label, else None. Pure string work."""
+    if not label or not isinstance(label, str):
+        return None
+    text = label.strip()
+    if len(text) != 7 or text[4] != "-" or not text[:4].isdigit():
+        return None
+    kind = text[5:]
+    if kind not in PERIOD_SPANS:
+        return None
+    return int(text[:4]), kind
+
+
+def period_span(label: str) -> tuple[int, int, int]:
+    """(year, first_month, last_month) covered by a label. Raises on junk."""
+    parts = period_parts(label)
+    if parts is None:
+        raise ValueError(f"malformed period label {label!r}")
+    year, kind = parts
+    start, end = PERIOD_SPANS[kind]
+    return year, start, end
+
+
+def period_months(label: str) -> int:
+    """Resolution: 3 for a quarter, 6 for a half-year, 12 for a full year."""
+    _, start, end = period_span(label)
+    return end - start + 1
+
+
+def period_sort_key(label: str) -> tuple[int, int, int]:
+    """Chronological order: by year, then first month, then length."""
+    return period_span(label)
+
+
+def periods_overlap(a: str, b: str) -> bool:
+    """True when the two labels cover at least one common month."""
+    ya, sa, ea = period_span(a)
+    yb, sb, eb = period_span(b)
+    return ya == yb and sa <= eb and sb <= ea
+
+
+def period_kind_allowed(label: str, frequency: str) -> bool:
+    parts = period_parts(label)
+    return parts is not None and parts[1] in PERIOD_KINDS_BY_FREQUENCY.get(frequency, ())
+
+
+def overlap_problem(labels: Sequence[str]) -> str | None:
+    """The first overlapping pair in a history, described, or None.
+
+    The guard's rule: two periods of one ticker never share a month. Where
+    they do, the FINEST resolution stays and the coarser goes -- the
+    message says which to remove. Equal resolution overlapping is only
+    possible for identical labels, which the duplicate check already
+    catches, so the message always has a coarse side to name.
+    """
+    for i, a in enumerate(labels):
+        for b in labels[i + 1:]:
+            if not periods_overlap(a, b):
+                continue
+            fine, coarse = sorted((a, b), key=period_months)
+            return (
+                f"periods {a} and {b} overlap ({coarse} contains {fine}). The "
+                f"overlap guard keeps the finest resolution and never holds both: "
+                f"remove {coarse}, or remove {fine} if only the coarse figures exist."
+            )
+    return None
+
+
+@dataclass(frozen=True)
+class Admission:
+    """The overlap guard's answer for ONE period offered against a history.
+
+    ``admitted`` False means the period is not proposed and not evaluated.
+    ``displaced`` lists loaded periods the new one supersedes for the
+    EVALUATION only -- a re-read of a loaded period, or a finer period
+    replacing a coarser one. The watchlist is never written; ``reason``
+    tells the owner what to remove before pasting.
+    """
+
+    period: str
+    admitted: bool
+    reason: str
+    displaced: tuple[str, ...] = ()
+
+
+def admit_period(stored: Sequence[str], new: str | None, frequency: str) -> Admission:
+    """Decide whether an extracted period may join a ticker's history.
+
+    Rules, in order:
+      1. A malformed or missing label is not admitted.
+      2. A label of the wrong kind for the ticker's reporting frequency
+         (a quarter on a half_yearly name, a half-year on a quarterly
+         name) is not admitted.
+      3. The same label already loaded: admitted, and it DISPLACES the
+         stored entry for the evaluation -- a re-read is evaluated in
+         place of the stored row, never beside it, or a single guidance
+         cut would be counted twice.
+      4. Overlapping a loaded FINER period: not admitted -- the guard keeps
+         the finest resolution.
+      5. Overlapping loaded COARSER period(s): admitted, displacing them;
+         the reason names what must be removed before pasting.
+      6. No overlap: admitted.
+    """
+    label = (new or "").strip()
+    if period_parts(label) is None:
+        return Admission(label or "PROVISIONAL", False,
+                         f"period {label or 'not stated'} is not a label the schema "
+                         f"knows (YYYY-Qn, YYYY-H1, YYYY-H2 or YYYY-FY)")
+    if not period_kind_allowed(label, frequency):
+        kinds = "/".join(PERIOD_KINDS_BY_FREQUENCY.get(frequency, ()))
+        return Admission(label, False,
+                         f"{label} is a {period_months(label)}-month period; this ticker "
+                         f"reports {frequency}, which stores {kinds} periods only")
+    if label in stored:
+        return Admission(label, True,
+                         f"{label} is already loaded: this re-read is evaluated in "
+                         f"place of the stored entry, not beside it", (label,))
+    finer = [s for s in stored if periods_overlap(s, label)
+             and period_months(s) < period_months(label)]
+    if finer:
+        return Admission(label, False,
+                         f"{label} overlaps loaded {', '.join(finer)}, which is finer; "
+                         f"the overlap guard keeps the finest resolution and never "
+                         f"holds both -- {label} is not proposed")
+    coarser = [s for s in stored if periods_overlap(s, label)]
+    if coarser:
+        return Admission(label, True,
+                         f"{label} is finer than loaded {', '.join(coarser)}; it is "
+                         f"evaluated in their place, and they must be REMOVED from the "
+                         f"watchlist before this entry is pasted -- the guard never "
+                         f"holds both", tuple(coarser))
+    return Admission(label, True, f"{label} overlaps nothing loaded")
+
+VALID_GUIDANCE_ACTIONS = ("raised", "maintained", "cut", "none")
+VALID_BASIS = ("reported", "constant_currency")
+VALID_ACCOUNTING = ("gaap", "non_gaap")
+#: A fiscal Q4 and a calendar Q4 are different three-month windows.
+#: Microsoft's fiscal Q4 2026 ended 30 June 2026; calendar Q4 2026
+#: is October-December. Mixing them inside one ticker breaks ordering.
+VALID_PERIOD_BASIS = ("fiscal", "calendar")
+
+#: Where a quarter's figures came from. Blank means the same as
+#: "release": read from a published report, by a model, and cross-checked
+#: by the margin reconciliation. "xbrl" means the figures came from the
+#: filer's own tagged facts, where us-gaap:OperatingIncomeLoss already
+#: says which line op_income is -- provenance the reconciliation was
+#: standing in for.
+#: "manual" means the owner read the figures out of the report themselves.
+#: It is NOT given xbrl's exemption from the margin reconciliation: a tag
+#: says which line an operating income is, and a pair of human eyes on a
+#: PDF does not, so the check that exists to catch exactly that ambiguity
+#: stays on. See config.unit_problem.
+VALID_SOURCES = ("release", "xbrl", "manual")
+
+
+@dataclass(frozen=True)
+class Quarter:
+    """One reported quarter. Every field is MANUAL -- entered by the owner.
+
+    ``basis`` and ``accounting`` exist so a comparison can refuse to mix
+    constant-currency with reported, or GAAP with non-GAAP, rather than
+    quietly producing a number that means nothing.
+    """
+
+    period: str
+    revenue: float | None = None
+    revenue_yoy: float | None = None
+    #: The issuer's own ORGANIC (or constant-currency) growth rate, as
+    #: disclosed. E30 makes this the basis 4.2.1 reads: reported currency
+    #: movement is not demand loss, and demand is what 4.2.1 measures.
+    #: NOT like-for-like -- PNDORA disclosed organic +2% and LFL 0% in the
+    #: same quarter, and E30 names organic. Where an issuer publishes only
+    #: an LFL figure this stays empty and 4.2.1 falls back to reported,
+    #: saying so.
+    revenue_yoy_organic: float | None = None
+    op_income: float | None = None
+    op_margin: float | None = None
+    eps: float | None = None
+    eps_consensus: float | None = None       # MANUAL ONLY -- never extracted
+    net_debt_ebitda: float | None = None
+    guidance_action: str | None = None
+    receivables: float | None = None
+    inventory: float | None = None
+    class_c_impact: float | None = None
+    covenant_headroom: float | None = None
+    basis: str | None = None
+    accounting: str | None = None
+    period_basis: str | None = None
+    #: release | xbrl | None. See VALID_SOURCES.
+    source: str | None = None
+
+
+@dataclass(frozen=True)
+class ExecChange:
+    role: str          # CEO | CFO | other
+    departed: date
+
+
+@dataclass(frozen=True)
+class KillResult:
+    rule: str
+    name: str
+    state: str
+    detail: str
+    figures: tuple[str, ...] = ()
+
+    @property
+    def tripped(self) -> bool:
+        return self.state == TRIP
+
+    @property
+    def uncertain(self) -> bool:
+        return self.state == CANNOT_EVALUATE
+
+
+def _result(rule, name, state, detail, figures=()):
+    return KillResult(rule, name, state, detail, tuple(figures))
+
+
+def _cannot(rule, name, why):
+    return _result(rule, name, CANNOT_EVALUATE, why)
+
+
+# E168 (attempt #25): the 4.3 sequential-decline soft flag is removed.
+
+
+# --- 4.2.2 Op margin compression > 150bps YoY with flat/declining revenue --
+
+
+def guidance_cuts_kill(quarters: Sequence[Quarter], ppy: int = QUARTERS_PER_YEAR) -> KillResult:
+    span, unit = periods_for(GUIDANCE_CUT_WINDOW, ppy), period_unit(ppy)
+    rule, name = "4.2.3", f"{GUIDANCE_CUT_LIMIT}+ guidance cuts within trailing {span} {unit}"
+    if len(quarters) < span:
+        return _cannot(rule, name, f"needs {span} {unit} of history")
+
+    window = quarters[-span:]
+    cuts = [q for q in window if q.guidance_action == "cut"]
+    unknown = [q for q in window if q.guidance_action is None]
+    figures = tuple(f"{q.period} guidance {q.guidance_action or 'not set'}" for q in window)
+
+    if len(cuts) >= GUIDANCE_CUT_LIMIT:
+        return _result(rule, name, TRIP,
+                       f"{len(cuts)} guidance cuts in trailing {span} {unit}",
+                       figures)
+    if unknown:
+        missing = ", ".join(q.period for q in unknown)
+        return _cannot(rule, name, f"guidance_action not set for {missing}")
+    return _result(rule, name, NO_TRIP, f"{len(cuts)} guidance cut(s)", figures)
+
+
+# --- 4.2.4 3+ EPS misses within trailing 8 quarters -----------------------
+
+
+def eps_misses_kill(quarters: Sequence[Quarter], ppy: int = QUARTERS_PER_YEAR) -> KillResult:
+    """Needs consensus, which is MANUAL ONLY and never extracted.
+
+    Consensus estimates are not in the primary source and are not free --
+    the same class of number as fv_base. Absent consensus reports
+    CANNOT EVALUATE rather than being skipped.
+    """
+    span, unit = periods_for(EPS_MISS_WINDOW, ppy), period_unit(ppy)
+    rule, name = "4.2.4", f"{EPS_MISS_LIMIT}+ EPS misses within trailing {span} {unit}"
+    if not quarters:
+        return _cannot(rule, name, "no quarterly history")
+
+    window = quarters[-span:]
+    misses, unknown = [], []
+    for q in window:
+        if q.eps is None or q.eps_consensus is None:
+            unknown.append(q)
+        elif q.eps < q.eps_consensus:
+            misses.append(q)
+    figures = tuple(
+        f"{q.period} EPS {q.eps if q.eps is not None else 'not set'} vs consensus "
+        f"{q.eps_consensus if q.eps_consensus is not None else 'NOT SET (manual)'}"
+        for q in window
+    )
+
+    # A confirmed trip stands even with gaps: more data cannot un-miss these.
+    if len(misses) >= EPS_MISS_LIMIT:
+        return _result(rule, name, TRIP, f"{len(misses)} EPS misses", figures)
+    if unknown:
+        missing = ", ".join(q.period for q in unknown)
+        return _cannot(rule, name,
+                       f"missing consensus -- eps_consensus is MANUAL ONLY and was not "
+                       f"entered for {missing}")
+    if len(window) < span:
+        return _cannot(rule, name, f"needs {span} {unit}, have {len(window)}")
+    return _result(rule, name, NO_TRIP, f"{len(misses)} EPS miss(es)", figures)
+
+
+# --- 4.2.5 covenant proximity (E168: the net debt / EBITDA leg removed) ----
+
+
+def covenant_kill(quarters: Sequence[Quarter]) -> KillResult:
+    """4.2.5's covenant-proximity leg, the part attempt #25 could not test.
+
+    E168 (2026-11-09) removed the net debt / EBITDA > 3.5x leg: it did not
+    separate returns in both markets and both halves. A stated
+    ``net_debt_ebitda`` is still shown as information, never a trip."""
+    rule, name = "4.2.5", "Covenant proximity"
+    if not quarters:
+        return _cannot(rule, name, "no quarterly history")
+    latest = quarters[-1]
+    if latest.covenant_headroom is None:
+        return _cannot(rule, name, f"covenant_headroom not set for {latest.period}")
+    figures = (f"{latest.period} covenant headroom {latest.covenant_headroom:.1%}",)
+    if latest.covenant_headroom <= COVENANT_HEADROOM_MIN:
+        return _result(rule, name, TRIP,
+                       f"covenant headroom {latest.covenant_headroom:.1%} at or below the "
+                       f"{COVENANT_HEADROOM_MIN:.0%} proximity threshold", figures)
+    return _result(rule, name, NO_TRIP, "covenant headroom above the threshold", figures)
+
+
+# --- 4.2.6 CEO and CFO departure within trailing 12 months ----------------
+
+
+def exec_departure_kill(
+    exec_changes: Sequence[ExecChange] | None, as_of: date
+) -> KillResult:
+    """Both chairs vacated inside a year. Requires BOTH CEO and CFO.
+
+    ``exec_changes`` absent means unknown -> CANNOT EVALUATE. An empty
+    list means "checked, none" -> NO_TRIP. The distinction matters.
+    """
+    rule, name = "4.2.6", "CEO and CFO departure within trailing 12 months"
+    if exec_changes is None:
+        return _cannot(rule, name, "exec_changes not recorded (MANUAL)")
+
+    cutoff_days = EXEC_DEPARTURE_WINDOW_DAYS
+    recent = [c for c in exec_changes if 0 <= (as_of - c.departed).days <= cutoff_days]
+    roles = {c.role.upper() for c in recent}
+    figures = tuple(
+        f"{c.role.upper()} departed {c.departed.isoformat()} "
+        f"({(as_of - c.departed).days}d ago)" for c in recent
+    )
+    if "CEO" in roles and "CFO" in roles:
+        return _result(rule, name, TRIP,
+                       "both CEO and CFO departed within 12 months", figures)
+    return _result(rule, name, NO_TRIP,
+                   f"{sorted(roles) or 'no'} departure(s) in window", figures)
+
+
+# --- 4.2.7 Receivables/inventory outgrowing revenue 1.5x for 2+ quarters ---
+
+
+def evaluate_hard_kills(
+    quarters: Sequence[Quarter] | None,
+    exec_changes: Sequence[ExecChange] | None,
+    as_of: date,
+    reporting_frequency: str = DEFAULT_REPORTING_FREQUENCY,
+) -> tuple[KillResult, ...]:
+    """Every FRAMEWORK 4.2 rule still in force. E163 removed 4.2.1, 4.2.2 and
+    4.2.7 (attempt #24); E168 removed 4.2.5's leverage leg and the 4.3 soft
+    flag (attempt #25).
+
+    Absent history is not silence: every rule still reports, saying which
+    input it lacked.
+
+    ``reporting_frequency`` sets the unit the windows are counted in:
+    "quarterly" (the FRAMEWORK's own unit) or "half_yearly", where every
+    quarter-denominated window is converted by time -- see
+    PERIODS_PER_YEAR and periods_for(). 4.2.5 and 4.2.6 read a single
+    period or a date window and are unaffected.
+    """
+    ppy = PERIODS_PER_YEAR.get(reporting_frequency)
+    if ppy is None:
+        raise ValueError(
+            f"reporting_frequency must be one of {VALID_REPORTING_FREQUENCIES}, "
+            f"got {reporting_frequency!r}"
+        )
+    qs = list(quarters or ())
+    return (
+        guidance_cuts_kill(qs, ppy),
+        eps_misses_kill(qs, ppy),
+        covenant_kill(qs),
+        exec_departure_kill(exec_changes, as_of),
+    )

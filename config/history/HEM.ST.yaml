@@ -1,0 +1,170 @@
+ticker: HEM.ST
+currency: SEK
+money_unit: whole
+sources:
+  xbrl:
+    kind: esef-ixbrl
+    fetched: '2026-12-06'
+    packages:
+    - file: sources/HEM.ST_2021-FY_annual-financial-report_2022-03-25_en_a0.zip
+      sha256: 42b8932855fb2b183da6a46fbf6b628bdbd75006c2b977328adc6adc0722c74d
+      filed: '2022-03-25'
+      lei: 5493008VIU67J3HUAR07
+    - file: sources/HEM.ST_2022-FY_annual-financial-report_2023-03-31_en_a0.zip
+      sha256: 3d14799ce5801eee23f6bdfd22058186012689f73c1190a6e17a3a805eb29b6e
+      filed: '2023-03-31'
+      lei: 5493008VIU67J3HUAR07
+    - file: sources/HEM.ST_2023-FY_annual-financial-report_2024-04-03_en_a0.zip
+      sha256: bdc58ea494d83573d72111be299d7a15f4e71974a0ce8e31fce3fd668219c15e
+      filed: '2024-04-03'
+      lei: 5493008VIU67J3HUAR07
+    - file: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.zip
+      sha256: c8a5fdfdd3ef66a772d1d61d6f9e53ed79e92c8b7511bf511d5a7e09e56d5258
+      filed: '2025-04-01'
+      lei: 5493008VIU67J3HUAR07
+    - file: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.zip
+      sha256: 02f1b1183a75caadeb3f876a0828647a8cd3b9f038469c29eb8c26934a08018a
+      filed: '2026-04-01'
+      lei: 5493008VIU67J3HUAR07
+  q3_2026:
+    file: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+    page: 8
+rows:
+- field: operating_profit
+  source: xbrl
+  tag: ProfitLossFromOperatingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 110500000.0
+  - 223900000.0
+  - 377500000.0
+  - 448200000.0
+  - 633800000.0
+  - 673800000.0
+- field: operating_cash_flow
+  source: xbrl
+  tag: CashFlowsFromUsedInOperatingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 127000000.0
+  - 235000000.0
+  - 356000000.0
+  - 395900000.0
+  - 566900000.0
+  - 598100000.0
+- field: capex
+  source: xbrl
+  tag: PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1000000.0
+  - 500000.0
+  - 1800000.0
+  - 7300000.0
+  - 1900000.0
+  - 2100000.0
+- field: capex
+  source: xbrl
+  tag: PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 6000000.0
+  - 6500000.0
+  - 13700000.0
+  - 31500000.0
+  - 21600000.0
+  - 23500000.0
+- field: acquisitions_paid
+  source: xbrl
+  tag: 'searched: no acquisition element tagged (zero)'
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+- field: equity
+  source: xbrl
+  tag: Equity
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 1349600000.0
+  - 1516900000.0
+  - 1432700000.0
+  - 1259600000.0
+  - 1248700000.0
+  - 1072200000.0
+- field: goodwill
+  source: xbrl
+  tag: Goodwill
+  years:
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 902800000.0
+  - 902800000.0
+  - 902800000.0
+  - 902800000.0
+  - 902800000.0
+  - 902800000.0
+- field: net_debt
+  source: xbrl
+  tag: 'derived: CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings / ShorttermBorrowings + LongtermBorrowings / NoncurrentBorrowings (borrowings alone, E14; a year with neither leg tagged is DATA
+    MISSING) - CashAndCashEquivalents'
+  years:
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  values:
+  - 228100000.0
+  - 394500000.0
+  - 356800000.0
+  - 493600000.0
+business:
+  text: 'Hemnet runs Sweden''s dominant property-listing site: sellers, through their agents, pay per listing for exposure to the largest audience of buyers, and the audience comes because nearly every
+    home for sale is there.'
+  source: q3_2026
+  quote: Hemnet operates the leading property platform in

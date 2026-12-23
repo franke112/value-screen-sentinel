@@ -1,0 +1,34 @@
+ticker: HEM.ST
+dated: '2026-12-06'
+ruling: E140(3)-(4), E140.2
+money: SEK millions
+money_unit: millions
+basis_balance_sheet: '2026-09-30'
+searched:
+- 'Nasdaq Stockholm feed for Hemnet Group AB to 2026-12-06 (vss nordic), read by the session: weekly buyback notices to
+  week 37 (programme paused 2026-09-14); 2026-07-24 inside information (EGM requested by Vor Capital LLP and Sprints Capital
+  Management); 2026-09-02 EGM bulletin (new board, Henrik Lonnevi chair); 2026-09-29 inside information (free listing
+  formats, automatic aggregation, new agent compensation from 2026-11-01, restructuring 184 -> ~115 staff, savings SEK 80-85m
+  a year vs the Q2 2026 run-rate, one-off charges SEK 30-35m in Q4 2026); 2026-10-22 Q3 interim (one-off now ~36-37m);
+  2026-11-04 CEO Jonas Gustafsson leaves, Michael Hansen interim CEO; 2026-11-13 October sales (net sales -25 %, paid
+  listings -38 %, ~6,000 free listings). Nothing after 2026-11-13 (next: November sales 2026-12-14, year-end report 2027-01-28)'
+- 'Annual reports 2023-2025: no acquisition in any year (investing = capitalised development and equipment only)'
+- 'Web news 2026-12-06 (one search): share at record lows through 2026, broker targets cut (Nordea 121 sell, Deutsche Bank
+  140, JP Morgan 112 overweight as of 2026-09-01); Konkurrensverket closed its abuse-of-dominance case 2026-07-09 (issuer
+  release); no deal reported'
+deals:
+- name: Restructuring charges announced 2026-09-29 (not a deal; a known cash cost after the basis)
+  date: '2026-12-31'
+  status: pending
+  closed: null
+  low: 30.0
+  high: 37.0
+  fcf: 0
+  source: 'Release 2026-09-29: ''One-time restructuring charges of approximately SEK 30-35 million will be recognized in the
+    fourth quarter of 2026''; Q3 2026 interim p.7: ''estimated at approximately SEK 36-37 million'' and ''no provision has been
+    recognised in the third quarter'' -- so it sits in no leg of the 2026-09-30 bridge. Added to the bridge here (session,
+    E141), the Betsson ''purchase price owed'' pattern. The savings it buys are in the growth view, not here.'
+none_found: false
+notes: 'The 2026 buybacks (SEK 434.5m Jan-Sep) are in the cut: the bridge is the 2026-09-30 balance sheet and the divisor
+  the Jan-Sep 2026 diluted average 91,600,173 (89,436,236 outstanding at 2026-09-30). The AGM 2026 authorised cancelling
+  2,940,218 repurchased shares; cancellation does not change the outstanding count.'

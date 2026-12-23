@@ -1,0 +1,16 @@
+ticker: AUTO.L
+dated: '2026-12-21'
+ruling: E140(3)-(4)
+money: GBP millions
+money_unit: millions
+basis_balance_sheet: '2026-09-30'
+searched:
+- issuer annual and interim reports (cash-flow statements read by subagent; quotes regex-checked against pdftotext)
+- issuer press releases and news search (2026-10-27)
+- 'half year results 2026-11-05 read in full: no acquisition or disposal in the cash-flow statement, no event after the balance-sheet date (2026-12-21)'
+- "the FCA's National Storage Mechanism, every announcement 2026-11-02 to 2026-12-21: own shares, holdings and voting rights only"
+- news search for acquisitions and disposals (2026-12-21)
+deals: []
+none_found: true
+notes: Only a GBP 100m credit facility increase (2026-05-15) and a GBP 300m term loan (July 2026), both
+  on the balance sheet of 2026-09-30.

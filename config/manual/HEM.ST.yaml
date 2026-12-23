@@ -1,0 +1,524 @@
+# HEM.ST -- Hemnet Group. Store built by hand 2026-12-06 (session, owner: 'kör igenom den helt').
+# FY2023-25 read off the issuer's annual reports (printed page numbers = PDF page - 2),
+# roll_forward 2026-09-30 off the Q3 2026 interim. SEK millions; shares whole.
+# Every figure UNVERIFIED until `quotecheck --apply` reads it back (E131/E149).
+# The ESEF draft (config/manual/drafts/HEM.ST.esef-ixbrl.yaml, whole SEK) was NOT merged:
+# it tags no revenue, SBC, leases or share counts; it stays as a cross-check.
+ticker: HEM.ST
+name: "Hemnet Group AB (publ)"
+reporting_currency: SEK
+money_unit: millions
+share_unit: whole
+quote_currency: SEK
+sector: "Communication Services"
+reporting_frequency: quarterly
+origin: manual
+interest_in_ocf:
+  value: true
+  source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+  page: "p.47, Consolidated statement of cash flows: interest sits in operating activities: 'Interest received 1.3 3.3' and 'Interest paid -20.4 -28.6', above 'Cash flow from operating activities before changes in working capital 594.5 567.2'"
+operating_leases_in_ocf:
+  value: false
+  source: "FRAMEWORK-EDITS E70, applied to an IFRS 16 filer"
+  page: "IFRS 16.50(b): a lessee classifies cash payments for the principal portion of the lease liability within FINANCING activities; Hemnet's 'Amortisation of lease liabilities' sits in financing (AR 2025 p.47)"
+periods: []
+annual:
+  - fiscal_year: 2023
+    period_end: '2023-12-31'
+    document: "Hemnet Group Annual and sustainability report 2024 (2023 comparatives), sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf"
+    url: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+    figures:
+      revenue:
+        value: 1004.7
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.44, Consolidated income statement, 2023 column: 'Net sales 3 1,394.6 1,004.7'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      net_income:
+        value: 338.7
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.44, 2023: 'Profit after tax 481.4 338.7'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_eps:
+        value: 3.47
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.44, 2023: 'After dilution (SEK) 12 5.00 3.47'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      operating_cash_flow:
+        value: 395.9
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47, Consolidated statement of cash flows, 2023: 'Cash flow from operating activities 566.9 395.9'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      working_capital_change:
+        value: -4.2
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47, 2023: 'Total changes in working capital -0.3 -4.2' -- a net outflow"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_intangibles:
+        value: -31.5
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47, 2023: 'Investments in intangible non-current assets 13 -21.6 -31.5'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_ppe:
+        value: -7.3
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47, 2023: 'Investments in tangible non-current assets 14 -1.9 -7.3'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_costs_paid:
+        value: 25.4
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47, operating activities, 2023: 'Interest paid -28.6 -25.4'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_income_received:
+        value: 3.2
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47, operating activities, 2023: 'Interest received 3.3 3.2'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_payments_capital:
+        value: -13.0
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47, financing activities, 2023: 'Repayment of lease liabilities 25 -11.6 -13.0'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_interest_paid:
+        value: 1.6
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.57, Note G15, 2023 (expense): 'Interest expenses for lease liabilities 1.3 1.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+        stand_in: true
+      sbc:
+        value: 0.1
+        source: sources/HEM.ST_2023-FY_annual-financial-report_2024-04-03_en_a0.pdf
+        page: "p.55, Note G8: share savings programme 'the effect on personnel costs during the year is SEK 0.1 million'; the warrant programmes are acquired at market value and carry no IFRS 2 cost"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      acquisitions_paid:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47, Consolidated statement of cash flows: investing activities hold only 'Investments in intangible non-current assets' and 'Investments in tangible non-current assets'; no acquisition line: 'Cash flow from investing activities -23.5 -38.8'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      nci_dividends_paid:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.47 and p.46, Consolidated statement of cash flows: the only dividend is 'Paid dividend -115.2 -98.0' to the parent's shareholders; the equity statement says 'Equity is attributable in its entirety to equity holders of the Parent Company'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      cash_and_equivalents:
+        value: 102.6
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.45, 31/12/2023: 'Cash and cash equivalents 26 111.7 102.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_noncurrent:
+        value: 497.1
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.45, non-current, 31/12/2023: 'Liabilities to credit institutions 22 468.5 497.1'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_current:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.45, Consolidated statement of financial position, current liabilities: no liabilities to credit institutions among them (lease liabilities, accounts payable, tax, other, accrued): 'Lease liabilities 15 9.1 8.1'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_liabilities:
+        value: 43.6
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "E71: p.45, 31/12/2023, non-current 'Lease liabilities 15 26.0 35.5' + current 'Lease liabilities 15 9.1 8.1' = 43.6 (E132 worked)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_assets:
+        value: 2156.0
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.45: 'TOTAL ASSETS 2,193.9 2,156.0'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_equity:
+        value: 1259.6
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.45: 'Total equity (attributable to Parent Company shareholders) 1,248.7 1,259.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      shares_outstanding_period_end:
+        value: 96535933
+        source: sources/HEM.ST_2023-FY_annual-financial-report_2024-04-03_en_a0.pdf
+        page: "p.61, Note G20 Equity: 'The number of shares outstanding, excluding treasury shares, as of December 31, 2023, is 96,535,933'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_weighted_average_shares:
+        value: 97740840
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.55, Note G12, 2023: 'of diluted earnings per share 96,307,889 97,740,840'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+  - fiscal_year: 2024
+    period_end: '2024-12-31'
+    document: "Hemnet Group Annual and sustainability report 2025 (2024 comparatives), sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf"
+    url: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+    figures:
+      revenue:
+        value: 1394.6
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.44, Consolidated income statement, 2024 column: 'Net sales 3 1,526.8 1,394.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      net_income:
+        value: 481.4
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.44, 2024: 'Profit after tax 520.6 481.4'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_eps:
+        value: 5.0
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.44, 2024: 'After dilution (SEK) 12 5.48 5.00'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      operating_cash_flow:
+        value: 566.9
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, 2024: 'Cash flow from operating activities 598.1 566.9'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      working_capital_change:
+        value: -0.3
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, 2024: 'Total changes in working capital 3.6 -0.3' -- a net outflow"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_intangibles:
+        value: -21.6
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, 2024: 'Investments in intangible non-current assets 13 -23.5 -21.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_ppe:
+        value: -1.9
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, 2024: 'Investments in tangible non-current assets 14 -2.1 -1.9'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_costs_paid:
+        value: 28.6
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, operating activities, 2024: 'Interest paid -20.4 -28.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_income_received:
+        value: 3.3
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, operating activities, 2024: 'Interest received 1.3 3.3'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_payments_capital:
+        value: -11.6
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, financing activities, 2024: 'Amortisation of lease liabilities 25 -12.5 -11.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_interest_paid:
+        value: 1.3
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.57, Note G15, 2024 (expense): 'Interest expenses for lease liabilities 1.0 1.3'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+        stand_in: true
+      sbc:
+        value: 0.7
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.53, Note G8: PSP24 'the effect on personnel expenses for the year is SEK 0.6 million' + share savings programme 'the effect on personnel costs during the year is SEK 0.1 million' = 0.7 (E132 worked)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      acquisitions_paid:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, Consolidated statement of cash flows: investing activities hold only 'Investments in intangible non-current assets' and 'Investments in tangible non-current assets'; no acquisition line: 'Cash flow from investing activities -25.7 -23.5'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      nci_dividends_paid:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47 and p.46, Consolidated statement of cash flows: the only dividend is 'Paid dividend -161.6 -115.2' to the parent's shareholders; the equity statement says 'Equity is attributable in its entirety to equity holders of the Parent Company'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      cash_and_equivalents:
+        value: 111.7
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45, 31/12/2024: 'Cash and cash equivalents 26 103.3 111.7'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_noncurrent:
+        value: 468.5
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45, non-current, 31/12/2024: 'Liabilities to credit institutions 22 596.9 468.5'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_current:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45, Consolidated statement of financial position, current liabilities: no liabilities to credit institutions among them (lease liabilities, accounts payable, tax, other, accrued): 'Lease liabilities 15 9.5 9.1'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_liabilities:
+        value: 35.1
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "E71: p.45, 31/12/2024, non-current 'Lease liabilities 15 13.3 26.0' + current 'Lease liabilities 15 9.5 9.1' = 35.1 (E132 worked)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_assets:
+        value: 2193.9
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45: 'TOTAL ASSETS 2,097.4 2,193.9'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_equity:
+        value: 1248.7
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45: 'Total equity (attributable to Parent Company shareholders) 1,072.2 1,248.7'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      shares_outstanding_period_end:
+        value: 95566788
+        source: sources/HEM.ST_2024-FY_annual-financial-report_2025-04-01_en_a0.pdf
+        page: "p.59, Note G20 Equity: 'The number of shares outstanding, excluding treasury shares, as of December 31, 2024, is 95,566,788'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_weighted_average_shares:
+        value: 96307889
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.55, Note G12, 2024: 'of diluted earnings per share 94,913,287 96,307,889'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+  - fiscal_year: 2025
+    period_end: '2025-12-31'
+    document: "Hemnet Group Annual and sustainability report 2025 (published 2026-04-01), sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf"
+    url: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+    figures:
+      revenue:
+        value: 1526.8
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.44, Consolidated income statement, 2025 column: 'Net sales 3 1,526.8 1,394.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      net_income:
+        value: 520.6
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.44, 2025: 'Profit after tax 520.6 481.4'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_eps:
+        value: 5.48
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.44, Earnings per share: 'After dilution (SEK) 12 5.48 5.00'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      operating_cash_flow:
+        value: 598.1
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, Consolidated statement of cash flows, 2025: 'Cash flow from operating activities 598.1 566.9'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      working_capital_change:
+        value: 3.6
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, 2025: 'Total changes in working capital 3.6 -0.3' -- a net inflow, entered positive"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_intangibles:
+        value: -23.5
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, 2025: 'Investments in intangible non-current assets 13 -23.5 -21.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_ppe:
+        value: -2.1
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, 2025: 'Investments in tangible non-current assets 14 -2.1 -1.9'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_costs_paid:
+        value: 20.4
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, operating activities, 2025: 'Interest paid -20.4 -28.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_income_received:
+        value: 1.3
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, operating activities, 2025: 'Interest received 1.3 3.3'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_payments_capital:
+        value: -12.5
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, financing activities, 2025: 'Amortisation of lease liabilities 25 -12.5 -11.6'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_interest_paid:
+        value: 1.0
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.57, Note G15 Leases, amounts in the income statement (expense; no separate paid line): 'Interest expenses for lease liabilities 1.0 1.3'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+        stand_in: true
+      sbc:
+        value: 0.9
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.53, Note G8: PSP24 'the effect on personnel expenses for the year is SEK 0.6 million' + share savings programme 'the effect on personnel costs during the year is SEK 0.3 million' = 0.9 (E132 worked); the warrant programmes 'have been valued at and acquired for market value' and carry no IFRS 2 cost"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      acquisitions_paid:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47, Consolidated statement of cash flows: investing activities hold only 'Investments in intangible non-current assets' and 'Investments in tangible non-current assets'; no acquisition line: 'Cash flow from investing activities -25.7 -23.5'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      nci_dividends_paid:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.47 and p.46, Consolidated statement of cash flows: the only dividend is 'Paid dividend -161.6 -115.2' to the parent's shareholders; the equity statement says 'Equity is attributable in its entirety to equity holders of the Parent Company'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      cash_and_equivalents:
+        value: 103.3
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45, Consolidated statement of financial position, 31/12/2025: 'Cash and cash equivalents 26 103.3 111.7'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_noncurrent:
+        value: 596.9
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45, non-current, 31/12/2025: 'Liabilities to credit institutions 22 596.9 468.5'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_current:
+        value: 0
+        zero_basis: caption
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45, Consolidated statement of financial position, current liabilities: no liabilities to credit institutions among them (lease liabilities, accounts payable, tax, other, accrued): 'Lease liabilities 15 9.5 9.1'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_liabilities:
+        value: 22.8
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "E71: p.45, 31/12/2025, non-current 'Lease liabilities 15 13.3 26.0' + current 'Lease liabilities 15 9.5 9.1' = 22.8 (E132 worked)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_assets:
+        value: 2097.4
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45: 'TOTAL ASSETS 2,097.4 2,193.9'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_equity:
+        value: 1072.2
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.45: 'Total equity (attributable to Parent Company shareholders) 1,072.2 1,248.7'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      shares_outstanding_period_end:
+        value: 93627846
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.59, Note G20 Equity: 'The number of shares outstanding, excluding treasury shares, as of December 31, 2025, is 93,627,846'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      pension_deficit:
+        value: 0
+        zero_basis: note
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.49, Note G1 accounting principles, Pensions: 'The Group solely has defined contribution pension plans.' -- no defined-benefit liability is recognised, so the deficit is nil"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_weighted_average_shares:
+        value: 94913287
+        source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+        page: "p.55, Note G12 Earnings per share, 2025: 'of diluted earnings per share 94,913,287 96,307,889'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+roll_forward:
+  period_end: '2026-09-30'
+  from_year_end: '2025-12-31'
+  document: "Hemnet Group Interim report Q3 2026 (2026-10-22), sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+  url: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+  figures:
+    working_capital_change:
+      value: 51.1
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "p.12, Condensed consolidated statement of cash flow, Jan-Sep 2026 column: 'Changes in working capital 3.5 17.1 51.1 31.8 3.6' -- a net inflow year to date (p.6: 'The change in working capital in the period had a positive impact on cash flow of SEK 51.1')"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    cash_and_equivalents:
+      value: 162.8
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "p.11, Condensed consolidated statement of financial position, 2026-09-30: 'Cash and cash equivalents 162.8 195.6 103.3'"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    financial_liabilities_noncurrent:
+      value: 597.1
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "p.11, non-current, 2026-09-30: 'Liabilities to credit institutions 597.1 596.6 596.9' (the SEK 600m tranche maturing May 2028, p.6)"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    financial_liabilities_current:
+      value: 270.0
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "p.11, current, 2026-09-30: 'Liabilities to credit institutions 270.0 - -' (p.6: 'SEK 270 million relates to the tranche maturing in April 2027 and is recognised as a current liability')"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    lease_liabilities:
+      value: 13.2
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "E71: p.11, 2026-09-30, non-current 'Lease liabilities 3.4 16.5 13.3' + current 'Lease liabilities 9.8 9.4 9.5' = 13.2 (E132 worked)"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    diluted_weighted_average_shares:
+      value: 91600173
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "p.11, Number of shares, Jan-Sep 2026: 'Average after dilution 90,044,085 94,793,273 91,600,173' -- E88: the newest stated diluted average, carried onto the roll-forward with its citation (the FY2025 94,913,287 predates 5.3m shares bought back)"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    pension_deficit:
+      value: 0
+      zero_basis: note
+      source: sources/HEM.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf
+      page: "p.49, Note G1 accounting principles, Pensions: 'The Group solely has defined contribution pension plans.' -- no defined-benefit liability is recognised, so the deficit is nil"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    asset_retirement_obligation:
+      value: 0
+      zero_basis: caption
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "E68 caption zero. p.11, Condensed consolidated statement of financial position, 2026-09-30: the liabilities are 'Liabilities to credit institutions 597.1', 'Lease liabilities 3.4', 'Deferred tax liabilities 168.9', 'Liabilities to credit institutions 270.0', 'Lease liabilities 9.8', 'Accrued expenses and deferred income 178.4', 'Other current liabilities 39.2' -- no provision for restoration or decommissioning (a leased head office only)"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    prepaid_delivery_obligation:
+      value: 0
+      zero_basis: caption
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "E81 caption zero. p.11, 2026-09-30: no streaming or prepaid-offtake arrangement on the balance sheet. NAMED: 'Accrued expenses and deferred income 178.4' holds listing fees billed in advance (AR 2025 p.63 note G24: deferred income 34.1 at 2025-12-31) -- ordinary contract liabilities of a services business, working capital the flow already carries, NOT this leg (E81)"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    shares_outstanding_period_end:
+      value: 89436236
+      source: sources/HEM.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf
+      page: "p.11, Number of shares: 'Outstanding at period end 89,436,236 94,448,346 89,436,236'"
+      status: VERIFIED
+      verified_kind: machine_read_back

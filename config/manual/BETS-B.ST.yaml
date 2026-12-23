@@ -1,0 +1,741 @@
+# BETS-B.ST -- Betsson AB (publ), hand-read from the issuer's own reports.
+#
+# THERE IS NO FIGURES APPENDIX. Betsson publishes no xlsx beside its
+# reports -- measured over its last 200 disclosures, every one is a PDF --
+# so every figure below was read off a page by hand and carries that page.
+# `vss appendix` has nothing to run against here and no cell map exists.
+#
+# EVERY FIGURE IS VERIFIED as of 2026-08-25. They were entered from one
+# reading and then READ BACK against the rendered pages by the owner, with
+# zero disagreements and every page citation checked with the figure. The
+# route for 2025-Q4 differs and is recorded in that period's own comment.
+# Section 5 may run on this file (E21); it did not before the read-back.
+# E40 (2026-08-26): every flag here is a read-back against the page the
+# figure was entered from, so its kind is `same_page` -- the parser reads
+# an unstated kind as exactly that, and the report prints it.
+#
+# THE FOUR QUARTERS ARE THE E19 WINDOW: 2025-Q3, 2025-Q4, 2026-Q1 and
+# 2026-Q2, ending 2026-06-30.
+#
+# EVERY FLOW IS THE STANDALONE QUARTER COLUMN -- three months -- and never
+# the cumulative one. Betsson prints both side by side in every report:
+# `Q2 26` beside `Jan-Jun 26`, `Q3 2025` beside `Jan-Sep 2025`, `Q4 25`
+# beside `Jan-Dec 25`. The three-month column is the FIRST of each pair and
+# is what is entered here. The cumulative columns are not entered anywhere.
+#
+# CURRENCY. The accounts are in EUR and the share trades in SEK on Nasdaq
+# Stockholm Large Cap. Both are declared below; nothing here is converted
+# (FRAMEWORK-EDITS E24 governs the price legs, which are not in this file).
+#
+# SIGNS. Outflows are entered as printed, negative: capex, taxes paid,
+# lease payments. `net_finance_costs` follows the schema's own convention
+# and is a POSITIVE MAGNITUDE for a net cost (E18) -- Betsson prints it as
+# a negative net, `Financial income and expenses`, and the sign is flipped
+# here and nowhere else.
+#
+# WHAT IS DELIBERATELY ABSENT, and why:
+#   * capex_ppe / capex_intangibles -- the interims print ONE line,
+#     `Investments in intangibles/tangibles`, and never split it. That line
+#     is entered as `capex_combined` (E23). The annual report splits it;
+#     the quarters do not, and a quarterly basis cannot use the annual
+#     split.
+#   * lease_liabilities -- the balance sheet presents `Lease liabilities`
+#     twice, current and non-current, and states no total. Until E71
+#     (2026-08-30) that was E26's DATA MISSING, both figures named in the
+#     comment beside each period. E71 adds two stated captions the issuer
+#     itself treats as one quantity -- Betsson's evidence is the annual
+#     report's note 30, which presents the lease liability as ONE total at
+#     2025-12-31 (15,359 thousand EUR), and the cash-flow statement's single
+#     `Amortisation of lease liabilities` line -- so the 2026-Q2 entry, the
+#     one stock the basis reads, now carries 18.9 + 4.3 = 23.2 -- the
+#     components the owner read back on 2026-08-25, added under E71 by the
+#     build session on 2026-08-30 and carried `same_page`. The
+#     three older quarters keep their comments only: a stock is taken at
+#     the window's end (E19) and nothing reads theirs.
+#   * net_interest_paid, finance_costs_paid, finance_income_received -- no
+#     interest line appears in the INTERIM cash flows at all. Not zero:
+#     absent. The ANNUAL REPORT discloses both amounts as 'Additional
+#     information' beneath the cash flow statement (p.117), and they are
+#     entered in the annual block below; on this quarterly basis they are
+#     another twelve months (E20) and E41 does not list interest among the
+#     annual-only fields, so FCF0 stays DATA MISSING here until the owner
+#     extends E41's list or the issuer discloses it quarterly.
+#   * finance_costs_period / finance_income_period -- the interims print
+#     only the NET. The net is entered; the operands are not (E18).
+#   * diluted_weighted_average_shares -- defined in every report's
+#     definitions page and printed in none of them. Annual only.
+#   * free_cash_flow_reported, operating_income_adjusted,
+#     diluted_eps_adjusted -- Betsson publishes no such measures. A zero
+#     would claim it reported zero (E25).
+#   * other_current_financial_assets, operating_cash_flow_pretax -- the
+#     concept is not presented and the cash flow is not laid out that way.
+#     A zero there is refused outright (E25).
+#
+# SOURCES, all in sources/ with their provenance in sources/manifest.json:
+#   Q3 2025 interim report      2025-10-24   (Jan-Sep 2025, Q3 column)
+#   year-end report 2025        2026-02-05   (Jan-Dec 2025, Q4 column)
+#   Q1 2026 interim report      2026-04-24   (Jan-Mar 2026, Q1 column)
+#   H1 2026 interim report      2026-07-17   (Jan-Jun 2026, Q2 column)
+#   Annual Report 2025          2026-04-01   (not read for these quarters)
+
+ticker: BETS-B.ST
+name: "Betsson AB (publ)"
+reporting_currency: EUR
+money_unit: millions   # declared 2026-08-26: EUR millions, as the reports print them -- 'EBITDA was EUR 82.5 million' is entered as 82.5
+share_unit: whole      # declared 2026-08-26: 'The total number of shares and votes in Betsson amounts to 142,729,838' entered whole
+quote_currency: SEK
+sector: "Consumer Cyclical"
+reporting_frequency: quarterly
+origin: manual
+
+# E34 (filled 2026-08-26, Build 2 item 7): Betsson books interest INSIDE
+# operating cash flow -- POST-interest. The statement has no interest line
+# of its own; the amounts are the IAS 7.31 disclosure an issuer gives when
+# they sit inside the operating subtotal (REVIEW-4 report A 1.2).
+interest_in_ocf:
+  value: yes
+  source: "Betsson AB (publ) Annual Report 2025 (published 2026-04-01)"
+  page: "p.117, consolidated cash flow statement, 'Additional information' beneath it: 'Interest paid during the year amounted to -15.6' and 'Interest received during the year amounted to 3.5'; the statement itself starts from 'Cash flow from operating activities before changes in working capital 261.5' with no interest line in operating, investing or financing"
+
+# E70 (2026-08-30): whether this filer's operating cash flow bears its
+# lease principal. Under IFRS 16 it does not, so nothing is added back: the
+# lease is counted once, in net debt (E35, E65); `lease_payments_capital`,
+# where entered, is a memo the flow never deducted.
+operating_leases_in_ocf:
+  value: no
+  source: "FRAMEWORK-EDITS E70, applied 2026-08-30 to an IFRS 16 filer"
+  page: "IFRS 16.50(b): a lessee classifies cash payments for the principal portion of the lease liability within FINANCING activities, so this filer's `operating_cash_flow` never bore the principal; the interest portion follows the filer's IAS 7 policy, which `interest_in_ocf` records. The standard leaves no choice on the principal"
+
+# 2026-11-30: the four VERIFIED quarters 2025-Q3..2026-Q2 (owner read-back
+# 2026-08-25) were taken out so the E140 annual basis + roll_forward governs, as
+# for EVO.ST: section5_basis puts `periods:` first and a TTM basis cannot roll.
+# They stand in git (ce9abf8) and in arkiv/config-bak/config/manual/
+# BETS-B.ST.periods-2025Q3-2026Q2.yaml. Their pension / ARO zeros now sit on FY2025.
+periods: []
+
+# E36 / E41 (2026-08-26, Build 2 item 7). The annual report is the only
+# document that states share-based remuneration and the cash interest pair.
+# `sbc` is the EQUITY-SETTLED charge, which is the 1.3 credited to retained
+# earnings in the statement of changes in equity -- NOT the 3.6 added back
+# in the cash flow (note 7), which also carries the social-security accrual
+# the accounting policy books as a LIABILITY (cash-settled, and so already
+# borne by operating cash flow when paid; E36's double-count rule).
+annual:
+  - fiscal_year: 2021
+    period_end: 2021-12-31
+    document: "ESEF report package sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip (sha256 cce39bae1714632c34233a2efcf845c602b725d3284a0987031b6464fda0364f), released 2023-04-05"
+    url: "sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+    figures:
+      revenue:
+        value: 657.7
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:Revenue ctx ctx-2 2021-01-01..2021-12-31, displayed '657,7', decimals -5"
+        status: UNVERIFIED
+      net_income:
+        value: 106.4
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:ProfitLossAttributableToOwnersOfParent ctx ctx-2 2021-01-01..2021-12-31, displayed '106,4', decimals -5"
+        status: UNVERIFIED
+      operating_cash_flow:
+        value: 143.6
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:CashFlowsFromUsedInOperatingActivities ctx ctx-2 2021-01-01..2021-12-31, displayed '143,6', decimals -5"
+        status: UNVERIFIED
+      capex_ppe:
+        value: -3.1
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities ctx ctx-2 2021-01-01..2021-12-31, displayed '3,1', decimals -5"
+        status: UNVERIFIED
+      capex_intangibles:
+        value: -29.0
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities ctx ctx-2 2021-01-01..2021-12-31, displayed '29,0', decimals -5"
+        status: UNVERIFIED
+      finance_costs_paid:
+        value: 4.4
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:InterestPaidClassifiedAsOperatingActivities ctx ctx-2 2021-01-01..2021-12-31, displayed '4,4', decimals -5"
+        status: UNVERIFIED
+      finance_income_received:
+        value: 0.3
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:InterestReceivedClassifiedAsOperatingActivities ctx ctx-2 2021-01-01..2021-12-31, displayed '0,3', decimals -5"
+        status: UNVERIFIED
+      lease_payments_capital:
+        value: -5.8
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities ctx ctx-2 2021-01-01..2021-12-31, displayed '5,8', decimals -5"
+        status: UNVERIFIED
+      cash_and_equivalents:
+        value: 95.6
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:CashAndCashEquivalents ctx ctx-4 as of 2021-12-31, displayed '95,6', decimals -5"
+        status: UNVERIFIED
+      acquisitions_paid:
+        value: -21.5
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities ctx ctx-2 2021-01-01..2021-12-31, displayed '21,5', decimals -5"
+        status: UNVERIFIED
+  - fiscal_year: 2022
+    period_end: 2022-12-31
+    document: "ESEF report package sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip (sha256 cce39bae1714632c34233a2efcf845c602b725d3284a0987031b6464fda0364f), released 2023-04-05"
+    url: "sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+    figures:
+      revenue:
+        value: 777.2
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:Revenue ctx ctx-1 2022-01-01..2022-12-31, displayed '777,2', decimals -5"
+        status: UNVERIFIED
+      net_income:
+        value: 119.6
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:ProfitLossAttributableToOwnersOfParent ctx ctx-1 2022-01-01..2022-12-31, displayed '119,6', decimals -5"
+        status: UNVERIFIED
+      operating_cash_flow:
+        value: 178.7
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:CashFlowsFromUsedInOperatingActivities ctx ctx-1 2022-01-01..2022-12-31, displayed '178,7', decimals -5"
+        status: UNVERIFIED
+      capex_ppe:
+        value: -4.3
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities ctx ctx-1 2022-01-01..2022-12-31, displayed '4,3', decimals -5"
+        status: UNVERIFIED
+      capex_intangibles:
+        value: -31.2
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities ctx ctx-1 2022-01-01..2022-12-31, displayed '31,2', decimals -5"
+        status: UNVERIFIED
+      finance_costs_paid:
+        value: 6.3
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:InterestPaidClassifiedAsOperatingActivities ctx ctx-1 2022-01-01..2022-12-31, displayed '6,3', decimals -5"
+        status: UNVERIFIED
+      finance_income_received:
+        value: 0.9
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:InterestReceivedClassifiedAsOperatingActivities ctx ctx-1 2022-01-01..2022-12-31, displayed '0,9', decimals -5"
+        status: UNVERIFIED
+      lease_payments_capital:
+        value: -6.4
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities ctx ctx-1 2022-01-01..2022-12-31, displayed '6,4', decimals -5"
+        status: UNVERIFIED
+      cash_and_equivalents:
+        value: 168.3
+        source: "esef-ixbrl: sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "ESEF 5250404e ifrs-full:CashAndCashEquivalents ctx ctx-5 as of 2022-12-31, displayed '168,3', decimals -5"
+        status: UNVERIFIED
+      acquisitions_paid:
+        value: -6.6
+        source: "esef-ixbrl: sources/BETS-B.ST_2022-FY_annual-financial-report_2023-04-05_en_a1.zip"
+        page: "ESEF cce39bae ifrs-full:CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities ctx ctx-1 2022-01-01..2022-12-31, displayed '6,6', decimals -5"
+        status: UNVERIFIED
+  - fiscal_year: 2023
+    period_end: 2023-12-31
+    document: "Betsson AB årsredovisning 2024 (ESEF report package, Swedish, released 2025-04-04); 2023 comparatives also in Betsson AB (publ) Annual Report 2025 (published 2026-04-01)"
+    url: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+    figures:
+      revenue:
+        value: 948.2
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.112, five-year summary, 2023 column: 'Revenue 1,197.0 1,106.6 948.2 777.2 657.7'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      net_income:
+        value: 177.3
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.89, Not 11 Resultat per aktie (kEUR), 2023 column: 'Resultat efter skatt hänförligt till moderbolagets aktieägare 181 323 177 260' = 177.3 EUR millions. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      operating_cash_flow:
+        value: 230.4
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.112, five-year summary, 2023 column: 'Cash flow from operating activities 215.6 272.9 230.4 178.7 143.6'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      working_capital_change:
+        value: -5.4
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.72, Koncernens kassaflödesanalyser, 2023 column: 'Förändring av kortfristiga fordringar -27,1 -16,4' + 'Förändring av kortfristiga skulder 20,4 11,0'. No total is printed; E132 worked: 11.0 - 16.4 = 5.4, a net OUTFLOW entered negative"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_intangibles:
+        value: -38.0
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.72, Koncernens kassaflödesanalyser, 2023 column: 'Förvärv av immateriella anläggningstillgångar 14 -47,7 -38,0'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_ppe:
+        value: -3.4
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.72, Koncernens kassaflödesanalyser, 2023 column: 'Förvärv av materiella anläggningstillgångar 15 -2,3 -3,4'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      acquisitions_paid:
+        value: -109.6
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.72, Koncernens kassaflödesanalyser, 2023 column: 'Förvärv av aktier dotterbolag 33 -36,4 -109,6' (the earn-out line 'Erlagd tilläggsköpeskilling -1,3 -8,0' is separate and not in this figure, as in every year of this store). E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_payments_capital:
+        value: -6.2
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.72, financing activities, 2023 column: 'Erlagda leasingavgifter 15 -6,1 -6,2'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      nci_dividends_paid:
+        value: 0
+        zero_basis: caption
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.72, financing activities: 'Utdelning till aktieägare utan bestämmande inflytande -2,9 0,0' -- the caption is printed with 0,0 in the 2023 column"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_costs_paid:
+        value: 11.7
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.72, Tilläggsupplysningar beneath the cash flow statement: 'Under perioden betald ränta uppgick till -23,5 -11,7' (2023: 11.7). A POSITIVE MAGNITUDE here. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_income_received:
+        value: 2.8
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.72, Tilläggsupplysningar: 'Under perioden erhållen ränta uppgick till 6,5 2,8' (2023: 2.8). E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      sbc:
+        value: 0.3
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.73, Förändringar i koncernens eget kapital, transactions 2023: 'Personaloptioner — värdet av anställdas prestationer 0,3 0,3' (retained earnings; the equity-settled charge, as FY2025's 1.3)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_interest_paid:
+        value: 0.985
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.94, Not 15 leasing (kEUR, 2024 2023): 'Räntekostnader redovisade i finansnettot. −1 260 −985' -- the IFRS 16.53(b) interest expense, 0.985 EUR millions; no cash lease interest stated separately (as FY2025)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      cash_and_equivalents:
+        value: 237.1
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.71, Koncernens balansräkningar, 2023 column: 'Likvida medel 21 308,5 237,1'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_noncurrent:
+        value: 173.1
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.71, Koncernens balansräkningar, långfristiga skulder, 2023 column: 'Obligationslån 23 173,0 173,1'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_current:
+        value: 0
+        zero_basis: caption
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.71, Koncernens balansräkningar, kortfristiga skulder 2023: 'Leverantörsskulder 24,4 15,2', 'Skatteskulder 13 96,9 62,0', 'Övriga skulder 24 110,3 93,7', 'Upplupna kostnader och förutbetalda intäkter 25 79,5 73,6', 'Leasingskulder 15 6,6 9,7' -- no borrowing caption among the current liabilities"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_liabilities:
+        value: 10.779
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.144, Note 30 Liabilities related to financing activities (EUR thousands): 'Net debt as at 1 January 2024 173,136 15,045 10,779 198,960' -- the lease liability stated as ONE total at 2023-12-31, 10.779 EUR millions (the 2024 balance sheet's two captions 1.4 + 9.7 round to 11.1; the stated total governs)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_assets:
+        value: 1200.1
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.112, five-year summary, 2023 column: 'Total assets 1,328.0 1,367.2 1,200.1 1,018.7 897.2'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_equity:
+        value: 759.2
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.71, Koncernens balansräkningar, 2023 column: 'Summa eget kapital 857,7 759,2' (total equity incl. non-controlling interest 'Innehav utan bestämmande inflytande -11,4 -10,8')"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_weighted_average_shares:
+        value: 137124334
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.113, five-year summary, The share, 2023 column: 'Average number of shares outstanding after dilution 139,656,744 138,529,950 137,124,334 136,881,934 136,726,751'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_eps:
+        value: 1.29
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.113, five-year summary, 2023 column: 'Earnings per share after dilution (EUR) 1.27 1.30 1.29 0.87 0.78'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      shares_outstanding_period_end:
+        value: 137285972
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.113, five-year summary, 2023 column: 'Number of shares outstanding at year-end 137,652,483 137,867,491 137,285,972 136,962,695 136,801,172'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      prepaid_delivery_obligation:
+        value: 56.7
+        source: "sources/BETS-B.ST_2024-FY_annual-financial-report_2025-04-04_en_a0.zip"
+        page: "p.95, Not 21 Likvida medel: 'Kundmedel och reservering för upparbetade jackpots var 53,6 (56,7) miljoner euro' -- players' money at 2023-12-31, repayable on demand (E136, as the 2026-Q2 entry)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+  - fiscal_year: 2024
+    period_end: 2024-12-31
+    document: "Betsson AB (publ) Annual Report 2025 (published 2026-04-01), 2024 comparative column"
+    url: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+    figures:
+      revenue:
+        value: 1106.6
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.114, consolidated income statements, 2024 column: 'Revenue 3.4 1,197.0 1,106.6'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      net_income:
+        value: 181.3
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.114, 2024 column: '- shareholders in the Parent Company 177.4 181.3'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      operating_cash_flow:
+        value: 272.9
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, consolidated cash flow statements, 2024 column: 'Cash flow from operating activities 215.6 272.9'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      working_capital_change:
+        value: -6.7
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, Changes in working capital, 2024 column: 'Changes in current receivables −24.8 −27.1' + 'Changes in current liabilities −21.1 20.4'. No total is printed; E132 worked: 20.4 - 27.1 = 6.7, a net OUTFLOW entered negative"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_intangibles:
+        value: -47.7
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2024 column: 'Acquisition of intangible fixed assets 14 −60.8 −47.7'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_ppe:
+        value: -2.3
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2024 column: 'Acquisition of property, plant and equipment 15 −3.8 −2.3'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      acquisitions_paid:
+        value: -36.4
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2024 column: 'Acquisition of shares in subsidiary companies 21.0 −36.4' (earn-out 'Paid earn out −3.4 −1.3' separate). Of it EUR 26.5m was an advance for Holland Gaming Technology / Holland Power Gaming (note 20, p.140: 'Advance payment for acquisitions of shares * ... 26,526'), cancelled and repaid in 2025 (note 33, p.145). E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_payments_capital:
+        value: -6.1
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2024 column: 'Lease payments 15 −8.3 −6.1'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      nci_dividends_paid:
+        value: -2.9
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2024 column: 'Dividend to non-controlling interests −7.4 −2.9'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_costs_paid:
+        value: 23.5
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, Additional information, 2024 column: 'Interest paid during the year amounted to −15.6 −23.5'. A POSITIVE MAGNITUDE here. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      finance_income_received:
+        value: 6.5
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, Additional information, 2024 column: 'Interest received during the year amounted to 3.5 6.5'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      sbc:
+        value: 0.9
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.118, Changes in equity for the Group, transactions 2024: 'Employee stock options, value of employee' / 'services - - - 0.9 - 0.9' (retained earnings, the equity-settled charge -- the cash flow's 'Share-based remuneration 7 3.6 2.5' includes social charges booked as a liability, as FY2025)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_interest_paid:
+        value: 1.26
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.137, note on leases, amounts recognised in the income statements (EUR thousands, 2025 2024): 'Interest expenses recognised' / '−764 −1,260' / 'in the financial net' -- 2024: 1.260 EUR millions, the IFRS 16.53(b) interest expense"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      cash_and_equivalents:
+        value: 308.5
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, consolidated balance sheets, 2024 column: 'Cash and cash equivalents 21 322.7 308.5'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_noncurrent:
+        value: 173.0
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, non-current liabilities, 2024 column: 'Bond loan 23.30 173.2 173.0'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_current:
+        value: 0
+        zero_basis: caption
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, current liabilities, 2024 column: 'Accounts payable 30 19.5 24.4', 'Tax liabilities 13 58.7 96.9', 'Other liabilities 24 89.6 110.3', 'Accrued expenses and deferred income 25 66.9 79.5', 'Lease liabilities 15.30 4.3 6.6' -- no borrowing caption among the current liabilities"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_liabilities:
+        value: 13.251
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.144, Note 30 (EUR thousands): 'Net debt as at 31 December 2024 173,034 24,432 13,251 210,717' -- the lease liability stated as ONE total, 13.251 EUR millions (balance sheet p.116: 6.6 non-current + 6.6 current)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_assets:
+        value: 1367.2
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, 2024 column: 'Total assets 1,328.0 1,367.2'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_equity:
+        value: 857.7
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, 2024 column: 'Total equity 894.0 857.7'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_weighted_average_shares:
+        value: 138529950
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.113, five-year summary, The share, 2024 column: 'Average number of shares outstanding after dilution 139,656,744 138,529,950 137,124,334 136,881,934 136,726,751'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_eps:
+        value: 1.3
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.114, 2024 column: '- after dilution (EUR) 11 1.27 1.30'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      shares_outstanding_period_end:
+        value: 137867491
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.113, 2024 column: 'Number of shares outstanding at year-end 137,652,483 137,867,491 137,285,972 136,962,695 136,801,172'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      prepaid_delivery_obligation:
+        value: 53.6
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.140, Note 21: 'Customer funds and reserves for accumulated jackpots totalled EUR 48.1 (53.6)' -- 2024-12-31: 53.6, players' money repayable on demand (E136)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+  - fiscal_year: 2025
+    period_end: 2025-12-31
+    document: "Betsson AB (publ) Annual Report 2025 (published 2026-04-01), sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+    figures:
+      net_interest_paid:
+        value: 12.1
+        stand_in: true
+        page: "p.117, 'Additional information' beneath the cash flow statement: 'Interest paid during the year amounted to -15.6' and 'Interest received during the year amounted to 3.5' (2025); net 15.6 - 3.5 = 12.1. E135 STAND-IN (owner, 2026-10-13) for the 2025-Q3 to 2026-Q2 window: no interim report states interest paid or received"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_weighted_average_shares:
+        value: 139656744
+        page: "pdf page 113, the share / five-year data table, 2025 column: 'Average number of shares outstanding after dilution 139,656,744' (basic 'Average number of shares outstanding 137,813,739'). E41 annual average: no interim report prints a diluted average (the key data table prints only 'Number of shares outstanding at end of period (million)'), so the divisor carries this year-end's date"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_interest_paid:
+        value: 0.764
+        stand_in: true
+        page: "pdf page 137, note on leases, amounts recognised in the financial statements (EUR thousands, 2025 2024): 'Depreciation, premises -7,573 -6,929' / 'Interest expenses recognised in the financial net -764 -1,260' / 'Payments of leasing fees amounts to EUR 8.3 (6.1) million'. The IFRS 16.53(b) interest EXPENSE, EUR 764 thousand = 0.764 million; no cash lease interest is stated separately. E120 STAND-IN for the 2025-Q3 to 2026-Q2 window: the interim reports print 'Lease payments' but no lease interest. E117 leg"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      sbc:
+        value: 1.3
+        page: "p.118, consolidated statement of changes in equity, 'Share-based remuneration' 1.3 under retained earnings (2025); the cash flow's 'Share-based remuneration 7 3.6' on p.117 is the add-back INCLUDING social-security charges, which the accounting policy (p.124) books as a liability rather than equity"
+        status: VERIFIED
+      finance_costs_paid:
+        value: 15.6
+        page: "p.117, 'Additional information' beneath the cash flow statement: 'Interest paid during the year amounted to -15.6' (2025 column; 2024: -23.5). A POSITIVE MAGNITUDE here"
+        status: VERIFIED
+      finance_income_received:
+        value: 3.5
+        page: "p.117, 'Additional information' beneath the cash flow statement: 'Interest received during the year amounted to 3.5' (2025 column; 2024: 6.5)"
+        status: VERIFIED
+      revenue:
+        value: 1197.0
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.114, consolidated income statements, 2025 column: 'Revenue 3.4 1,197.0 1,106.6' (the ESEF draft carried no ifrs-full Revenue fact for 2025)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      net_income:
+        value: 177.4
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.114, 2025 column: '- shareholders in the Parent Company 177.4 181.3'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      operating_cash_flow:
+        value: 215.6
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2025 column: 'Cash flow from operating activities 215.6 272.9'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      working_capital_change:
+        value: -45.9
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, Changes in working capital, 2025 column: 'Changes in current receivables −24.8 −27.1' + 'Changes in current liabilities −21.1 20.4'. No total is printed; E132 worked: 24.8 + 21.1 = 45.9, a net OUTFLOW entered negative (the Q3 2026 interim p.18 prints the Jan-Dec 25 total 'Changes in working capital ... -45.9')"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_intangibles:
+        value: -60.8
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2025 column: 'Acquisition of intangible fixed assets 14 −60.8 −47.7'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      capex_ppe:
+        value: -3.8
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2025 column: 'Acquisition of property, plant and equipment 15 −3.8 −2.3'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      acquisitions_paid:
+        value: 21.0
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2025 column: 'Acquisition of shares in subsidiary companies 21.0 −36.4' -- a NET INFLOW, entered positive as printed: note 33 (p.145) 'During the third quarter of 2025, the purchase price was repaid to Betsson, which had a positive impact on cash flow for the period of EUR 24.8 million' (Holland Gaming, cancelled), less BetClic Italy 'EUR 1.3 million' and the rest of Bukmacherska 'EUR 5.1 million'. Earn-out 'Paid earn out −3.4 −1.3' separate, as every year here"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_payments_capital:
+        value: -8.3
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2025 column: 'Lease payments 15 −8.3 −6.1'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      nci_dividends_paid:
+        value: -7.4
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.117, 2025 column: 'Dividend to non-controlling interests −7.4 −2.9'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      cash_and_equivalents:
+        value: 322.7
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, 2025 column: 'Cash and cash equivalents 21 322.7 308.5'. E149 re-cite of the ESEF fact off the rendered report (session 2026-11-30)."
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_noncurrent:
+        value: 173.2
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, non-current liabilities, 2025 column: 'Bond loan 23.30 173.2 173.0'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      financial_liabilities_current:
+        value: 0
+        zero_basis: caption
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, current liabilities, 2025 column: 'Accounts payable 30 19.5 24.4', 'Tax liabilities 13 58.7 96.9', 'Other liabilities 24 89.6 110.3', 'Accrued expenses and deferred income 25 66.9 79.5', 'Lease liabilities 15.30 4.3 6.6' -- no borrowing caption among the current liabilities"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      lease_liabilities:
+        value: 15.359
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.144, Note 30 (EUR thousands): 'Net debt as at 31 December 2025 173,204 19,475 15,359 208,038' -- the lease liability stated as ONE total, 15.359 EUR millions (balance sheet p.116: 11.0 non-current + 4.3 current). NOT IN ANY LEG: 'Supplier financing' 19,475 in the same note, which the issuer counts in its own net debt; the schema has no field for it (information, about EUR 0.14 a share)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_assets:
+        value: 1328.0
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, 2025 column: 'Total assets 1,328.0 1,367.2'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      total_equity:
+        value: 894.0
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.116, 2025 column: 'Total equity 894.0 857.7'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      diluted_eps:
+        value: 1.27
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.114, 2025 column: '- after dilution (EUR) 11 1.27 1.30'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      shares_outstanding_period_end:
+        value: 137652483
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.113, 2025 column: 'Number of shares outstanding at year-end 137,652,483 137,867,491 137,285,972 136,962,695 136,801,172'"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      prepaid_delivery_obligation:
+        value: 48.1
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "p.140, Note 21: 'Customer funds and reserves for accumulated jackpots totalled EUR 48.1 (53.6)' -- 2025-12-31: 48.1, players' money repayable on demand (E136)"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      pension_deficit:
+        value: 0
+        zero_basis: note
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "Note 2 / accounting policies: the Group has 'only defined-contribution pension plans' (the Alecta ITP part is defined-benefit in form and REPORTED as defined-contribution); no net defined-benefit liability is recognised. Same reading as the 2026-Q2 entry (E110 sweep 2026-09-04), placed on the fiscal year so the roll-forward carries it (E140.1(3))"
+        status: VERIFIED
+        verified_kind: machine_read_back
+      asset_retirement_obligation:
+        value: 0
+        zero_basis: searched
+        source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+        page: "E107 SEARCHED ABSENCE, as the 2026-Q2 entry (E110 sweep 2026-09-04): 'asset retirement', 'restoration', 'dismantl', 'make good' -- zero occurrences in the Annual Report 2025; no such caption on the balance sheet p.116. Placed on the fiscal year so the roll-forward carries it"
+        status: VERIFIED
+        verified_kind: machine_read_back
+
+# E140.1(3): the latest balance sheet, 2026-09-30 (Q3 interim), rolled from
+# the FY2025 year-end. Entered 2026-11-30 by the session.
+roll_forward:
+  period_end: 2026-09-30
+  from_year_end: 2025-12-31
+  document: "Betsson AB (publ) interim report July-September 2026 (2026-10-22), sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+  url: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+  figures:
+    working_capital_change:
+      value: 42.4
+      source: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+      page: "p.18, consolidated cash flow statement, Jan-Sep 26 column: 'Changes in working capital 4.3 -15.6 42.4 -16.4 -45.9' -- a net INFLOW year to date (the Jan-Dec 25 column -45.9 is the annual report's two lines summed). E140.1(3): neutralised in the bridge"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    cash_and_equivalents:
+      value: 284.7
+      source: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+      page: "p.17, consolidated balance sheet, 30 Sep 26 column: 'Cash and cash equivalents 284.7 394.2 322.7'"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    financial_liabilities_noncurrent:
+      value: 74.2
+      source: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+      page: "p.17, non-current, 30 Sep 26: 'Bond 74.2 99.1 173.2' (the 2025/2029 series, p.10 'Bond 2025/2029 (MEUR) 74.2')"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    financial_liabilities_current:
+      value: 99.6
+      source: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+      page: "p.17, current, 30 Sep 26: 'Bond 99.6 71.0 -' (the 2024/2027 series, due Sep 2027; p.10 'Bond 2024/2027 (MEUR) 99.6'). The EUR 75m RCF signed in July was 'undrawn at the end of the quarter' (p.10)"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    lease_liabilities:
+      value: 27.9
+      source: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+      page: "E71: p.17, 30 Sep 26: 'Lease liabilities 23.7 5.7 11.0' (non-current) + 'Lease liabilities 4.2 4.6 4.3' (current); the interim states no total, the annual report's note 30 treats them as one liability. E132 worked: 23.7 + 4.2 = 27.9"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    prepaid_delivery_obligation:
+      value: 48.5
+      source: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+      page: "p.10, Financial position: 'Customer balances and reserves for accumulated jackpots were EUR 48.5 (54.1) million' -- players' money at 30 Sep 2026, inside 'Other current liabilities 333.9' (E136)"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    diluted_weighted_average_shares:
+      value: 139656744
+      source: "sources/BETS-B.ST_2025-FY_annual-financial-report_2026-04-01_en_a1.pdf"
+      page: "CARRIED from the fiscal year-end 2025-12-31 (E88 / E41 annual-only: no interim report prints a weighted-average diluted count -- the Q3 2026 key ratios p.21 give only 'Number of shares outstanding at end of period (million) 135.3'). AR 2025 p.113, five-year summary, 2025 column: 'Average number of shares outstanding after dilution 139,656,744 138,529,950 137,124,334 136,881,934 136,726,751'. Conservative: 3.2 % above the 135,305,282 outstanding at 2026-09-30, which stays memo (E88)"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    shares_issued_period_end:
+      value: 139635838
+      source: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+      page: "p.14, ownership structure: 'The total number of shares and votes in Betsson amounts to 139,635,838'"
+      status: VERIFIED
+      verified_kind: machine_read_back
+    treasury_shares_period_end:
+      value: 4330556
+      source: "sources/BETS-B.ST_2026-Q3_interim-report-q1-and-q3_2026-10-22_en_a0.pdf"
+      page: "p.14: 'Betsson’s treasury shares amounted to 2,747,433 C-shares and 1,583,123 B-shares at the end of the period'. E132 worked: 2,747,433 + 1,583,123 = 4,330,556 (outstanding 135,305,282; key ratios p.21 'Number of shares outstanding at end of period (million) 135.3')"
+      status: VERIFIED
+      verified_kind: machine_read_back

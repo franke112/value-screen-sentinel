@@ -1,0 +1,39 @@
+ticker: SF.ST
+dated: '2026-11-17'
+ruling: E140(3)-(4), E140.2, E142(4)
+money: SEK whole
+money_unit: whole
+basis_balance_sheet: '2026-09-30'
+searched:
+- 'Interim reports Q4 2025 (year-end release 2026-02-04), Q1 (2026-04-29), Q2 (2026-07-24) and Q3 2026 (2026-10-23, and
+  its correction release 1472082 -- the report text is identical, only the attachment order differed), read by a fetch
+  agent and checked by the session: notes 6 (earnouts, net debt), significant events'
+- 'Annual Report 2025 note 21 (earnouts) and note 13 (acquisitions)'
+- 'Nasdaq Stockholm feed for StillFront AB, releases to 2026-11-17 (vss nordic): no acquisition announced after 2025-12-31'
+deals:
+- name: Earnouts still due on the 2020-22 acquisitions (six studios), settled in 2027
+  date: '2027-06-30'
+  status: pending
+  closed: null
+  low: 470000000
+  high: 671000000
+  fcf: 0
+  source: 'Q3 2026 Note 6, p.21: "Cash - 470 470 / Equity - 201 201 / Total provisions for earnout - 671 671" -- SEK 470m
+    expected in cash and 201m in shares, all due in 2027 (AR 2025 note 21: "the last payout is due in 2027"). A deal
+    payment after the cut: low = the cash part, high = with the share part (the shares come out of treasury stock bought
+    for it, or are issued). The company itself states net debt incl. all earnouts at 4,424 = 3,753 + 671.'
+- name: OFM Studios GmbH, divested by management buyout
+  date: '2026-06-03'
+  status: closed
+  closed: '2026-06-03'
+  low: 0
+  high: 0
+  fcf: 0
+  source: 'Q2 2026 report p.8: "the company had divested OFM Studios GmbH through a management buyout for EUR 2.1 million".
+    Closed before the cut: the proceeds are in the 2026-09-30 cash. E140.2 would take its own FCF out of FCF0; no figure
+    is printed for it (a small studio), so fcf 0 -- named, not estimated.'
+none_found: false
+notes: 'Not deals, named for the reader: the Gameberry settlement (USD 26.5m one-time payment by Moonfrog, Q2 2026,
+  "upfront Gameberry settlement of SEK 196 million") is an operating payment already out of the cut''s cash; earnouts of
+  SEK 515m cash and 188m shares were settled in Q2 2026, before the cut. Refinancing 2026: new SEK 1bn bond 2030, SEK 2bn
+  RCF to June 2028, term loan to September 2028.'

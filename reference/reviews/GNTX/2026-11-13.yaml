@@ -1,0 +1,106 @@
+schema: vss/review v1
+ticker: GNTX
+date: 2026-11-13
+status_at_start: WATCH-PRICED
+prepare_report: reports/prepare/GNTX-2026-11-13.json
+prepare_waived: null
+started_at: tier-mbp
+resume_reason: "already struck 2026-11-08 (run record reference/run-records/GNTX-2026-11-08-e166.json; first strike reference/GNTX-STRIKE-2026-10-27.md), verdict WATCH-PRICED -- the prepare report of 2026-11-13 says resume at tier-mbp"
+steps:
+  - step: hard-kills
+    outcome: null
+    text: ""
+    answered_at: null
+    skipped: true
+    skip_reason: "resumed at tier-mbp: already struck 2026-11-08, run record GNTX-2026-11-08-e166"
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: conviction
+    outcome: null
+    text: ""
+    answered_at: null
+    skipped: true
+    skip_reason: "resumed at tier-mbp: already struck 2026-11-08, run record GNTX-2026-11-08-e166"
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: basis
+    outcome: null
+    text: ""
+    answered_at: null
+    skipped: true
+    skip_reason: "resumed at tier-mbp: already struck 2026-11-08, run record GNTX-2026-11-08-e166"
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: flow
+    outcome: null
+    text: ""
+    answered_at: null
+    skipped: true
+    skip_reason: "resumed at tier-mbp: already struck 2026-11-08, run record GNTX-2026-11-08-e166"
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: net-debt
+    outcome: null
+    text: ""
+    answered_at: null
+    skipped: true
+    skip_reason: "resumed at tier-mbp: already struck 2026-11-08, run record GNTX-2026-11-08-e166"
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: divisor
+    outcome: null
+    text: ""
+    answered_at: null
+    skipped: true
+    skip_reason: "resumed at tier-mbp: already struck 2026-11-08, run record GNTX-2026-11-08-e166"
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: growth-view
+    outcome: null
+    text: ""
+    answered_at: null
+    skipped: true
+    skip_reason: "resumed at tier-mbp: the registered view stands (reference/growth-views/GNTX.md)"
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: strike
+    outcome: null
+    text: ""
+    answered_at: null
+    skipped: true
+    skip_reason: "resumed at tier-mbp: already struck 2026-11-08, run record GNTX-2026-11-08-e166"
+    documents_opened: []
+    rulings_cited: []
+    verification: []
+  - step: tier-mbp
+    outcome: next
+    text: "tier 2, ganska säker på detta det verkar inte finnas mycket konkuranns, bolaget går bra inget fel men deras marginaler är lite svaga."
+    answered_at: 2026-11-13T12:54:03+01:00
+    skipped: false
+    skip_reason: null
+    documents_opened: [reports/prepare/GNTX-2026-11-13.md]
+    rulings_cited: []
+    verification: []
+  - step: verdict
+    outcome: entry
+    text: "jag har köpt gentex idag NNN kr och lagt order på NNN på avanza zero och NNN på avanza global / men vad pratar du om vi har redan köpt in gentex jag gav dig allt"
+    answered_at: 2026-11-16T09:53:54+01:00
+    skipped: false
+    skip_reason: null
+    documents_opened: [reports/prepare/GNTX-2026-11-13.md, reference/reviews/GNTX/2026-11-13-spruce-burgundy.md]
+    rulings_cited: []
+    verification: []
+growth_view:
+  base: 0.04
+  bear: -0.0202
+  bull: 0.04
+  reasons: "standing view, reference/growth-views/GNTX.md (its date is registered_at)"
+  registered_at: 2026-10-27T00:00:00+01:00
+note: "BOUGHT 2026-11-13: NN shares at 19.55 USD (NNN USD, about NNN SEK), account ACCOUNT-A (owner: \"jag har köpt gentex idag NNN kr\")."

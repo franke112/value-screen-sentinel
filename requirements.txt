@@ -1,0 +1,17 @@
+# What the program is built and tested on. Every line names one version: a new
+# one comes in by a change here, with all tests run on it, never by itself.
+#
+#   install:  .venv/bin/python -m pip install --require-hashes -r requirements.lock
+#   change:   edit a line here, then
+#             pip-compile --generate-hashes --strip-extras --allow-unsafe -o requirements.lock requirements.txt
+#   check:    .venv/bin/python -m vss doctor --vulnerabilities
+yfinance==1.7.0
+pandas==3.0.5
+pyyaml==6.0.3
+pypdf[crypto]==7.4.2
+pytest==9.1.1
+openpyxl==3.1.5
+exchange_calendars==4.13.2
+lxml==6.1.2
+requests==2.34.2
+pyflakes==4.1.0

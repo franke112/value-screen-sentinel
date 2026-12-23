@@ -1,0 +1,14 @@
+ticker: DECK
+dated: '2026-12-10'
+ruling: E140(3)-(4)
+money: whole units of the reporting currency
+money_unit: whole
+basis_balance_sheet: '2026-03-31'
+searched:
+- 'EDGAR submissions: every 8-K, 10-Q and 10-K filed after the basis balance-sheet date, deal sentences extracted
+  by tools (scan 2026-10-27)'
+- issuer press releases and news search (subagent sweep 2026-10-27)
+- 'EDGAR submissions re-read 2026-12-09/10: 8-K 2026-08-31 (1.01/2.03 revolver amendment), 8-K 2026-09-15 (5.07 AGM), 8-K 2026-10-22 (2.02 Q2 FY2027 results, 5.02 director Levesque for Shanahan from 2026-12-01), 10-Q 2026-10-29; no 8-K after 2026-10-22. Q2 Ex. 99.1 read: no acquisition, no disposal; news search (two) found no deal'
+deals: []
+none_found: true
+notes: No deal. Credit agreement amendment 8-K 2026-08-31. 2026-12-10 re-sweep -- still no deal; Koolaburra is being phased out (Q2 release), not sold.

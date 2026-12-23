@@ -1,0 +1,451 @@
+{
+ "ticker": "EVO.ST",
+ "currency": "EUR",
+ "run_ts": "2026-11-17T12:55:25+01:00",
+ "basis": "annual FY2025",
+ "shares": {
+  "count": 189082752.0,
+  "basis": "weighted-average DILUTED count for roll-forward balance sheet 2026-09-30, the same window as the flows (E38)",
+  "as_of": "2026-09-30",
+  "point_in_time": null,
+  "point_in_time_as_of": null,
+  "unit": "whole",
+  "divisor_basis": "weighted_average",
+  "prior_average": null,
+  "drift": null
+ },
+ "sbc": {
+  "treatment": "deducted",
+  "amount": 1815000.0,
+  "basis": ""
+ },
+ "interest": {
+  "in_operating_cash_flow": true,
+  "page": "sources/EVO.ST_UNKNOWN_interim-report-q1-and-q3_2026-10-23_en_a0.pdf p.11, Condensed consolidated statement of cash flow, ABOVE 'Cash flow from operating activities before changes in working capital': 'Interest received 3,521 2,546 12,488 10,341 13,816 11,669' and 'Interest paid -1,345 -108 -4,993 -546 -4,918 -471'; the annual reports print the same layout (AR 2025 p.88)",
+  "net_interest_paid": -11198000.0,
+  "source": "cash_flow_statement"
+ },
+ "bridge": {
+  "net_debt": -652637000.0,
+  "items": {
+   "short_term_investments": null,
+   "current_financial_assets": null,
+   "leases": 0.0,
+   "pensions": 3771000.0,
+   "asset_retirement_obligations": 0.0,
+   "prepaid_delivery_obligations": 0.0,
+   "non_controlling_interests": "not a bridge item \u2014 E105 deducts the dividends PAID to minorities in the FLOW, and declines to value the stake as a liability (a second unaudited lever, E29's ground)"
+  },
+  "note": "borrowings 0 + 0 + leases 0 -- the IFRS 16 liability 109,306,000 LEAVES net debt whole (E117: its cash is in the flow; one lessee model, no split) + pension deficit 3,771,000 (E35.1) + asset retirement obligations 0 (E68) + prepaid delivery obligations 0 (E81) - cash 656,408,000 - other current financial assets DATA MISSING, so nothing is subtracted for them: omitting an ASSET raises net debt and lowers the value, which is the safe direction. No NCI, associate, preferred or convertible leg exists in this schema (E35); a separately presented pension ASSET is not netted (E35.1). Capex legs: split: capex_ppe + capex_intangibles, as the accounts print them"
+ },
+ "dates": {
+  "flows_window_end": "2025-12-31",
+  "balance_sheet": "2026-09-30",
+  "share_count": "2026-09-30",
+  "price": "2026-11-16"
+ },
+ "growth": {
+  "base": 0.03,
+  "view_file": "reference/growth-views/EVO.ST.md",
+  "view_date": "2026-11-17",
+  "bear": -0.02,
+  "bull": 0.06
+ },
+ "operating_cash_flow": 1255217000.0,
+ "capex": -134830000.0,
+ "conventions": {
+  "horizon_years": 10,
+  "terminal_growth": 0.025,
+  "mid_year": false,
+  "first_year_flow": "FCF0 * (1 + g)"
+ },
+ "rate": {
+  "rate": 0.095,
+  "core_expected_return": null,
+  "premium": null,
+  "band": 0.005
+ },
+ "inputs": [
+  {
+   "name": "capex_ppe",
+   "value": -64599000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities ctx c-1 2025-01-01..2025-12-31, displayed '64 599', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.88 row 'Acquisition of property, plant and equipment 12 \u201364,599 \u201365,318'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "capex_intangibles",
+   "value": -70231000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities ctx c-1 2025-01-01..2025-12-31, displayed '70 231', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.88 row 'Acquisition of intangible assets 11 \u201370,231 \u201371,395'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "operating_cash_flow",
+   "value": 1255217000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:CashFlowsFromUsedInOperatingActivities ctx c-1 2025-01-01..2025-12-31, displayed '1 255 217', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.88 row 'Cash flow from operating activities 1,255,217 1,301,004'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "sbc",
+   "value": 1815000.0,
+   "provenance": "p.121, Note 23 cash flow, Adjustment for non-cash items, 2025 column (warrants vesting = the SBC add-back): 'Warrants vesting 1,815 1,605'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "net_interest_paid",
+   "value": -11198000.0,
+   "provenance": "E18: finance_costs_paid - finance_income_received, both on annual FY2025",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "diluted_weighted_average_shares",
+   "value": 189082752.0,
+   "provenance": "p.8, Condensed consolidated income statement, Jul-Sep 2026 column (quarter, whole shares): 'Average number of shares, diluted 189,082,752 202,468,281 195,184,006 204,005,144 196,335,351 202,951,204'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "financial_liabilities_current",
+   "value": 0.0,
+   "provenance": "p.9, Condensed consolidated balance sheet: no interest-bearing borrowings line exists on the balance sheet (only lease liabilities, tax, payables, other): 'Current lease liabilities 20,282 16,640 18,238'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "financial_liabilities_noncurrent",
+   "value": 0.0,
+   "provenance": "p.9, Condensed consolidated balance sheet: no bonds or bank borrowings line exists on the balance sheet: 'Non-current lease liabilities 89,024 70,709 72,830'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "lease_liabilities",
+   "value": 109306000.0,
+   "provenance": "p.9, Condensed consolidated balance sheet, first column: 'Non-current lease liabilities 89,024 70,709 72,830' + 'Current lease liabilities 20,282 16,640 18,238' [non-current 89,024 + current 20,282 = 109,306]",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "pension_deficit",
+   "value": 3771000.0,
+   "provenance": "p.9, Condensed consolidated statement of financial position, 30/09/2026 column: 'Provision for pensions 3,771 1,670 3,952'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "asset_retirement_obligation",
+   "value": 0.0,
+   "provenance": "E68 caption zero. p.9, Condensed consolidated statement of financial position, 30/09/2026: liabilities 'Deferred tax liabilities 55,337', 'Provision for pensions 3,771', 'Non-current lease liabilities 89,024', 'Other non-current liabilities 35,866', 'Accounts payable 15,484', 'Current tax liabilities 1,035,900', 'Current lease liabilities 20,282', 'Other current liabilities 68,127', 'Accrued expenses and prepaid income 60,993'; no restoration or asset-retirement caption.",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "prepaid_delivery_obligation",
+   "value": 0.0,
+   "provenance": "E81 caption zero. p.9, Condensed consolidated statement of financial position, 30/09/2026: liabilities 'Deferred tax liabilities 55,337', 'Provision for pensions 3,771', 'Non-current lease liabilities 89,024', 'Other non-current liabilities 35,866', 'Accounts payable 15,484', 'Current tax liabilities 1,035,900', 'Current lease liabilities 20,282', 'Other current liabilities 68,127', 'Accrued expenses and prepaid income 60,993'; no streaming, prepaid-offtake or prepaid-delivery caption.",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "cash_and_equivalents",
+   "value": 656408000.0,
+   "provenance": "p.9, Condensed consolidated balance sheet, first column (includes restricted jackpot cash): 'Cash and cash equivalents* 656,408 656,378 817,951'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "lease_payments_capital",
+   "value": -19452000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities ctx c-1 2025-01-01..2025-12-31, displayed '19 452', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.88 row 'Repayment of lease liabilities 17, 23 \u201319,452 \u201318,272'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "lease_interest_paid",
+   "value": 4433000.0,
+   "provenance": "p.106, Note 8 financial expenses, 2025 column: 'Interest expenses on lease liabilities \u20134,433 \u20133,988 \u2014 \u2014' -- E120 STAND-IN: the expense charged, no lease-interest PAID line is printed",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 capex_ppe",
+   "value": -42219000.0,
+   "provenance": "ESEF b1b850c2 ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities ctx c-2 2023-01-01..2023-12-31, displayed '42 219', decimals -3 | E151 second reading: sources/EVO.ST_2023-FY_annual-financial-report_2024-04-05_en_a0.pdf p.72 row 'Acquisition of property, plant and equipment \u201342,219 \u201360,661'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2023 capex_intangibles",
+   "value": -51973000.0,
+   "provenance": "ESEF b1b850c2 ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities ctx c-2 2023-01-01..2023-12-31, displayed '51 973', decimals -3 | E151 second reading: sources/EVO.ST_2023-FY_annual-financial-report_2024-04-05_en_a0.pdf p.72 row 'Acquisition of intangible assets \u201351,973 \u201336,278'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2023 lease_payments_capital",
+   "value": -18907000.0,
+   "provenance": "ESEF b1b850c2 ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities ctx c-2 2023-01-01..2023-12-31, displayed '18 907', decimals -3 | E151 second reading: sources/EVO.ST_2023-FY_annual-financial-report_2024-04-05_en_a0.pdf p.72 row 'Repayment of lease liabilities \u201318,907 \u201314,145'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2023 lease_interest_paid",
+   "value": 3405000.0,
+   "provenance": "p.98, Note 8 financial expenses, 2023 column (expense charged; no separate lease-interest paid line; also included in financial expenses): 'Interest expenses on lease liabilities2) \u20133,405 \u20133,007' -- E120 STAND-IN: the expense charged, no lease-interest PAID line is printed",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 operating_cash_flow",
+   "value": 1168447000.0,
+   "provenance": "ESEF b1b850c2 ifrs-full:CashFlowsFromUsedInOperatingActivities ctx c-2 2023-01-01..2023-12-31, displayed '1 168 447', decimals -3 | E151 second reading: sources/EVO.ST_2024-FY_annual-financial-report_2025-04-14_en_a0.pdf p.80 row 'Cash flow from operating activities 1,301,004 1,168,447'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2023 working_capital_change",
+   "value": -64598000.0,
+   "provenance": "p.72, Consolidated statement of cash flows, 2023 column: 'Increase/decrease accounts receivable \u201372,370 \u201372,075' + 'Increase/decrease accounts payable 3,044 1,198' + 'Increase/decrease other working capital 4,728 \u20137,248'. No total is printed; E132 worked: 3,044 + 4,728 - 72,370 = 64,598, a net OUTFLOW entered negative",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 sbc",
+   "value": 1962000.0,
+   "provenance": "p.100, Note on incentive programmes: 'Total personnel cost expensed in 2023 related to the warrant programmes amounted to EUR' / next line, 2023 (warrant personnel cost; Evolution has no other share-based pay): '1,962 thousand (2,471).'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2023 acquisitions_paid",
+   "value": -47536000.0,
+   "provenance": "ESEF b1b850c2 ifrs-full:CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities ctx c-2 2023-01-01..2023-12-31, displayed '47 536', decimals -3",
+   "entered_by": "store",
+   "verified": "UNVERIFIED"
+  },
+  {
+   "name": "annual FY2024 capex_ppe",
+   "value": -65318000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities ctx c-2 2024-01-01..2024-12-31, displayed '65 318', decimals -3 | E151 second reading: sources/EVO.ST_2024-FY_annual-financial-report_2025-04-14_en_a0.pdf p.80 row 'Acquisition of property, plant and equipment 12 \u201365,318 \u201342,219'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2024 capex_intangibles",
+   "value": -71395000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities ctx c-2 2024-01-01..2024-12-31, displayed '71 395', decimals -3 | E151 second reading: sources/EVO.ST_2024-FY_annual-financial-report_2025-04-14_en_a0.pdf p.80 row 'Acquisition of intangible assets 11 \u201371,395 \u201351,973'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2024 lease_payments_capital",
+   "value": -18272000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities ctx c-2 2024-01-01..2024-12-31, displayed '18 272', decimals -3 | E151 second reading: sources/EVO.ST_2024-FY_annual-financial-report_2025-04-14_en_a0.pdf p.80 row 'Repayment of lease liabilities 17, 23 \u201318,272 \u201318,907'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2024 lease_interest_paid",
+   "value": 3988000.0,
+   "provenance": "p.107, Note 8 financial expenses, 2024 column: 'Interest expenses on lease liabilities2) \u20133,988 \u20133,405' -- E120 STAND-IN: the expense charged, no lease-interest PAID line is printed",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 operating_cash_flow",
+   "value": 1301004000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:CashFlowsFromUsedInOperatingActivities ctx c-2 2024-01-01..2024-12-31, displayed '1 301 004', decimals -3 | E151 second reading: sources/EVO.ST_2024-FY_annual-financial-report_2025-04-14_en_a0.pdf p.80 row 'Cash flow from operating activities 1,301,004 1,168,447'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2024 working_capital_change",
+   "value": -58879000.0,
+   "provenance": "p.80, Consolidated statement of cash flows, 2024 column: 'Increase/decrease accounts receivable \u201360,344 \u201372,370' + 'Increase/decrease accounts payable 2,480 3,044' + 'Increase/decrease other working capital \u20131,015 4,728'. No total is printed; E132 worked: 2,480 - 60,344 - 1,015 = 58,879, a net OUTFLOW entered negative",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 sbc",
+   "value": 1605000.0,
+   "provenance": "p.114, Note 23 cash flow, Adjustment for non-cash items, 2024 column (Warrants vesting = SBC add-back): 'Warrants vesting 1,605 1,962 \u2014 \u2014'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2024 acquisitions_paid",
+   "value": -7583000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:CashFlowsUsedInObtainingControlOfSubsidiariesOrOtherBusinessesClassifiedAsInvestingActivities ctx c-2 2024-01-01..2024-12-31, displayed '7 583', decimals -3",
+   "entered_by": "store",
+   "verified": "UNVERIFIED"
+  },
+  {
+   "name": "annual FY2025 capex_ppe",
+   "value": -64599000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PurchaseOfPropertyPlantAndEquipmentClassifiedAsInvestingActivities ctx c-1 2025-01-01..2025-12-31, displayed '64 599', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.88 row 'Acquisition of property, plant and equipment 12 \u201364,599 \u201365,318'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2025 capex_intangibles",
+   "value": -70231000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PurchaseOfIntangibleAssetsClassifiedAsInvestingActivities ctx c-1 2025-01-01..2025-12-31, displayed '70 231', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.88 row 'Acquisition of intangible assets 11 \u201370,231 \u201371,395'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2025 lease_payments_capital",
+   "value": -19452000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities ctx c-1 2025-01-01..2025-12-31, displayed '19 452', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.88 row 'Repayment of lease liabilities 17, 23 \u201319,452 \u201318,272'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2025 lease_interest_paid",
+   "value": 4433000.0,
+   "provenance": "p.106, Note 8 financial expenses, 2025 column: 'Interest expenses on lease liabilities \u20134,433 \u20133,988 \u2014 \u2014' -- E120 STAND-IN: the expense charged, no lease-interest PAID line is printed",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 operating_cash_flow",
+   "value": 1255217000.0,
+   "provenance": "ESEF 0883e0af ifrs-full:CashFlowsFromUsedInOperatingActivities ctx c-1 2025-01-01..2025-12-31, displayed '1 255 217', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.88 row 'Cash flow from operating activities 1,255,217 1,301,004'",
+   "entered_by": "store",
+   "verified": "VERIFIED (two_source)"
+  },
+  {
+   "name": "annual FY2025 working_capital_change",
+   "value": -33711000.0,
+   "provenance": "p.88, Consolidated statement of cash flows, 2025 column: 'Increase/decrease accounts receivable \u201339,248 \u201360,344' + 'Increase/decrease accounts payable \u20134,605 2,480' + 'Increase/decrease other working capital 10,142 \u20131,015'. No total is printed; E132 worked: 10,142 - 39,248 - 4,605 = 33,711, a net OUTFLOW entered negative",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 sbc",
+   "value": 1815000.0,
+   "provenance": "p.121, Note 23 cash flow, Adjustment for non-cash items, 2025 column (warrants vesting = the SBC add-back): 'Warrants vesting 1,815 1,605'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "annual FY2025 acquisitions_paid",
+   "value": -11191000.0,
+   "provenance": "p.88, Consolidated statement of cash flows, 2025 column: 'Acquisition of subsidiaries 25 \u201311,191 \u20137,583'",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  },
+  {
+   "name": "working_capital_change 2025-12-31..2026-09-30",
+   "value": 77138000.0,
+   "provenance": "year to date roll-forward 2026-09-30: p.11, Condensed consolidated statement of cash flow, Jan-Sep 2026 column: 'Increase/decrease accounts receivable 29,590 27,106 71,176 9,886 22,042 -39,248' + 'Increase/decrease accounts payable 2,911 -1,031 4,114 -2,914 2,423 -4,605' + 'Increase/decrease other working capital -18 9,083 1,848 3,526 8,464 10,142'. No total is printed; E132 worked: 71,176 + 4,114 + 1,848 = 77,138, a net INFLOW. E140.1(3): neutralised in the bridge",
+   "entered_by": "store",
+   "verified": "VERIFIED (machine_read_back)"
+  }
+ ],
+ "tool_commit": "vss strike 2026-11-17, 8f3a4ad",
+ "notes": "First full strike 2026-11-17 (owner: 'fullverdera alla'). EVERY VALUE HERE IS EUR PER SHARE (the accounts' currency); the close 873.00 is SEK. The g* and the 'returns ~3.2% a year' lines divide EUR by SEK and are VOID (E24: the conversion is made before fv_base is written). At EUR->SEK 11.1142 (EURSEK=X close 2026-11-17, converted side: accounts) base 92.94 EUR = 1,032.95 SEK, bear 59.94 = 666.19, bull 118.63 = 1,318.48 SEK: base/close 1.18x.",
+ "money_unit": "whole",
+ "nci_dividends_paid": 0.0,
+ "undetermined": [],
+ "fcf_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_debt_reported": {
+  "value": null,
+  "page": "",
+  "verified": false
+ },
+ "net_income": {
+  "value": 1062096000.0,
+  "page": "ESEF 0883e0af ifrs-full:ProfitLossAttributableToOwnersOfParent ctx c-1 2025-01-01..2025-12-31, displayed '1 062 096', decimals -3 | E151 second reading: sources/EVO.ST_2025-FY_annual-financial-report_2026-04-01_en_a0.pdf p.85 row 'Owners of the Parent Company 1,062,096 1,244,015'",
+  "verified": true
+ },
+ "lease": {
+  "in_operating_cash_flow": false,
+  "page": "FRAMEWORK-EDITS E70, applied 2026-11-17 to an IFRS 16 filer IFRS 16.50(b): principal payments are FINANCING activities. The filer's own statement, Q3 2026 p.11: 'Repayment of lease liability -4,595 -4,872 -14,229 -14,930 -18,751 -19,452' under financing",
+  "principal_added_back": null,
+  "leg": "`lease_payments_capital` + `lease_interest_paid`, DEDUCTED (E117: the IFRS 16 principal and lease interest)",
+  "rule": "E117",
+  "lease_cash_deducted": 23885000.0,
+  "principal_paid": 19452000.0,
+  "interest_paid": 4433000.0,
+  "liability_excluded": 109306000.0
+ },
+ "e140": {
+  "years": [
+   {
+    "label": "annual FY2023",
+    "operating_cash_flow": 1168447000.0,
+    "working_capital": -64598000.0,
+    "capex": -94192000.0,
+    "sbc": 1962000.0,
+    "acquisitions": -47536000.0,
+    "lease_cash": 22312000.0
+   },
+   {
+    "label": "annual FY2024",
+    "operating_cash_flow": 1301004000.0,
+    "working_capital": -58879000.0,
+    "capex": -136713000.0,
+    "sbc": 1605000.0,
+    "acquisitions": -7583000.0,
+    "lease_cash": 22260000.0
+   },
+   {
+    "label": "annual FY2025",
+    "operating_cash_flow": 1255217000.0,
+    "working_capital": -33711000.0,
+    "capex": -134830000.0,
+    "sbc": 1815000.0,
+    "acquisitions": -11191000.0,
+    "lease_cash": 23885000.0
+   }
+  ],
+  "tax_country": "SE",
+  "tax_rate": 0.206,
+  "ledger": "reference/events/EVO.ST.yaml",
+  "ledger_dated": "2026-11-17",
+  "cut": "2026-09-30",
+  "deals": [
+   {
+    "name": "Contingent consideration still due (Big Time Gaming to 2031, Nolimit City, Arcadia)",
+    "closed": null,
+    "low": 35866000.0,
+    "high": 53731000.0,
+    "fcf": 0.0,
+    "source": "Interim reports print only the non-current part: Q3 2026 p.9 \"Other non-current liabilities 35,866\" (55,221 of 55,251 at 2025-12-31 was contingent consideration). High = AR 2025 Level 3 total 79,851 less the 26,120 paid Jan-Sep 2026 (Q3 p.16: NLC -11,129, BTG -14,560, Arcadia -431) = 53,731, before accretion and revaluation. Payments after the cut, so in the bridge at the high end."
+   }
+  ],
+  "deals_in_balance_sheet": [
+   "Live casino studio operation in Argentina (bought from a competitor leaving the market)"
+  ],
+  "flow_deal_fcf": 0.0,
+  "rolled_from": "2025-12-31",
+  "wc_since_year_end": 77138000.0,
+  "wc_since_page": "year to date roll-forward 2026-09-30: p.11, Condensed consolidated statement of cash flow, Jan-Sep 2026 column: 'Increase/decrease accounts receivable 29,590 27,106 71,176 9,886 22,042 -39,248' + 'Increase/decrease accounts payable 2,911 -1,031 4,114 -2,914 2,423 -4,605' + 'Increase/decrease other working capital -18 9,083 1,848 3,526 8,464 10,142'. No total is printed; E132 worked: 71,176 + 4,114 + 1,848 = 77,138, a net INFLOW. E140.1(3): neutralised in the bridge",
+  "e142": {
+   "history": "config/history/EVO.ST.yaml",
+   "repeat_buyer": true,
+   "acquisitions_mean": 22103333.333333332,
+   "roiic_base": 1.1361531169215944,
+   "roiic_bear": 0.9681994692629783,
+   "roiic_base_how": "operating profit 620,588,667 (2020-2022 mean) -> 1,273,196,333 (2023-2025 mean); organic x1.093 (3 of 3 years at the view's 3.0%); after tax 20.6%: 472,479,499 on capital added 415,859,000 = 113.62%",
+   "roiic_bear_how": "operating profit 299,700,000 (2020) -> 1,257,306,000 (2025); organic x1.127 (4 of 5 years at the view's 3.0%); after tax 20.6%: 730,024,336 on capital added 754,002,000 = 96.82%",
+   "cyclical": false,
+   "level_base": 1.0,
+   "level_bear": 0.9588593203116867,
+   "level_how": "not cyclical (E143(3)); bear level x0.959: the weakest E140 year 1,049,981,000 over the mean 1,095,031,333 (E143(4))",
+   "growth_how": "VIEW, NOT DERIVED (E144(4)): fewer than five organic years in config/history/EVO.ST.yaml; the registered view reference/growth-views/EVO.ST.md",
+   "pension_after_tax": true
+  },
+  "e154": true,
+  "e154_1": true
+ }
+}

@@ -1,0 +1,46 @@
+ticker: CMCSA
+dated: '2026-11-16'
+ruling: E140(3)-(4), E140.2
+money: whole units of the reporting currency
+money_unit: whole
+basis_balance_sheet: '2025-12-31'
+searched:
+- 'EDGAR submissions: every 8-K, 10-Q and 10-K filed 2026-01-01..2026-11-16, read by item number (scan 2026-11-16):
+  2.02 releases (2026-01-29, 04-23, 07-23, 10-22); 8.01 2026-01-05 (Versant separation completed 2026-01-02);
+  7.01 2026-03-16 (pro forma trending schedule after Versant); 5.02 2026-02-27; 8.01 2026-05-27, 06-02, 06-03
+  (cash tender offers for senior notes due 2027-2030: refinancing, in the balance sheet); 5.07 2026-06-12;
+  8.01 2026-06-29 (plan to spin off NBCUniversal and Sky)'
+- '10-Q 2026-09-30: cash flow statement (Acquisitions, net of cash acquired: nil in 2026; 1,279 million in nine
+  months 2025), the Versant note (Versant distributed 2.25bn of cash to Comcast on the separation date, funded
+  by 3.0bn of its own borrowing, a net 750m to Versant; proceeds used to redeem the 3.15 % notes due March 2026)'
+- 'Versant Media Group (CIK 2067876) 10-K FY2025, SEC companyfacts: operating cash flow 2,428 / 2,211 / 2,022
+  million, capex 56 / 54 / 167, SBC 15 / 16 / 29 (2023 / 2024 / 2025)'
+- issuer press releases and news (subagent read of the Q3 release and 10-Q, 2026-11-16)
+deals:
+- name: Versant Media Group spin-off (cable networks, Fandango, Rotten Tomatoes, GolfNow, SportsEngine)
+  date: '2026-01-02'
+  status: closed
+  closed: '2026-01-02'
+  low: 0.0
+  high: 0.0
+  fcf: -2108000000.0
+  source: 'Comcast 8-K 2026-01-05: separation effective 2026-01-02, 1 Versant share per 25 Comcast shares. Closed
+    after the FY2025 year-end and before the 2026-09-30 cut: the cash moved (2.25bn in, 3.0bn of debt with
+    Versant) is in the cut balance sheet, so nothing is added to net debt. Its flow is still in FY2023-25 and
+    leaves FCF0 (E140.2): Versant''s own filed FCF, OCF less capex less SBC, 2,357 / 2,141 / 1,826 million,
+    mean 2,108 million (its 10-K, companyfacts CIK 2067876). Working capital not separated (Versant tags none
+    on that basis), so this is OCF-based where Comcast''s years are ex-WC; no interest add-back (Versant carried
+    no debt before the spin).'
+- name: NBCUniversal and Sky spin-off (proposed)
+  date: '2026-06-29'
+  status: pending
+  closed: null
+  low: 0.0
+  high: 0.0
+  fcf: 0
+  source: 'Comcast 8-K 2026-06-29 and 10-Q Note 1: a tax-free spin-off of NBCUniversal and Sky expected in about
+    a year, Comcast keeping up to 19.9 % for up to a year. A holder keeps both companies, so the price of a Comcast
+    share today is valued on the whole; nothing enters the bridge and nothing leaves the flow. Buybacks paused
+    until the separation.'
+none_found: false
+notes: 'No acquisition in 2026. The flow years FY2023-25 hold Versant; E140.2 takes its filed mean out.'
